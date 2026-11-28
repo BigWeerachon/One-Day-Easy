@@ -2,7 +2,10 @@
 import { readFileSync, writeFileSync, existsSync, statSync } from "node:fs";
 const here = new URL(".", import.meta.url);
 const credits = existsSync(new URL("img/list.tsv", here)) ? readFileSync(new URL("img/list.tsv", here), "utf8").trim().split("\n").map((l) => l.split("\t")) : [];
-const photos = (k) => credits.filter((c) => c[0] === k).map((c) => ({ src: `img/${c[0]}-${c[1]}.jpg`, by: c[4], lic: c[5], page: c[3] }))
+// ลำดับรูปที่คัดแล้ว (ตัวแรก = รูปหลัก) · ตัดรูปที่มีโลโก้/ใบหน้าเด่น/ไม่ตรงธุรกิจ
+const PICK = { restaurant: [1, 4, 3, 2], cafe: [1, 2, 3, 0], car: [1, 0, 3], stay: [3, 1, 0, 2], clinic: [2, 3, 0, 1], shop: [], school: [0, 1], company: [3, 1, 0, 2] };
+const photos = (k) => (PICK[k] ?? []).map((i) => credits.find((c) => c[0] === k && +c[1] === i)).filter(Boolean)
+  .map((c) => ({ src: `img/${c[0]}-${c[1]}.jpg`, by: c[4] || "Wikimedia Commons", lic: c[5], page: c[3] }))
   .filter((p) => existsSync(new URL(p.src, here)) && statSync(new URL(p.src, here)).size > 20000);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const thb = (n) => "฿" + Number(n).toLocaleString("th-TH");
@@ -79,8 +82,9 @@ const FAQ = { restaurant: [["มีที่จอดรถไหม", "มี�
 
 function page(s) {
   const ph = photos(s.k), P = (i) => ph[i % Math.max(ph.length, 1)];
-  const img = (i, alt, cls = "") => ph.length ? `<img class="${cls}" src="${P(i).src}" alt="${esc(alt)}" loading="${i ? "lazy" : "eager"}" width="1280" height="853">` : `<div class="${cls} ph" role="img" aria-label="${esc(alt)}"></div>`;
-  const offer = s.offer.map(([n, p, d, badge], i) => `<article class="item">${["car", "shop", "stay"].includes(s.k) ? img(i + 1, n, "item-img") : ""}<div class="item-b"><h3>${esc(n)}</h3><p class="mut">${esc(d)}</p></div><div class="item-p">${badge ? `<span class="tag${badge === "แนะนำ" ? " hot" : ""}">${esc(badge)}</span>` : ""}<b>${thb(p)}${s.k === "company" ? "<small>/เดือน</small>" : s.k === "stay" ? "<small>/คืน</small>" : ""}</b></div></article>`).join("");
+  const img = (i, alt, cls = "") => ph.length ? `<img class="${cls}" src="${P(i).src}" alt="${esc(alt)}" loading="${i ? "lazy" : "eager"}" width="960" height="640">` : "";
+  const pics = ph.length > 0 && ["car", "stay"].includes(s.k);
+  const offer = s.offer.map(([n, p, d, badge], i) => `<article class="item">${pics ? img(i + 1, n, "item-img") : ""}<div class="item-b"><h3>${esc(n)}</h3><p class="mut">${esc(d)}</p></div><div class="item-p">${badge ? `<span class="tag${badge === "แนะนำ" ? " hot" : ""}">${esc(badge)}</span>` : ""}<b>${thb(p)}${s.k === "company" ? "<small>/เดือน</small>" : s.k === "stay" ? "<small>/คืน</small>" : ""}</b></div></article>`).join("");
   const cr = ph.map((p) => `${esc(p.by)} (${esc(p.lic)})`).join(" · ");
   return `<!doctype html><html lang="th" data-type="${s.kind === "product" ? "product" : s.kind}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(s.name)} · ${esc(s.tag)}</title><meta name="description" content="${esc(s.lead)}"><meta name="site-kind" content="other"><meta name="page-type" content="${s.kind}">${s.kind === "place" ? '<meta name="page-kind" content="place">' : ""}
@@ -101,15 +105,16 @@ h1,h2,h3{font-family:var(--hd);font-weight:500;text-wrap:balance;margin:0}h1{fon
 .mut{color:var(--mut)}section{padding-block:clamp(64px,9vw,112px)}section:nth-of-type(even){background:var(--sf)}
 .hero{padding-block:clamp(28px,5vw,64px) clamp(48px,7vw,88px)}.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
 .hero p.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mut);margin:18px 0 26px;max-width:34em}.acts{display:flex;gap:12px;flex-wrap:wrap}
+.hero.type .wrap{grid-template-columns:1fr}.hero.type h1{font-size:clamp(40px,7vw,88px);max-width:14em}
 .hero-img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}.ph{background:color-mix(in srgb,var(--ink) 14%,var(--sf));border-radius:var(--r);aspect-ratio:4/3}
 .facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;padding:0;list-style:none;font-size:15px}.facts li{display:flex;gap:8px;align-items:center}.facts li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
 [data-enter]>*{animation:up .7s cubic-bezier(.2,.7,.2,1) both}[data-enter]>*:nth-child(2){animation-delay:.12s}@keyframes up{from{opacity:0;transform:translateY(14px)}}
 .head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:34px;flex-wrap:wrap}.head p{margin:0;max-width:36em}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(${["car", "shop", "stay"].includes(s.k) ? 300 : 340}px,1fr));gap:16px}
-.item{display:flex;${["car", "shop", "stay"].includes(s.k) ? "flex-direction:column;" : "align-items:center;"}gap:14px;background:var(--bg);border-radius:var(--r);padding:${["car", "shop", "stay"].includes(s.k) ? "0 0 18px" : "20px 22px"};transition:transform .2s,box-shadow .2s;overflow:hidden}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(${["car", "stay"].includes(s.k) ? 300 : 340}px,1fr));gap:16px}
+.item{display:flex;${["car", "stay"].includes(s.k) ? "flex-direction:column;" : "align-items:center;"}gap:14px;background:var(--bg);border-radius:var(--r);padding:${["car", "stay"].includes(s.k) ? "0 0 18px" : "20px 22px"};transition:transform .2s,box-shadow .2s;overflow:hidden}
 section:nth-of-type(even) .item{background:var(--bg)}.item:hover{transform:translateY(-2px);box-shadow:0 10px 28px color-mix(in srgb,var(--ink) 12%,transparent)}
 .item-img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .4s}.item:hover .item-img{transform:scale(1.025)}
-.item-b{flex:1;min-width:0;${["car", "shop", "stay"].includes(s.k) ? "padding:0 20px" : ""}}.item-b p{margin:4px 0 0;font-size:15px}.item-p{display:flex;flex-direction:column;align-items:flex-end;gap:6px;${["car", "shop", "stay"].includes(s.k) ? "flex-direction:row;justify-content:space-between;padding:0 20px;align-items:center" : ""}}
+.item-b{flex:1;min-width:0;${["car", "stay"].includes(s.k) ? "padding:0 20px" : ""}}.item-b p{margin:4px 0 0;font-size:15px}.item-p{display:flex;flex-direction:column;align-items:flex-end;gap:6px;${["car", "stay"].includes(s.k) ? "flex-direction:row;justify-content:space-between;padding:0 20px;align-items:center" : ""}}
 .item-p b{font:600 21px var(--hd);color:var(--acc);white-space:nowrap}.item-p small{font:400 13px var(--tx);color:var(--mut)}
 .tag{font-size:12.5px;font-weight:500;padding:2px 10px;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent)}.tag.hot{background:var(--acc);color:#fff}
 .note{margin-top:22px;font-size:15px;color:var(--mut)}
@@ -120,13 +125,14 @@ details{border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent);pa
 .visit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}.vrow{display:grid;grid-template-columns:120px 1fr;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}.vrow b{font-weight:500}
 .foot{padding-block:36px 110px;font-size:14px;color:var(--mut)}.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:10px;padding:10px max(14px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-right));background:var(--bg);box-shadow:0 -6px 20px color-mix(in srgb,var(--ink) 12%,transparent)}.bar .btn{flex:1}
-@media (max-width:860px){.nl{display:none}.hero .wrap,.visit,.place{grid-template-columns:1fr}.hero-img{aspect-ratio:4/3;order:-1}.revs,.steps{grid-template-columns:1fr}.bar{display:flex}nav.top .btn{display:none}.list{grid-template-columns:1fr}}
+@media (max-width:860px){.nl{display:none}.hero .wrap,.visit,.place{grid-template-columns:1fr}.hero.type .wrap{grid-template-columns:1fr}.hero.type h1{font-size:clamp(40px,7vw,88px);max-width:14em}
+.hero-img{aspect-ratio:4/3;order:-1}.revs,.steps{grid-template-columns:1fr}.bar{display:flex}nav.top .btn{display:none}.list{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
 <a class="skip" href="#main">ข้ามไปเนื้อหา</a>
 <nav class="top" aria-label="เมนูหลัก"><div class="wrap"><a class="brand" href="#">${esc(s.name)}</a><div class="nl"><a href="#offer">${esc(s.offerTitle)}</a><a href="#reviews">รีวิว</a><a href="#faq">คำถาม</a><a href="#visit">ติดต่อ</a></div><a class="btn line" href="#visit">${esc(s.cta)}</a></div></nav>
 <main id="main">
-<header class="hero"><div class="wrap" data-enter><div><p class="mut" style="margin:0 0 10px;font-size:15px">${esc(s.tag)} · ${esc(s.area)}</p><h1>${esc(s.h1)}</h1><p class="lead">${esc(s.lead)}</p>
+<header class="hero${ph.length ? "" : " type"}"><div class="wrap" data-enter><div><p class="mut" style="margin:0 0 10px;font-size:15px">${esc(s.tag)} · ${esc(s.area)}</p><h1>${esc(s.h1)}</h1><p class="lead">${esc(s.lead)}</p>
 <div class="acts"><a class="btn line" href="#visit">${esc(s.cta)}</a><a class="btn ghost" href="#offer">ดู${esc(s.offerTitle)}</a></div>
 <ul class="facts">${s.fact.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></div>${img(0, s.name, "hero-img")}</div></header>
 <section id="offer"><div class="wrap"><div class="head"><h2>${esc(s.offerTitle)}</h2><p class="mut">${esc(s.offerNote)}</p></div><div class="list">${offer}</div></div></section>
