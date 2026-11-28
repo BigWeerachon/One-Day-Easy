@@ -1,0 +1,4 @@
+.taste-skill/*
+!.taste-skill/waivers.json
+shots/
+assets/
