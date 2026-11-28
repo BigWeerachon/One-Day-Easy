@@ -169,5 +169,6 @@ ${TEAM[s.k] ? `<section id="team"><div class="wrap"><div class="head"><h2>${s.k 
 </body></html>`;
 }
 for (const s of SITES) writeFileSync(new URL(`${s.file}.html`, here), page(s));
-writeFileSync(new URL("index.html", here), `<!doctype html><meta charset="utf-8"><title>ต้นแบบเทมเพลต</title><ul>${SITES.map((s) => `<li><a href="${s.file}.html">${s.tag} · ${s.name}</a></li>`).join("")}</ul>`);
+// index.html is the hand-made score summary; do not overwrite
+// writeFileSync(new URL("index.html", here), `<!doctype html><meta charset="utf-8"><title>ต้นแบบเทมเพลต</title><ul>${SITES.map((s) => `<li><a href="${s.file}.html">${s.tag} · ${s.name}</a></li>`).join("")}</ul>`);
 console.log("built", SITES.length);
