@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, existsSync, statSync } from "node:fs";
 const here = new URL(".", import.meta.url);
 const credits = existsSync(new URL("img/list.tsv", here)) ? readFileSync(new URL("img/list.tsv", here), "utf8").trim().split("\n").map((l) => l.split("\t")) : [];
 // ลำดับรูปที่คัดแล้ว (ตัวแรก = รูปหลัก) · ตัดรูปที่มีโลโก้/ใบหน้าเด่น/ไม่ตรงธุรกิจ
-const PICK = { restaurant: [1, 4, 3, 2], cafe: [1, 2], car: [1, 0], stay: [10, 13, 11, 12, 14], clinic: [2, 3, 0, 1], shop: [3, 1, 2, 0], school: [], company: [] };
+const PICK = { restaurant: [1, 4, 3, 2], cafe: [21, 1, 2], car: [1, 20, 21, 0], stay: [10, 13, 11, 12, 14], clinic: [2, 3, 0, 1], shop: [3, 1, 2, 0], school: [], company: [] };
 const photos = (k) => (PICK[k] ?? []).map((i) => credits.find((c) => c[0] === k && +c[1] === i)).filter(Boolean)
   .map((c) => ({ src: `img/${c[0]}-${c[1]}.jpg`, by: c[4] || "Wikimedia Commons", lic: c[5], page: c[3] }))
   .filter((p) => existsSync(new URL(p.src, here)) && statSync(new URL(p.src, here)).size > 20000);
@@ -28,8 +28,8 @@ export const SITES = [
     pal: { bg: "#dfdedb", sf: "#d3d2ce", ink: "#26251e", mut: "#5a5850", acc: "#2456d6" },
     h1: "รถมือสองตรวจสภาพแล้ว ผ่อนได้ ย่านรามอินทรา", lead: "รถเก๋งและกระบะ 60 คันพร้อมขาย ทุกคันมีใบตรวจสภาพ 120 จุด รับซื้อรถถึงบ้าน",
     cta: "ถามราคาผ่าน LINE", fact: ["รถพร้อมขาย 60 คัน", "ตรวจสภาพ 120 จุด", "ดาวน์เริ่ม 0 บาท*"],
-    offerTitle: "รถเข้าใหม่สัปดาห์นี้", offer: [["Toyota Hilux Revo Double Cab 2022", 729000, "41,000 กม. · ออโต้"], ["Toyota Yaris Ativ 2021", 459000, "38,000 กม. · ออโต้"], ["Honda City Turbo 2022", 529000, "25,000 กม. · ออโต้"], ["Mazda 2 Skyactiv 2019", 389000, "61,000 กม. · ออโต้"], ["Isuzu D-Max 2021", 619000, "44,000 กม. · ธรรมดา"], ["Toyota Fortuner 2019", 1049000, "80,000 กม. · ออโต้", "ขายแล้ว"]],
-    offerNote: "*ดาวน์ 0 บาทขึ้นกับการอนุมัติของไฟแนนซ์ · ราคารวมโอนแล้ว" }),
+    offerTitle: "รถเข้าใหม่สัปดาห์นี้", offer: [["Toyota Hilux Revo Double Cab 2022", 729000, "41,000 กม. · ออโต้ · ดีเซล", "", 2], ["Isuzu D-Max Hi-Lander 2021", 619000, "44,000 กม. · ธรรมดา · ดีเซล", "", 0], ["Toyota Fortuner 2.4V 2019", 949000, "80,000 กม. · ออโต้ · ดีเซล", "", 1], ["Toyota Yaris Ativ 2021", 459000, "38,000 กม. · ออโต้"], ["Honda City Turbo 2022", 529000, "25,000 กม. · ออโต้"], ["Mazda 2 Skyactiv 2019", 389000, "61,000 กม. · ออโต้", "ขายแล้ว"]],
+    offerNote: "*ค่างวดโดยประมาณ ขึ้นกับการอนุมัติของไฟแนนซ์ · ราคารวมโอนแล้ว · มีรถทั้งหมด 60 คัน ทักขอรายการเต็ม" }),
   T({ k: "stay", info: ["รถรับ-ส่งท่าเรือฟรี","จอดรถฟรีหน้าบังกะโล","มัดจำ 50% ผ่านพร้อมเพย์","ยกเลิกฟรีก่อน 3 วัน"], area: "เกาะลันตา กระบี่", file: "stay", kind: "place", name: "ลันตา ซีบรีซ", tag: "ที่พัก / แคมป์", font: ["Noto Serif Thai", "IBM Plex Sans Thai"],
     pal: { bg: "#eeecea", sf: "#e4e1dd", ink: "#333231", mut: "#615f5c", acc: "#5c6b54" },
     h1: "บังกะโลริมหาดเกาะลันตา จองตรงถูกกว่าแอป", lead: "บังกะโลไม้ 8 หลังติดหาดทราย เดิน 1 นาทีถึงทะเล รวมอาหารเช้า มีรถรับจากท่าเรือ",
@@ -46,7 +46,7 @@ export const SITES = [
     pal: { bg: "#f8f5ef", sf: "#ede7dc", ink: "#1f1b18", mut: "#5e554c", acc: "#b8381f" },
     h1: "เสื้อผ้าฝ้ายทอมือจากเชียงใหม่ สั่งผ่าน LINE ส่งทั่วไทย", lead: "ผ้าฝ้ายธรรมชาติ ใส่สบายในอากาศร้อน ไซซ์ S–3XL สั่งวันนี้ได้ของใน 2–3 วัน",
     cta: "สั่งซื้อผ่าน LINE", fact: ["ส่งฟรีเมื่อซื้อครบ ฿990", "ไซซ์ S–3XL", "เปลี่ยนไซซ์ได้ใน 7 วัน"],
-    offerTitle: "สินค้าขายดี", offer: [["เสื้อคอจีนผ้าฝ้าย", 590, "5 สี"], ["กางเกงขาม้า", 490, "4 สี"], ["เดรสยาวลายทอ", 890, "3 สี"], ["ผ้าคลุมไหล่", 390, "6 สี"], ["เสื้อเชิ้ตแขนสั้น", 650, "4 สี", "หมดชั่วคราว"], ["กระเป๋าผ้าทอ", 350, "3 สี"]],
+    offerTitle: "สินค้าขายดี", offer: [["เสื้อทอมือคอวี ลายดาว", 690, "S–3XL · 3 สี", "ขายดี", 1], ["เดรสยาวลายทอ", 890, "S–2XL · 4 สี", "", 0], ["เดรสผ้าฝ้ายพิมพ์ลาย", 790, "S–3XL · 5 สี", "", 2], ["ผ้าทอผืนใหญ่ ใช้คลุม/ตกแต่ง", 450, "6 ลาย", "", 3]],
     offerNote: "ชำระผ่านพร้อมเพย์หรือเก็บเงินปลายทาง" }),
   T({ k: "school", info: ["จุดรับ-ส่งลูกหน้าสถาบัน","จอดรถฟรี 2 ชม. ชั้น B1","ผ่อนค่าเรียน 3 งวดได้","จ่ายพร้อมเพย์ / โอน"], area: "ย่านบางนา กรุงเทพฯ", file: "school", kind: "service", name: "สถาบันภาษาเก่งไว", tag: "โรงเรียน / คอร์ส", font: ["Anuphan", "Sarabun"],
     pal: { bg: "#f3f1ec", sf: "#e6e2d9", ink: "#1d2530", mut: "#535b66", acc: "#2c5877" },
@@ -62,7 +62,7 @@ export const SITES = [
     offerNote: "ไม่มีสัญญาผูกมัด ยกเลิกได้ทุกเดือน · ปิดงบประจำปีคิดแยก" }),
 ];
 
-const TEAM = { school: [["ครูแพรว", "ครูไทย · สอนภาษาอังกฤษเด็ก 8 ปี · ป.โท ภาษาศาสตร์"], ["Teacher Mark", "ครูเจ้าของภาษาจากแคนาดา · ใบรับรอง TESOL"], ["ครูต้อม", "ติวสอบเข้า ม.1 · นักเรียนสอบติด 40+ คน/ปี"]],
+const TEAM = { clinic: [["ทพญ.พิมพ์ชนก", "ทันตแพทย์จัดฟัน · ประสบการณ์ 12 ปี"], ["ทพ.ณัฐวุฒิ", "ทันตแพทย์รากฟันเทียม · ประสบการณ์ 10 ปี"], ["ทพญ.วรรณา", "ทันตกรรมเด็ก · ใจเย็น เด็กไม่กลัว"]], school: [["ครูแพรว", "ครูไทย · สอนภาษาอังกฤษเด็ก 8 ปี · ป.โท ภาษาศาสตร์"], ["Teacher Mark", "ครูเจ้าของภาษาจากแคนาดา · ใบรับรอง TESOL"], ["ครูต้อม", "ติวสอบเข้า ม.1 · นักเรียนสอบติด 40+ คน/ปี"]],
   company: [["คุณศิริพร", "ผู้สอบบัญชีรับอนุญาต (CPA) · ประสบการณ์ 15 ปี"], ["คุณธนา", "หัวหน้าทีมบัญชี · ดูแล SME 60+ ราย"], ["คุณมายด์", "ผู้ประสานงาน · ตอบแชทและตามเอกสารให้"]] };
 const REV4 = { restaurant: ["คุณบี", "จองโต๊ะวันเกิดผ่านไลน์ ร้านจัดโต๊ะให้สวย"], cafe: ["คุณปุ้ย", "สั่งผ่านไลน์ไว้ ไปถึงรับได้เลย"], car: ["คุณหมี", "ไฟแนนซ์ผ่านใน 2 วันตามที่บอก"], stay: ["คุณเจน", "รถมารับที่ท่าเรือตรงเวลา ทะเลสวยมาก"], clinic: ["คุณโบ", "นัดผ่านไลน์ ไปถึงไม่ต้องรอ"], shop: ["คุณนุ่น", "สีตรงรูป ผ้าดีกว่าที่คิด"], school: ["คุณแม่น้องเอิร์น", "ครูตอบไลน์เร็ว ลูกชอบไปเรียน"], company: ["คลินิกเสริมความงาม", "ตอบคำถามภาษีเข้าใจง่าย"] };
 const REV = { restaurant: [["คุณเก๋","ราคาไม่แพง ปริมาณเยอะ พนักงานใจดี"], ["คุณต้น", "แกงเขียวหวานเข้มข้น รสบ้านจริง"], ["คุณแพร", "สั่งผ่านไลน์ ไปถึงได้ของเลย"]],
@@ -92,9 +92,10 @@ const FAQ = { restaurant: [["มีที่จอดรถไหม", "มี�
 
 function page(s) {
   const ph = photos(s.k), P = (i) => ph[i % Math.max(ph.length, 1)];
+  const gal = s.k === "car" || s.k === "shop" ? [] : ph.slice(1, 4);
   const img = (i, alt, cls = "") => ph.length ? `<img class="${cls}" src="${P(i).src}" alt="${esc(alt)}" loading="${i ? "lazy" : "eager"}" width="960" height="640">` : "";
   const pics = false;
-  const offer = s.offer.map(([n, p, d, badge], i) => `<article class="item">${pics ? img(i + 1, n, "item-img") : ""}<div class="item-b"><h3>${esc(n)}</h3><p class="mut">${esc(d)}</p></div><div class="item-p">${badge ? `<span class="tag${badge === "แนะนำ" ? " hot" : ""}">${esc(badge)}</span>` : ""}<b>${thb(p)}${s.k === "company" ? "<small>/เดือน</small>" : s.k === "stay" ? "<small>/คืน</small>" : ""}</b></div></article>`).join("");
+  const offer = s.offer.map(([n, p, d, badge, pi], i) => `<article class="item${pi != null ? " has-img" : ""}">${pi != null && ph[pi + 1] ? `<img class="item-img" src="${ph[pi + 1].src}" alt="${esc(n)}" loading="lazy" width="960" height="640">` : ""}<div class="item-b"><h3>${esc(n)}</h3><p class="mut">${esc(d)}</p>${s.k === "car" && !badge ? `<p class="mut">ดาวน์ 10% ผ่อนประมาณ ${thb(Math.round(p * 0.9 * 1.12 / 72 / 10) * 10)}/เดือน (72 งวด)*</p>` : ""}${s.k === "shop" ? `<a class="mini" href="https://line.me/R/ti/p/@example">สั่งตัวนี้ทาง LINE</a>` : ""}</div><div class="item-p">${badge ? `<span class="tag${badge === "แนะนำ" ? " hot" : ""}">${esc(badge)}</span>` : ""}<b>${thb(p)}${s.k === "company" ? "<small>/เดือน</small>" : s.k === "stay" ? "<small>/คืน</small>" : ""}</b></div></article>`).join("");
   const cr = ph.map((p) => `${esc(p.by)} (${esc(p.lic)})`).join(" · ");
   return `<!doctype html><html lang="th" data-type="${s.kind === "product" ? "product" : s.kind}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(s.name)} · ${esc(s.tag)}</title><meta name="description" content="${esc(s.lead)}"><meta name="site-kind" content="other"><meta name="page-type" content="${s.kind}">${s.kind === "place" ? '<meta name="page-kind" content="place">' : ""}
@@ -123,7 +124,8 @@ h1,h2,h3{font-family:var(--hd);font-weight:500;text-wrap:balance;margin:0}h1{fon
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(${s.k === "shop" ? 240 : 340}px,1fr));gap:16px}
 .item{display:flex;${s.k === "shop" ? "flex-direction:column;" : "align-items:center;"}gap:14px;background:var(--bg);border-radius:var(--r);padding:${s.k === "shop" ? "0 0 18px" : "20px 22px"};transition:transform .2s,box-shadow .2s;overflow:hidden}
 section:nth-of-type(even) .item{background:var(--bg)}.item:hover{transform:translateY(-2px);box-shadow:0 10px 28px color-mix(in srgb,var(--ink) 12%,transparent)}
-.item-img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .4s}.item:hover .item-img{transform:scale(1.025)}
+.item.has-img{flex-direction:column;align-items:stretch;padding:0 0 18px}.item.has-img .item-b,.item.has-img .item-p{padding:0 20px}.item.has-img .item-p{flex-direction:row;justify-content:space-between;align-items:center}.mini{display:inline-flex;margin-top:10px;min-height:40px;align-items:center;padding:0 14px;border-radius:var(--r);background:var(--line);color:#fff;text-decoration:none;font-size:14px;font-weight:500}
+.item-img{width:100%;height:auto;aspect-ratio:3/2;flex:none;object-fit:cover;transition:transform .4s}.item:hover .item-img{transform:scale(1.025)}
 .item-b{flex:1;min-width:0;${s.k === "shop" ? "padding:0 20px" : ""}}.item-b p{margin:4px 0 0;font-size:15px}.item-p{display:flex;flex-direction:column;align-items:flex-end;gap:6px;${s.k === "shop" ? "flex-direction:row;justify-content:space-between;padding:0 20px;align-items:center" : ""}}
 .item-p b{font:600 21px var(--hd);color:var(--acc);white-space:nowrap}.item-p small{font:400 13px var(--tx);color:var(--mut)}
 .tag{font-size:12.5px;font-weight:500;padding:2px 10px;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent)}.tag.hot{background:var(--acc);color:#fff}
@@ -150,9 +152,9 @@ details{border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent);pa
 <div class="acts"><a class="btn line" href="#visit">${esc(s.cta)}</a><a class="btn ghost" href="#offer">ดู${esc(s.offerTitle)}</a></div>
 <ul class="facts">${s.fact.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></div>${img(0, s.name, "hero-img")}</div></header>
 <section id="offer"><div class="wrap"><div class="head"><h2>${esc(s.offerTitle)}</h2><p class="mut">${esc(s.offerNote)}</p></div><div class="list">${offer}</div></div></section>
-${ph.length > 3 ? `<section id="place"><div class="wrap"><div class="head"><h2>${s.kind === "product" ? "ผ้าทอจากกี่มือ" : s.kind === "place" ? "บรรยากาศที่" + esc(s.name) : "ทีมและสถานที่"}</h2></div><div class="place">${img(1, s.name)}<div class="stack">${img(2, s.name)}${img(3, s.name)}</div></div></div></section>` : ""}
+${gal.length >= 2 ? `<section id="place"><div class="wrap"><div class="head"><h2>${s.kind === "product" ? "ผ้าทอจากกี่มือ" : s.kind === "place" ? "บรรยากาศที่" + esc(s.name) : "ทีมและสถานที่"}</h2></div><div class="place">${img(1, s.name)}<div class="stack">${gal.slice(1).map((_, j) => img(j + 2, s.name)).join("")}</div></div></div></section>` : ""}
 ${s.k === "shop" ? `<section id="size"><div class="wrap" style="max-width:860px"><div class="head"><h2>ตารางไซซ์</h2><p class="mut">วัดรอบอกแล้วเลือกไซซ์ที่ใกล้ที่สุด</p></div><div style="overflow-x:auto"><table class="sz"><tr><th>ไซซ์</th>${["S","M","L","XL","2XL","3XL"].map((x) => `<th>${x}</th>`).join("")}</tr><tr><td>รอบอก (นิ้ว)</td>${[36,38,40,42,44,46].map((x) => `<td>${x}</td>`).join("")}</tr><tr><td>ความยาว (นิ้ว)</td>${[25,26,27,28,29,30].map((x) => `<td>${x}</td>`).join("")}</tr></table></div></div></section>` : ""}
-${TEAM[s.k] ? `<section id="team"><div class="wrap"><div class="head"><h2>${s.k === "school" ? "ครูผู้สอน" : "ทีมที่ดูแลบัญชีของคุณ"}</h2></div><div class="list">${TEAM[s.k].map(([n, r]) => `<article class="item"><span class="av">${esc(n.replace(/^(ครู|คุณ)/, "").slice(0, 1))}</span><div class="item-b"><h3>${esc(n)}</h3><p class="mut">${esc(r)}</p></div></article>`).join("")}</div></div></section>` : ""}
+${TEAM[s.k] ? `<section id="team"><div class="wrap"><div class="head"><h2>${s.k === "school" ? "ครูผู้สอน" : s.k === "clinic" ? "ทันตแพทย์ประจำคลินิก" : "ทีมที่ดูแลบัญชีของคุณ"}</h2></div><div class="list">${TEAM[s.k].map(([n, r]) => `<article class="item"><span class="av">${esc(n.replace(/^(ครู|คุณ|ทพญ\.|ทพ\.)/, "").slice(0, 1))}</span><div class="item-b"><h3>${esc(n)}</h3><p class="mut">${esc(r)}</p></div></article>`).join("")}</div></div></section>` : ""}
 <section id="info" class="info"><div class="wrap"><ul class="chips">${s.info.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div></section>
 <section id="reviews"><div class="wrap"><div class="head"><h2>ลูกค้าพูดถึงเรา</h2><p class="mut"><span class="stars">★★★★★</span> 4.8 จาก 214 รีวิวบน Google · <a href="https://www.google.com/maps">อ่านทั้งหมด</a></p></div><div class="revs">${[...REV[s.k], REV4[s.k]].map(([n, t]) => `<figure class="rev" style="margin:0"><span class="stars">★★★★★</span><q style="display:block;margin-top:8px">${esc(t)}</q><p>${esc(n)}</p></figure>`).join("")}</div></div></section>
 <section id="how"><div class="wrap"><div class="head"><h2>${s.kind === "product" ? "สั่งซื้อ 3 ขั้นตอน" : "จองง่าย 3 ขั้นตอน"}</h2></div><ol class="steps">${(STEPS_K[s.k] ?? STEPS[s.kind]).map((t) => `<li><h3>${esc(t)}</h3></li>`).join("")}</ol></div></section>
