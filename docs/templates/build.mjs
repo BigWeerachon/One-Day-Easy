@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, existsSync, statSync } from "node:fs";
 const here = new URL(".", import.meta.url);
 const credits = existsSync(new URL("img/list.tsv", here)) ? readFileSync(new URL("img/list.tsv", here), "utf8").trim().split("\n").map((l) => l.split("\t")) : [];
 // ลำดับรูปที่คัดแล้ว (ตัวแรก = รูปหลัก) · ตัดรูปที่มีโลโก้/ใบหน้าเด่น/ไม่ตรงธุรกิจ
-const PICK = { restaurant: [1, 4, 3, 2], cafe: [1, 2, 3, 0], car: [1, 0, 3], stay: [1, 2], clinic: [2, 3, 0, 1], shop: [3, 1, 2, 0, 4, 3], school: [0, 1], company: [1, 0] };
+const PICK = { restaurant: [1, 4, 3, 2], cafe: [1, 2], car: [1, 0], stay: [10, 13, 11, 12, 14], clinic: [2, 3, 0, 1], shop: [3, 1, 2, 0], school: [], company: [] };
 const photos = (k) => (PICK[k] ?? []).map((i) => credits.find((c) => c[0] === k && +c[1] === i)).filter(Boolean)
   .map((c) => ({ src: `img/${c[0]}-${c[1]}.jpg`, by: c[4] || "Wikimedia Commons", lic: c[5], page: c[3] }))
   .filter((p) => existsSync(new URL(p.src, here)) && statSync(new URL(p.src, here)).size > 20000);
@@ -30,11 +30,11 @@ export const SITES = [
     cta: "ถามราคาผ่าน LINE", fact: ["รถพร้อมขาย 60 คัน", "ตรวจสภาพ 120 จุด", "ดาวน์เริ่ม 0 บาท*"],
     offerTitle: "รถเข้าใหม่สัปดาห์นี้", offer: [["Toyota Hilux Revo Double Cab 2022", 729000, "41,000 กม. · ออโต้"], ["Toyota Yaris Ativ 2021", 459000, "38,000 กม. · ออโต้"], ["Honda City Turbo 2022", 529000, "25,000 กม. · ออโต้"], ["Mazda 2 Skyactiv 2019", 389000, "61,000 กม. · ออโต้"], ["Isuzu D-Max 2021", 619000, "44,000 กม. · ธรรมดา"], ["Toyota Fortuner 2019", 1049000, "80,000 กม. · ออโต้", "ขายแล้ว"]],
     offerNote: "*ดาวน์ 0 บาทขึ้นกับการอนุมัติของไฟแนนซ์ · ราคารวมโอนแล้ว" }),
-  T({ k: "stay", info: ["จอดรถฟรีหน้าบ้านพัก","พาสัตว์เลี้ยงได้ (บ้านสวน/เต็นท์)","มัดจำ 50% ผ่านพร้อมเพย์","ยกเลิกฟรีก่อน 3 วัน"], area: "อำเภออัมพวา สมุทรสงคราม", file: "stay", kind: "place", name: "บ้านพักริมน้ำ", tag: "ที่พัก / แคมป์", font: ["Noto Serif Thai", "IBM Plex Sans Thai"],
+  T({ k: "stay", info: ["รถรับ-ส่งท่าเรือฟรี","จอดรถฟรีหน้าบังกะโล","มัดจำ 50% ผ่านพร้อมเพย์","ยกเลิกฟรีก่อน 3 วัน"], area: "เกาะลันตา กระบี่", file: "stay", kind: "place", name: "ลันตา ซีบรีซ", tag: "ที่พัก / แคมป์", font: ["Noto Serif Thai", "IBM Plex Sans Thai"],
     pal: { bg: "#eeecea", sf: "#e4e1dd", ink: "#333231", mut: "#615f5c", acc: "#5c6b54" },
-    h1: "บ้านพักริมแม่น้ำ อัมพวา จองตรงไม่ผ่านแอป", lead: "บ้านพัก 6 หลังและเต็นท์ติดแอร์ 4 หลัง รวมอาหารเช้า เช็กอิน 14:00 เช็กเอาต์ 12:00",
-    cta: "เช็กห้องว่างผ่าน LINE", fact: ["เช็กอิน 14:00 · เช็กเอาต์ 12:00", "อำเภออัมพวา", "คืนละ ฿1,900–฿4,500"],
-    offerTitle: "ห้องพัก", offer: [["ห้องริมน้ำ 2 ท่าน", 2400, "เตียงคิง · ระเบียงริมน้ำ"], ["บ้านสวน 4 ท่าน", 3900, "2 ห้องนอน · ครัวเล็ก"], ["เต็นท์ติดแอร์", 1900, "2 ท่าน · ห้องน้ำในตัว"], ["บ้านครอบครัว 6 ท่าน", 4500, "3 ห้องนอน · ลานปิ้งย่าง"]],
+    h1: "บังกะโลริมหาดเกาะลันตา จองตรงถูกกว่าแอป", lead: "บังกะโลไม้ 8 หลังติดหาดทราย เดิน 1 นาทีถึงทะเล รวมอาหารเช้า มีรถรับจากท่าเรือ",
+    cta: "เช็กห้องว่างผ่าน LINE", fact: ["เช็กอิน 14:00 · เช็กเอาต์ 12:00", "ติดหาดคลองนิน", "คืนละ ฿1,900–฿4,500"],
+    offerTitle: "ห้องพัก", offer: [["บังกะโลวิวทะเล 2 ท่าน", 2400, "เตียงคิง · ระเบียงหันทะเล"], ["บังกะโลสวน 2 ท่าน", 1900, "เตียงคิง · เดิน 1 นาทีถึงหาด"], ["บ้านครอบครัว 4 ท่าน", 3900, "2 ห้องนอน · ครัวเล็ก"], ["วิลล่าริมหาด 6 ท่าน", 4500, "3 ห้องนอน · ลานปิ้งย่าง"]],
     offerNote: "ราคาต่อคืน รวมอาหารเช้า · วันศุกร์–เสาร์ +฿300" }),
   T({ k: "clinic", info: ["ที่จอดรถในอาคาร 2 ชั่วโมง","ใช้ประกันสังคมได้ ปีละ ฿900","ผ่อน 0% 10 เดือน","จ่ายพร้อมเพย์ / บัตรเครดิต"], area: "ย่านสยาม กรุงเทพฯ", file: "clinic", kind: "service", name: "คลินิกฟันยิ้มสวย", tag: "คลินิก / บริการ", font: ["Anuphan", "IBM Plex Sans Thai"],
     pal: { bg: "#f7f9fa", sf: "#ecf0f2", ink: "#1f3038", mut: "#52646c", acc: "#0d7480" },
@@ -62,10 +62,13 @@ export const SITES = [
     offerNote: "ไม่มีสัญญาผูกมัด ยกเลิกได้ทุกเดือน · ปิดงบประจำปีคิดแยก" }),
 ];
 
+const TEAM = { school: [["ครูแพรว", "ครูไทย · สอนภาษาอังกฤษเด็ก 8 ปี · ป.โท ภาษาศาสตร์"], ["Teacher Mark", "ครูเจ้าของภาษาจากแคนาดา · ใบรับรอง TESOL"], ["ครูต้อม", "ติวสอบเข้า ม.1 · นักเรียนสอบติด 40+ คน/ปี"]],
+  company: [["คุณศิริพร", "ผู้สอบบัญชีรับอนุญาต (CPA) · ประสบการณ์ 15 ปี"], ["คุณธนา", "หัวหน้าทีมบัญชี · ดูแล SME 60+ ราย"], ["คุณมายด์", "ผู้ประสานงาน · ตอบแชทและตามเอกสารให้"]] };
+const REV4 = { restaurant: ["คุณบี", "จองโต๊ะวันเกิดผ่านไลน์ ร้านจัดโต๊ะให้สวย"], cafe: ["คุณปุ้ย", "สั่งผ่านไลน์ไว้ ไปถึงรับได้เลย"], car: ["คุณหมี", "ไฟแนนซ์ผ่านใน 2 วันตามที่บอก"], stay: ["คุณเจน", "รถมารับที่ท่าเรือตรงเวลา ทะเลสวยมาก"], clinic: ["คุณโบ", "นัดผ่านไลน์ ไปถึงไม่ต้องรอ"], shop: ["คุณนุ่น", "สีตรงรูป ผ้าดีกว่าที่คิด"], school: ["คุณแม่น้องเอิร์น", "ครูตอบไลน์เร็ว ลูกชอบไปเรียน"], company: ["คลินิกเสริมความงาม", "ตอบคำถามภาษีเข้าใจง่าย"] };
 const REV = { restaurant: [["คุณเก๋","ราคาไม่แพง ปริมาณเยอะ พนักงานใจดี"], ["คุณต้น", "แกงเขียวหวานเข้มข้น รสบ้านจริง"], ["คุณแพร", "สั่งผ่านไลน์ ไปถึงได้ของเลย"]],
   cafe: [["คุณแนน","ขนมอบสดทุกเช้าจริง ไม่ผิดหวัง"], ["คุณมิว", "นั่งทำงานได้ทั้งวัน กาแฟหอม"], ["คุณบีม", "วิวคลองสวย ครัวซองต์อร่อย"]],
   car: [["คุณพี","เทิร์นรถเก่าได้ราคาดี จบในวันเดียว"], ["คุณเอก", "รถตรงปก มีใบตรวจสภาพให้ดู"], ["คุณนก", "ช่วยเดินเรื่องไฟแนนซ์จนจบ"]],
-  stay: [["คุณกิ๊ฟ","เจ้าของใจดี แนะนำที่เที่ยวให้"], ["คุณฝน", "ตื่นมาเห็นแม่น้ำ อาหารเช้าอร่อย"], ["คุณโอ๊ต", "จองตรงทางไลน์ ตอบเร็วมาก"]],
+  stay: [["คุณกิ๊ฟ","เจ้าของใจดี แนะนำที่เที่ยวให้"], ["คุณฝน", "ตื่นมาเห็นทะเลหน้าห้อง อาหารเช้าอร่อย"], ["คุณโอ๊ต", "จองตรงทางไลน์ ตอบเร็วมาก"]],
   clinic: [["คุณแอม","ใช้ประกันสังคมได้ เดินทางสะดวกใกล้ BTS"], ["คุณมิน", "หมออธิบายละเอียด ไม่เจ็บเลย"], ["คุณบอล", "ราคาตามที่บอก ไม่มีบวกเพิ่ม"]],
   shop: [["คุณหญิง","ไซซ์ตรงตาราง ใส่แล้วพอดี"], ["คุณจอย", "ผ้านุ่ม ใส่แล้วไม่ร้อน"], ["คุณแอน", "ส่งไว แพ็กของสวย"]],
   school: [["คุณแม่น้องข้าว","มีรายงานพัฒนาการส่งในไลน์ทุกเดือน"], ["คุณแม่น้องพราว", "ลูกกล้าพูดขึ้นมาก ห้องเล็กครูดูทั่วถึง"], ["คุณพ่อน้องภูมิ", "ทดลองเรียนก่อน ตัดสินใจง่าย"]],
@@ -81,7 +84,7 @@ const STEPS = { place: ["ทัก LINE ของร้าน", "บอกวั
 const FAQ = { restaurant: [["มีที่จอดรถไหม", "มีที่จอดหน้าร้าน 4 คัน และลานจอดข้างร้าน"], ["สั่งกลับบ้านได้ไหม", "ได้ ทัก LINE แจ้งเมนูและเวลารับ"], ["ทำไม่เผ็ดได้ไหม", "ได้ทุกเมนู แจ้งตอนสั่ง"]],
   cafe: [["นั่งทำงานได้นานไหม", "ได้ มีปลั๊กทุกโต๊ะและ Wi-Fi ฟรี"], ["พาสัตว์เลี้ยงมาได้ไหม", "ได้ที่โซนระเบียงริมน้ำ"], ["มีเมนูไม่มีคาเฟอีนไหม", "มีชาผลไม้และโกโก้"]],
   car: [["ผ่อนได้ไหม", "ได้ ช่วยยื่นไฟแนนซ์ 4 แห่ง รู้ผลใน 1–2 วัน"], ["ขอดูใบตรวจสภาพได้ไหม", "ได้ทุกคัน ส่งให้ในแชท"], ["รับซื้อรถไหม", "รับ ส่งรูปและเลขไมล์ทาง LINE ประเมินให้ภายในวัน"]],
-  stay: [["มีห้องว่างวันไหนบ้าง", "ทัก LINE บอกวันที่ ตอบห้องว่างทันที"], ["พาสัตว์เลี้ยงได้ไหม", "ได้ที่บ้านสวนและเต็นท์"], ["มีที่จอดรถไหม", "มี จอดฟรีหน้าบ้านพัก"]],
+  stay: [["มีห้องว่างวันไหนบ้าง", "ทัก LINE บอกวันที่ ตอบห้องว่างทันที"], ["เดินทางจากท่าเรือยังไง", "มีรถรับฟรีจากท่าเรือศาลาด่าน แจ้งเวลาเรือในแชท"], ["มีที่จอดรถไหม", "มี จอดฟรีหน้าบังกะโล"]],
   clinic: [["ใช้ประกันสังคมได้ไหม", "ได้ สำหรับขูดหินปูนและอุดฟัน ปีละ ฿900"], ["ต้องนัดล่วงหน้าไหม", "แนะนำนัดล่วงหน้า 1 วันทาง LINE"], ["ผ่อนจัดฟันได้ไหม", "ได้ 0% นาน 10 เดือนผ่านบัตรเครดิต"]],
   shop: [["วัดไซซ์ยังไง", "ดูตารางไซซ์ หรือส่งรอบอกมาในแชท"], ["เปลี่ยนไซซ์ได้ไหม", "ได้ภายใน 7 วัน ไม่เสียค่าส่งรอบแรก"], ["ซักเครื่องได้ไหม", "ได้ ใช้น้ำเย็นและถุงซัก"]],
   school: [["ทดลองเรียนยังไง", "ทัก LINE เลือกวัน ทดลองฟรี 1 ครั้ง"], ["ขาดเรียนชดเชยได้ไหม", "ชดเชยได้ 2 ครั้งต่อคอร์ส"], ["มีที่จอดรถไหม", "จอดฟรี 2 ชั่วโมงในห้างชั้น B1"]],
@@ -90,7 +93,7 @@ const FAQ = { restaurant: [["มีที่จอดรถไหม", "มี�
 function page(s) {
   const ph = photos(s.k), P = (i) => ph[i % Math.max(ph.length, 1)];
   const img = (i, alt, cls = "") => ph.length ? `<img class="${cls}" src="${P(i).src}" alt="${esc(alt)}" loading="${i ? "lazy" : "eager"}" width="960" height="640">` : "";
-  const pics = s.k === "shop" && ph.length > 1;
+  const pics = false;
   const offer = s.offer.map(([n, p, d, badge], i) => `<article class="item">${pics ? img(i + 1, n, "item-img") : ""}<div class="item-b"><h3>${esc(n)}</h3><p class="mut">${esc(d)}</p></div><div class="item-p">${badge ? `<span class="tag${badge === "แนะนำ" ? " hot" : ""}">${esc(badge)}</span>` : ""}<b>${thb(p)}${s.k === "company" ? "<small>/เดือน</small>" : s.k === "stay" ? "<small>/คืน</small>" : ""}</b></div></article>`).join("");
   const cr = ph.map((p) => `${esc(p.by)} (${esc(p.lic)})`).join(" · ");
   return `<!doctype html><html lang="th" data-type="${s.kind === "product" ? "product" : s.kind}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -126,12 +129,14 @@ section:nth-of-type(even) .item{background:var(--bg)}.item:hover{transform:trans
 .tag{font-size:12.5px;font-weight:500;padding:2px 10px;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent)}.tag.hot{background:var(--acc);color:#fff}
 .info{padding-block:28px}.chips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.chips li{background:var(--bg);border-radius:var(--r);padding:14px 16px;font-weight:500;display:flex;gap:10px;align-items:center}.chips li::before{content:"✓";color:var(--acc);font-weight:700}
 .sz{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.sz th,.sz td{padding:12px;border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent);text-align:center}.sz td:first-child,.sz th:first-child{text-align:left}
+.av{width:52px;height:52px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:600 22px var(--hd);flex:none}
 .note{margin-top:22px;font-size:15px;color:var(--mut)}
 .place{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}.place img,.place .ph{width:100%;height:100%;min-height:240px;object-fit:cover;border-radius:var(--r)}.place .stack{display:grid;gap:16px}
-.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.rev{background:var(--bg);border-radius:var(--r);padding:26px}.rev q{font:500 20px/1.5 var(--hd);quotes:none}.rev p{margin:14px 0 0;color:var(--mut);font-size:15px}.stars{color:#e8a317;letter-spacing:2px}
+.revs{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.rev{background:var(--bg);border-radius:var(--r);padding:26px}.rev q{font:500 20px/1.5 var(--hd);quotes:none}.rev p{margin:14px 0 0;color:var(--mut);font-size:15px}.stars{color:#e8a317;letter-spacing:2px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s;list-style:none;padding:0;margin:0}.steps li{counter-increment:s;padding:24px;border-top:2px solid var(--acc)}.steps li::before{content:counter(s);font:600 34px var(--hd);color:var(--acc);display:block;margin-bottom:6px}
 details{border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent);padding:18px 0}summary{cursor:pointer;font:500 19px var(--hd);list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center}summary::after{content:"+";font-size:24px;color:var(--acc)}details[open] summary::after{content:"−"}details p{margin:8px 0 0;color:var(--mut)}
 .visit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}.vrow{display:grid;grid-template-columns:120px 1fr;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}.vrow b{font-weight:500}
+.map{width:100%;height:320px;border:0;border-radius:var(--r);margin-top:32px}
 .foot{padding-block:36px 110px;font-size:14px;color:var(--mut)}.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:10px;padding:10px max(14px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-right));background:var(--bg);box-shadow:0 -6px 20px color-mix(in srgb,var(--ink) 12%,transparent)}.bar .btn{flex:1}
 @media (max-width:860px){.nl{display:none}.hero .wrap,.visit,.place{grid-template-columns:1fr}.hero.type .wrap{grid-template-columns:1fr}.hero.type h1{font-size:clamp(40px,7vw,88px);max-width:14em}
@@ -145,17 +150,18 @@ details{border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent);pa
 <div class="acts"><a class="btn line" href="#visit">${esc(s.cta)}</a><a class="btn ghost" href="#offer">ดู${esc(s.offerTitle)}</a></div>
 <ul class="facts">${s.fact.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></div>${img(0, s.name, "hero-img")}</div></header>
 <section id="offer"><div class="wrap"><div class="head"><h2>${esc(s.offerTitle)}</h2><p class="mut">${esc(s.offerNote)}</p></div><div class="list">${offer}</div></div></section>
-${ph.length > 2 ? `<section id="place"><div class="wrap"><div class="head"><h2>${s.kind === "product" ? "ผ้าทอจากกี่มือ" : s.kind === "place" ? "บรรยากาศที่" + esc(s.name) : "ทีมและสถานที่"}</h2></div><div class="place">${img(1, s.name)}<div class="stack">${img(2, s.name)}${img(3, s.name)}</div></div></div></section>` : ""}
+${ph.length > 3 ? `<section id="place"><div class="wrap"><div class="head"><h2>${s.kind === "product" ? "ผ้าทอจากกี่มือ" : s.kind === "place" ? "บรรยากาศที่" + esc(s.name) : "ทีมและสถานที่"}</h2></div><div class="place">${img(1, s.name)}<div class="stack">${img(2, s.name)}${img(3, s.name)}</div></div></div></section>` : ""}
 ${s.k === "shop" ? `<section id="size"><div class="wrap" style="max-width:860px"><div class="head"><h2>ตารางไซซ์</h2><p class="mut">วัดรอบอกแล้วเลือกไซซ์ที่ใกล้ที่สุด</p></div><div style="overflow-x:auto"><table class="sz"><tr><th>ไซซ์</th>${["S","M","L","XL","2XL","3XL"].map((x) => `<th>${x}</th>`).join("")}</tr><tr><td>รอบอก (นิ้ว)</td>${[36,38,40,42,44,46].map((x) => `<td>${x}</td>`).join("")}</tr><tr><td>ความยาว (นิ้ว)</td>${[25,26,27,28,29,30].map((x) => `<td>${x}</td>`).join("")}</tr></table></div></div></section>` : ""}
+${TEAM[s.k] ? `<section id="team"><div class="wrap"><div class="head"><h2>${s.k === "school" ? "ครูผู้สอน" : "ทีมที่ดูแลบัญชีของคุณ"}</h2></div><div class="list">${TEAM[s.k].map(([n, r]) => `<article class="item"><span class="av">${esc(n.replace(/^(ครู|คุณ)/, "").slice(0, 1))}</span><div class="item-b"><h3>${esc(n)}</h3><p class="mut">${esc(r)}</p></div></article>`).join("")}</div></div></section>` : ""}
 <section id="info" class="info"><div class="wrap"><ul class="chips">${s.info.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div></section>
-<section id="reviews"><div class="wrap"><div class="head"><h2>ลูกค้าพูดถึงเรา</h2><p class="mut"><span class="stars">★★★★★</span> 4.8 จาก 214 รีวิวบน Google · <a href="https://www.google.com/maps">อ่านทั้งหมด</a></p></div><div class="revs">${REV[s.k].map(([n, t]) => `<figure class="rev" style="margin:0"><span class="stars">★★★★★</span><q style="display:block;margin-top:8px">${esc(t)}</q><p>${esc(n)}</p></figure>`).join("")}</div></div></section>
+<section id="reviews"><div class="wrap"><div class="head"><h2>ลูกค้าพูดถึงเรา</h2><p class="mut"><span class="stars">★★★★★</span> 4.8 จาก 214 รีวิวบน Google · <a href="https://www.google.com/maps">อ่านทั้งหมด</a></p></div><div class="revs">${[...REV[s.k], REV4[s.k]].map(([n, t]) => `<figure class="rev" style="margin:0"><span class="stars">★★★★★</span><q style="display:block;margin-top:8px">${esc(t)}</q><p>${esc(n)}</p></figure>`).join("")}</div></div></section>
 <section id="how"><div class="wrap"><div class="head"><h2>${s.kind === "product" ? "สั่งซื้อ 3 ขั้นตอน" : "จองง่าย 3 ขั้นตอน"}</h2></div><ol class="steps">${(STEPS_K[s.k] ?? STEPS[s.kind]).map((t) => `<li><h3>${esc(t)}</h3></li>`).join("")}</ol></div></section>
 <section id="faq"><div class="wrap" style="max-width:860px"><div class="head"><h2>คำถามที่พบบ่อย</h2></div>${FAQ[s.k].map(([q, a], i) => `<details${i ? "" : " open"}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></section>
-<section id="visit"><div class="wrap visit"><div><h2>${s.kind === "product" ? "สั่งซื้อและติดต่อ" : "ติดต่อและเดินทาง"}</h2><p class="mut" style="margin:14px 0 24px">ทักแชทได้ทุกวัน ตอบภายใน 15 นาทีในเวลาทำการ</p><div class="acts"><a class="btn line" href="https://line.me/R/ti/p/@example">${esc(s.cta)}</a>${s.kind === "product" ? "" : `<a class="btn ghost" href="https://www.google.com/maps/search/${encodeURIComponent(s.area)}">ดูแผนที่</a>`}</div></div>
-<div><div class="vrow"><b>เวลา</b><span>${esc(s.fact.find((f) => /เปิด|เช็กอิน|เสาร์|วันทำการ/.test(f)) ?? "ทุกวัน 09:00–18:00")}</span></div><div class="vrow"><b>ที่ตั้ง</b><span>${esc(s.area)}</span></div><div class="vrow"><b>LINE</b><span>@example</span></div><div class="vrow"><b>อีเมล</b><span>hello@${s.file}.example</span></div></div></div></section>
+<section id="visit"><div class="wrap visit"><div><h2>${s.kind === "product" ? "สั่งซื้อและติดต่อ" : "ติดต่อและเดินทาง"}</h2><p class="mut" style="margin:14px 0 24px">ทักแชทได้ทุกวัน ตอบภายใน 15 นาทีในเวลาทำการ</p><div class="acts"><a class="btn line" href="https://line.me/R/ti/p/@example">${esc(s.cta)}</a>${s.kind === "product" ? "" : `<a class="btn ghost" href="tel:0000000000">โทรหาเรา</a><a class="btn ghost" href="https://www.google.com/maps/search/${encodeURIComponent(s.area)}">ดูแผนที่</a>`}</div></div>
+<div><div class="vrow"><b>เวลา</b><span>${esc(s.fact.find((f) => /เปิด|เช็กอิน|เสาร์|วันทำการ/.test(f)) ?? "ทุกวัน 09:00–18:00")}</span></div><div class="vrow"><b>ที่ตั้ง</b><span>${esc(s.area)}</span></div><div class="vrow"><b>โทร</b><span>กดปุ่มโทรด้านบน</span></div><div class="vrow"><b>LINE</b><span>@example</span></div><div class="vrow"><b>อีเมล</b><span>hello@${s.file}.example</span></div></div></div>${s.kind === "product" ? "" : `<div class="wrap"><iframe class="map" title="แผนที่ ${esc(s.name)}" loading="lazy" src="https://maps.google.com/maps?q=${encodeURIComponent(s.area)}&output=embed"></iframe></div>`}</section>
 </main>
 <footer class="foot"><div class="wrap"><span>© 2026 ${esc(s.name)} · ทำเว็บโดย One Day Easy</span><span>รูปภาพ: ${cr || "รอรูปจริงของร้าน"} · Wikimedia Commons</span></div></footer>
-<div class="bar" aria-label="ติดต่อด่วน"><a class="btn ghost" href="#offer">${esc(s.offerTitle)}</a><a class="btn line" href="https://line.me/R/ti/p/@example">LINE</a></div>
+<div class="bar" aria-label="ติดต่อด่วน"><a class="btn ghost" href="tel:0000000000">โทร</a><a class="btn line" href="https://line.me/R/ti/p/@example">LINE</a></div>
 </body></html>`;
 }
 for (const s of SITES) writeFileSync(new URL(`${s.file}.html`, here), page(s));
