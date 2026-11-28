@@ -106,6 +106,7 @@ function page(s) {
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--tx);-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}a{color:inherit}
 .wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.demo{display:flex;gap:6px;overflow-x:auto;padding:8px max(12px,env(safe-area-inset-left));background:#16181d;scrollbar-width:none}.demo a{flex:none;color:#c9ced8;text-decoration:none;font:500 13px system-ui,sans-serif;padding:6px 12px;border-radius:99px}.demo a:hover{background:#2a2e36;color:#fff}.demo a[aria-current]{background:#fff;color:#16181d}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--ink);color:var(--bg);padding:8px 12px}
 nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
 nav.top .wrap{display:flex;align-items:center;gap:20px;min-height:64px}.brand{font:600 19px var(--hd);text-decoration:none}.nl{display:flex;gap:22px;margin-left:auto}.nl a{text-decoration:none;color:var(--mut);font-size:15px;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .25s}.nl a:hover{background-size:100% 1px;color:var(--ink)}
@@ -146,6 +147,7 @@ details{border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent);pa
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
 <a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+<div class="demo" role="navigation" aria-label="สลับดูเทมเพลต"><a href="index.html">← ทั้งหมด</a>${SITES.map((x) => `<a href="${x.file}.html"${x.file === s.file ? ' aria-current="page"' : ""}>${esc(x.tag.split(" /")[0])}</a>`).join("")}</div>
 <nav class="top" aria-label="เมนูหลัก"><div class="wrap"><a class="brand" href="#">${esc(s.name)}</a><div class="nl"><a href="#offer">${esc(s.offerTitle)}</a><a href="#reviews">รีวิว</a><a href="#faq">คำถาม</a><a href="#visit">ติดต่อ</a></div><a class="btn line" href="#visit">${esc(s.cta)}</a></div></nav>
 <main id="main">
 <header class="hero${ph.length ? "" : " type"}"><div class="wrap" data-enter><div><p class="mut" style="margin:0 0 10px;font-size:15px">${esc(s.tag)} · ${esc(s.area)}</p><h1>${esc(s.h1)}</h1><p class="lead">${esc(s.lead)}</p>
