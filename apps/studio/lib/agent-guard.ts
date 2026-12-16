@@ -36,3 +36,13 @@ export function checkSalesReply(reply: string, facts: string): GuardResult {
 export function sameOriginOnly(srcs: string[], origin: string): string[] {
   return srcs.filter((s) => { try { return new URL(s, origin).origin === origin; } catch { return false; } });
 }
+
+/** ข้อมูลที่ Builder จะเขียนลงเว็บ: ลิงก์ได้เฉพาะ LINE / Google Maps / Facebook / Instagram / TikTok · อย่างอื่น (เช่นลิงก์หลอก) ไม่ยอม */
+const SITE_LINK_HOSTS = ["line.me", "lin.ee", "google.com", "goo.gl", "maps.app.goo.gl", "facebook.com", "fb.com", "instagram.com", "tiktok.com"];
+export function badLink(data: unknown): string | null {
+  for (const m of JSON.stringify(data ?? "").matchAll(/https?:\/\/([^\s/"\\]+)/gi)) {
+    const host = m[1].toLowerCase();
+    if (!SITE_LINK_HOSTS.some((h) => host === h || host.endsWith(`.${h}`))) return `มีลิงก์นอกที่อนุญาต: ${host}`;
+  }
+  return null;
+}

@@ -22,7 +22,8 @@ export async function POST(req: Request) {
     const v = fd.get(k); if (typeof v === "string") fields[k] = v.slice(0, 400);
   }
   const photos = await Promise.all(files.map(async (f) => ({ mime: f.type, b64: Buffer.from(await f.arrayBuffer()).toString("base64") })));
-  const ip = (h.get("x-forwarded-for") ?? "").split(",")[0].trim() || h.get("x-real-ip") || "unknown";
+  // IP ที่ Vercel ยืนยัน (x-real-ip) · x-forwarded-for ตัวแรกลูกค้าปลอมได้ ใช้เป็นตัวสำรองตัวท้ายสุดเท่านั้น
+  const ip = h.get("x-real-ip") || (h.get("x-forwarded-for") ?? "").split(",").pop()?.trim() || "unknown";
   const body = JSON.stringify({ siteId: site.id, ipHash: ip, fields, photos });
   const ts = Math.floor(Date.now() / 1000);
   const sig = createHmac("sha256", secret).update(`${ts}.${body}`).digest("base64url");

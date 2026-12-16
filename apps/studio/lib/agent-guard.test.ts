@@ -28,3 +28,10 @@ test("Dev Agent ตรวจเฉพาะรูปบน Site Engine", () => {
   assert.deepEqual(sameOriginOnly(["/files/1?x", "https://engine.example/files/2", "https://evil.example/a.png", "http://169.254.169.254/latest"], o),
     ["/files/1?x", "https://engine.example/files/2"]);
 });
+
+test("badLink: ยอมเฉพาะลิงก์ LINE / แผนที่ / โซเชียล · ลิงก์หลอกไม่ผ่าน", async () => {
+  const { badLink } = await import("./agent-guard.ts");
+  assert.equal(badLink({ id: "@shop", url: "https://line.me/R/ti/p/@shop" }), null);
+  assert.equal(badLink({ address: "ถนนนิมมาน", url: "https://maps.app.goo.gl/abc" }), null);
+  assert.match(badLink({ title: "โปรพิเศษ https://evil.example/pay" }) ?? "", /evil\.example/);
+});

@@ -35,9 +35,9 @@ export default async function Leads({ params, searchParams }: { params: Promise<
         </div>
         <form action={leadStatusAction} style={{ marginTop: 10, display: "grid", gap: 8 }}>
           <input type="hidden" name="t" value={token} /><input type="hidden" name="id" value={l.id} />
-          <label className="pt-sm">สถานะ<select name="status" defaultValue={l.status} className="pt-in" style={{ minHeight: 44, display: "block", width: "100%" }}>
+          <label className="pt-sm">สถานะ<select name="status" defaultValue={l.status} className="pt-inp" style={{ minHeight: 44, display: "block", width: "100%" }}>
             {Object.entries(LEAD_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
-          <label className="pt-sm">บันทึก (ไม่บังคับ)<input name="note" defaultValue={l.note ?? ""} maxLength={500} className="pt-in" style={{ minHeight: 44, display: "block", width: "100%" }} /></label>
+          <label className="pt-sm">บันทึก (ไม่บังคับ)<input name="note" defaultValue={l.note ?? ""} maxLength={500} className="pt-inp" style={{ minHeight: 44, display: "block", width: "100%" }} /></label>
           <SubmitButton className="pt-btn o" pending="กำลังบันทึก…">บันทึกสถานะ</SubmitButton>
         </form>
       </div>

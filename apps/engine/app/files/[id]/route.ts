@@ -18,7 +18,11 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     : u.searchParams.get("slug") ? await siteBySlug(u.searchParams.get("slug")!)
     : await siteByHost((await headers()).get("host"));
   if (!site) return new Response("not found", { status: 404 });
+  // ลิงก์ตัวอย่าง (มีลายเซ็น) = ดูรูปของร้านได้ · เว็บสาธารณะ = เฉพาะรูปที่เว็บใช้อยู่จริงเท่านั้น
+  // (กันการไล่เลข id ดึงรูป/สลิป/เอกสารที่ร้านส่งมาทาง LINE แต่ไม่ได้ใส่บนเว็บ)
+  const signed = !!sid;
+  if (!signed && !JSON.stringify((site as { config?: unknown }).config ?? {}).includes(`"file:${id}"`)) return new Response("not found", { status: 404 });
   const f = await one<{ mime: string; bytes: Buffer }>(`select mime, bytes from client_files where id = $1 and client_id = $2 and kind <> 'ref'`, [id, site.clientId]);
   if (!f || !f.mime.startsWith("image/")) return new Response("not found", { status: 404 });
-  return new Response(new Uint8Array(f.bytes), { headers: { "content-type": f.mime, "cache-control": "public, max-age=86400", "x-content-type-options": "nosniff" } });
+  return new Response(new Uint8Array(f.bytes), { headers: { "content-type": f.mime, "cache-control": signed ? "private, no-store" : "public, max-age=86400", "x-content-type-options": "nosniff" } });
 }

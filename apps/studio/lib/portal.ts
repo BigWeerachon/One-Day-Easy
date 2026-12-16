@@ -99,7 +99,10 @@ export async function submitIntake(ctx: PortalCtx, f: IntakeForm, files: { mime:
        company ? f.address!.trim() : null, company ? (f.poNo?.trim() || null) : null, company ? !!f.wht : false]);
     if (email) {
       await c.query(`delete from contacts where client_id = $1 and channel = 'Email'`, [ctx.clientId]);
-      await c.query(`insert into contacts (client_id, channel, value, name) values ($1,'Email',$2,$2) on conflict (channel, value) do update set client_id = excluded.client_id`, [ctx.clientId, email]);
+      // อีเมลที่เป็นของร้านอื่นอยู่แล้ว ห้ามย้ายมา (กันแย่งช่องทางแจ้งเตือนของร้านอื่น)
+      const { rows: [own] } = await c.query(`select client_id from contacts where channel = 'Email' and value = $1`, [email]);
+      if (own && own.client_id !== ctx.clientId) throw new Error("อีเมลนี้ถูกใช้กับร้านอื่นแล้ว กรุณาใช้อีเมลอื่น หรือทักทีมงานทาง LINE");
+      await c.query(`insert into contacts (client_id, channel, value, name) values ($1,'Email',$2,$2) on conflict (channel, value) do nothing`, [ctx.clientId, email]);
     }
     for (const file of files) await c.query(`insert into client_files (client_id, mime, bytes) values ($1,$2,$3)`, [ctx.clientId, file.mime, file.bytes]);
     const complete = Boolean(f.name.trim() && f.phone && f.hours.trim());
