@@ -878,3 +878,10 @@ test("owner เห็นคิววันนี้", async () => {
 | `DOMAIN_SSL_PROBE=off` | Studio | ข้ามการเปิด https จริงตอนตรวจโดเมน |
 | `INSECURE_COOKIES=1` | Studio | ให้คุกกี้ใช้กับ http ได้ (ห้ามใช้บน production) |
 | `TEST_DATABASE_URL`, `E2E_*`, `PW_CHROMIUM_PATH` | ตัวรัน e2e | ดู[ส่วนที่ 16](#16-การทดสอบอัตโนมัติ) |
+
+### คิวงาน AI (อ่านสลิป · Agent ร่าง/แก้เว็บ)
+งาน AI ที่ใช้เวลานานไม่รันค้างใน request แล้ว แต่ลงตาราง `tasks` (ชื่อ `ai.slip` / `ai.draft` / `ai.pipeline`) แล้วเริ่มทำทันที
+- ถ้าถูกตัดกลางทาง (หมดเวลา Vercel / deploy ใหม่) งานที่ค้างสถานะ `running` เกิน 10 นาทีจะถูกหยิบกลับมาทำในรอบ tick ถัดไป (`/api/cron/all` ทุก 5 นาที)
+- ล้มเหลวได้ 3 ครั้ง (รอ 2, 4 นาที) แล้วเป็น `dead` + แจ้งเจ้าของ (`task.dead`)
+- กันงานซ้ำด้วย `idempotency_key` (เช่น `slip:<id>`, `draft:<jobId>`)
+- ต้องรัน migration `0020_ai_queue.sql`

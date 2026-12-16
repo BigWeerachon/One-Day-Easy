@@ -1,6 +1,7 @@
 import "server-only";
 import { q } from "./db";
 import { runDueLineTasks, expireDocs } from "./store";
+import { runDueAiTasks } from "./jobs";
 import { runDueDomainChecks } from "./domains";
 import { expireHolds, sendReminders } from "./booking";
 import { runDueEmails } from "./notify";
@@ -15,6 +16,7 @@ export async function runAllDue() {
   const safe = async <T>(name: string, fn: () => Promise<T>) => { try { return await fn(); } catch (e) { console.error("tick", name, e); return `error: ${(e as Error).message}`.slice(0, 120); } };
   return {
     line: await safe("line", () => runDueLineTasks()),
+    ai: await safe("ai", () => runDueAiTasks()),
     email: await safe("email", () => runDueEmails()),
     holds: await safe("holds", () => expireHolds()),
     reminders: await safe("reminders", () => sendReminders()),

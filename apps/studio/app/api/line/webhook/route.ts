@@ -1,6 +1,7 @@
 import { after } from "next/server";
 import { verifySignature, getProfileName, describeMessage, downloadContent, type LineEvent } from "@/lib/line";
-import { receiveLineMessage, hasOpenInvoice, createSlipFromImage, processSlip, notifySlipResult, dropIfNotSlip } from "@/lib/store";
+import { receiveLineMessage, hasOpenInvoice, createSlipFromImage } from "@/lib/store";
+import { enqueueAi } from "@/lib/jobs";
 import { revalidatePath } from "next/cache";
 import { handleBookingText, handleBookingPostback } from "@/lib/booking-chat";
 import { handleOrderText, handleOrderPostback, onImageSaved } from "@/lib/order-chat";
@@ -79,8 +80,10 @@ export async function POST(req: Request) {
           if (maybeSlip) {
             const slipId = await createSlipFromImage({ clientId, source: "line", lineMessageId: messageId, bytes: img.bytes, mime });
             if (!slipId) return;
-            const res = await processSlip(slipId);
-            if (!(await dropIfNotSlip(slipId))) { await notifySlipResult(slipId, res.outcome); revalidatePath("/", "layout"); return; }
+            // อ่านสลิปด้วย AI ผ่านคิว: ถูกตัดกลางทาง = ระบบหยิบมาทำต่อเอง (ไม่หายเงียบ)
+            await enqueueAi({ name: "ai.slip", payload: { slipId, clientId, userId, messageId, mime } }, `slip:${slipId}`);
+            revalidatePath("/", "layout");
+            return;
           }
           if (img.bytes.length > 5 * 1024 * 1024) return;
           const ins = await q(`insert into client_files (client_id, kind, mime, bytes, source, line_message_id, tagged) values ($1,'photo',$2,$3,'line',$4,false) on conflict (line_message_id) do nothing returning id`, [clientId, mime, img.bytes, messageId]);
