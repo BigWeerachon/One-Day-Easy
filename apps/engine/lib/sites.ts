@@ -46,6 +46,19 @@ export async function siteBySlug(slug: string): Promise<SiteRow | null> {
   return cache.get(`/s/${s}`, async () => (await one<SiteRow>(`select ${COLS} from ${FROM} where s.status in ('live','down') and split_part(lower(s.domain), '.', 1) = $1 limit 1`, [s])) ?? null);
 }
 
+/** เว็บที่ถูกปิดชั่วคราว (ค้างชำระ/หมดสัญญา) · คืนแค่ชื่อร้าน ใช้แสดงหน้าแจ้งปิดแทน 404 · ไม่เปิดเผยเนื้อหาเว็บ */
+export async function suspendedName(hostHeader: string | null, slug?: string): Promise<string | null> {
+  if (slug) {
+    const s = slug.toLowerCase();
+    if (!/^[a-z0-9-]{1,80}$/.test(s)) return null;
+    return ((await one<{ name: string }>(`select c.name from sites s join clients c on c.id = s.client_id where s.status = 'suspended' and split_part(lower(s.domain), '.', 1) = $1 limit 1`, [s]))?.name ?? null);
+  }
+  const host = normalizeHost(hostHeader);
+  if (!host) return null;
+  return ((await one<{ name: string }>(`select c.name from sites s join clients c on c.id = s.client_id
+    where s.status = 'suspended' and (lower(s.domain) = $1 or exists (select 1 from site_domains d where d.site_id = s.id and d.domain = $1 and d.status = 'active'))`, [host]))?.name ?? null);
+}
+
 /** ร่าง: ต้องมีลายเซ็นจาก Studio (PREVIEW_SECRET) และยังไม่หมดอายุ · ไม่ใช้แคช */
 export async function siteForPreview(siteId: string, exp: string | null, sig: string | null): Promise<SiteRow | null> {
   if (!/^[0-9a-f-]{36}$/i.test(siteId) || !verifyPreview(siteId, exp, sig, process.env.PREVIEW_SECRET)) return null;

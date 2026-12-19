@@ -2,6 +2,7 @@ import "server-only";
 import { q } from "./db";
 import { runDueLineTasks, expireDocs } from "./store";
 import { runDueAiTasks } from "./jobs";
+import { runDueContracts } from "./contracts";
 import { runDueDomainChecks } from "./domains";
 import { expireHolds, sendReminders } from "./booking";
 import { runDueEmails } from "./notify";
@@ -22,6 +23,7 @@ export async function runAllDue() {
     reminders: await safe("reminders", () => sendReminders()),
     domains: await safe("domains", () => runDueDomainChecks()),
     docs: await safe("docs", () => expireDocs()),
+    contracts: await safe("contracts", () => runDueContracts()),
     followUps: await safe("followUps", () => followUps()),
     sites: await safe("sites", () => checkLiveSites()),
     digest: await safe("digest", () => dailyDigest()),

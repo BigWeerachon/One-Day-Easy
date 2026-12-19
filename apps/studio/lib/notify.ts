@@ -81,7 +81,9 @@ export type NotifyEvent =
   | { type: "task.dead"; taskId: string; name: string; error: string }
   | { type: "agent.escalated"; jobId: string; reason: string }
   | { type: "ops.digest"; date: string; lines: string[] }
-  | { type: "site.down"; siteId: string; domain: string; error: string };
+  | { type: "site.down"; siteId: string; domain: string; error: string }
+  | { type: "contract.suspended"; contractId: string; label: string; ending: boolean; siteClosed: boolean }
+  | { type: "contract.declined"; contractId: string; label: string };
 
 const baht = (satang: number) => `${(satang / 100).toLocaleString("th-TH", { minimumFractionDigits: 0, maximumFractionDigits: 2 })} บาท`;
 const TH_MO = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
@@ -160,6 +162,10 @@ async function build(e: NotifyEvent): Promise<string[]> {
     }
     case "site.down":
       return toTeam("system", e.type, `${e.siteId}:${new Date().toISOString().slice(0, 13)}`, { subject: `เว็บลูกค้าเปิดไม่ได้: ${e.domain}`, lines: [e.error, "Dev Agent ตรวจแล้วเปิดไม่ได้ 2 ครั้งติดกัน"], link: { href: studioUrl(`/builder?site=${e.siteId}`), label: "เปิดเว็บนี้ในหลังบ้าน" } });
+    case "contract.suspended":
+      return toTeam("system", e.type, e.contractId, { subject: `${e.ending ? "สัญญาสิ้นสุด" : "ปิดชั่วคราว (ค้างชำระ)"}: ${e.label}`, lines: [e.siteClosed ? "ปิดเว็บแล้ว · ข้อมูลยังอยู่ครบ" : "ไม่มีเว็บที่ต้องปิด", e.ending ? "ถ้าเป็นโดเมนที่ซื้อผ่าน Vercel ให้ปิดการต่ออายุอัตโนมัติใน Vercel ด้วย" : "ลูกค้าส่งสลิปเมื่อไร ระบบต่ออายุและเปิดคืนเอง"], link: { href: studioUrl("/contracts"), label: "เปิดหน้าสัญญา" } });
+    case "contract.declined":
+      return toTeam("system", e.type, e.contractId, { subject: `ลูกค้าไม่ต่อ: ${e.label}`, lines: ["ลูกค้าพิมพ์ \"ไม่ต่อ\" ใน LINE · ยกเลิกใบแจ้งหนี้ต่ออายุแล้ว", "ครบกำหนดแล้วระบบจะปิดเว็บเอง"], link: { href: studioUrl("/contracts"), label: "เปิดหน้าสัญญา" } });
     case "ops.digest":
       return toTeam("system", e.type, e.date, { subject: `สรุปงานประจำวัน ${e.date}`, lines: e.lines, link: { href: studioUrl("/"), label: "เปิดงานวันนี้" } });
     case "task.dead":

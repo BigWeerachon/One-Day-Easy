@@ -2,6 +2,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import * as S from "./store";
+import * as K from "./contracts";
 import { requireStaff } from "./auth";
 import { validateBlock, runChecks, TEMPLATES } from "./blocks";
 import type { Stage, Actor } from "./workflow";
@@ -216,3 +217,12 @@ export async function buyDomainAction(f: FormData) {
   const me = await requireStaff("domains.buy"); const site = str(f, "site");
   await run(`/builder?site=${site}`, () => D.purchaseDomain(site, str(f, "domain"), str(f, "confirm"), Number(str(f, "price")), me.name));
 }
+
+// ---------- สัญญาและต่ออายุ ----------
+export async function createContractAction(f: FormData) { const me = await requireStaff("finance.edit");
+  await run("/contracts", () => K.createContract({ clientId: str(f, "client"), siteId: str(f, "site") || null, kind: str(f, "kind") as K.NewContract["kind"], label: str(f, "label"),
+    price: satang(f, "price"), periodMonths: Number(str(f, "months")), startDate: str(f, "start"), endDate: str(f, "end") || undefined, note: str(f, "note") }, me.name)); }
+export async function setAutoRenewAction(f: FormData) { const me = await requireStaff("finance.edit"); await run("/contracts", () => K.setAutoRenew(str(f, "id"), str(f, "on") === "1", me.name)); }
+export async function suspendContractAction(f: FormData) { const me = await requireStaff("finance.edit"); await run("/contracts", () => K.suspendContract(str(f, "id"), me.name)); }
+export async function restoreContractAction(f: FormData) { const me = await requireStaff("finance.edit"); await run("/contracts", () => K.restoreContract(str(f, "id"), me.name)); }
+export async function runContractsAction() { await requireStaff("finance.edit"); await run("/contracts", () => K.runDueContracts()); }

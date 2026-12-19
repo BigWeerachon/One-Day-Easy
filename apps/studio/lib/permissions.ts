@@ -32,7 +32,7 @@ export const grantsOf = (role: Role) => GRANTS[role];
 export const PAGE_PERM: Record<string, Perm> = {
   "/": "work.view", "/workflow": "work.view", "/spec": "work.view",
   "/inbox": "clients.view", "/clients": "clients.view",
-  "/builder": "sites.edit", "/templates": "sites.edit", "/queue": "queue.view", "/finance": "finance.view", "/settings": "team.manage",
+  "/builder": "sites.edit", "/templates": "sites.edit", "/queue": "queue.view", "/finance": "finance.view", "/contracts": "finance.view", "/settings": "team.manage",
 };
 export const homeFor = (role: Role) => "/";
 

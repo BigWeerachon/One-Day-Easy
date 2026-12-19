@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { siteBySlug } from "@/lib/sites";
+import { siteBySlug, suspendedName } from "@/lib/sites";
+import Suspended from "@/components/Suspended";
 import Site from "@/components/Site";
 export const dynamic = "force-dynamic";
 // ที่อยู่เว็บแบบ path: <engine>/s/<ชื่อร้าน> · ใช้ช่วงที่ยังไม่มีโดเมนหลักแบบ wildcard (ชื่อร้าน.โดเมน)
@@ -15,6 +16,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function BySlug({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const site = await siteBySlug(slug);
-  if (!site) notFound();
+  if (!site) { const name = await suspendedName(null, slug); if (name) return <Suspended name={name} />; notFound(); }
   return <Site site={site} fileQuery={`?slug=${encodeURIComponent(slug)}`} orderHref={`/s/${slug}/order`} sellHref={`/s/${slug}/sell`} />;
 }

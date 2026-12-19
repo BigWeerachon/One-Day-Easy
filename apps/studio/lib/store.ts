@@ -12,7 +12,7 @@ import { liveUrl } from "./preview";
 export type ClientStatus = "lead" | "active" | "care";
 export interface Client { id: string; name: string; kind: string; status: ClientStatus; pkg: string; channel: "LINE" | "Email" | "Web" | "FB"; contact: string; color: string; lastContactMin: number; taxId: string | null }
 export interface Job { id: string; clientId: string; siteId: string | null; title: string; stage: Stage; pausedFrom: Stage | null; template: string | null; checksPassed: number; checklistDone: boolean; pdpa: boolean; approved: boolean; editRounds: number; slaHours: number | null; assignee: string }
-export interface Site { id: string; clientId: string; domain: string; template: string; status: "draft" | "live" | "down"; version: number; config: Record<string, unknown>; templateVersionId?: string | null }
+export interface Site { id: string; clientId: string; domain: string; template: string; status: "draft" | "live" | "down" | "suspended"; version: number; config: Record<string, unknown>; templateVersionId?: string | null }
 export interface SiteVersion { siteId: string; version: number; at: string; by: string; note: string }
 export interface Doc { no: string; type: DocType; clientId: string; clientName: string; jobId: string | null; total: number; paid: number; status: "draft" | "issued" | "paid" | "voided" | "expired"; issuedAt: string; revision: number }
 export interface Slip { id: string; docNo: string; amount: number; status: "pending" | "verified" | "rejected"; at: string }
@@ -124,7 +124,7 @@ async function moveJobTx(c: Db, jobId: string, to: Stage, by: Actor, reason?: st
 }
 export const moveJob = (jobId: string, to: Stage, by: Actor, reason?: string) => tx((c) => moveJobTx(c, jobId, to, by, reason));
 
-async function issueDocTx(c: Db, type: DocType, clientId: string, total: number, jobId?: string | null) {
+export async function issueDocTx(c: Db, type: DocType, clientId: string, total: number, jobId?: string | null) {
   const [{ no }] = await rows<{ no: string }>(c, `select next_doc_no($1::doc_type) no`, [type]);
   // ใบเสร็จ (RC) ออกหลังรับเงินครบเท่านั้น → บันทึกเป็นชำระแล้ว
   const receipt = type === "RC";
@@ -190,6 +190,7 @@ async function verifySlipTx(c: Db, slipId: string, accept: boolean, by: string, 
     await emit(c, "payment.recorded", { jobId: d.job_id, actor: by, source: by === "auto" ? "system" : "human", after: paid });
     if (paid < total) return;
     await c.query(`insert into document_events (doc_no, kind) values ($1, 'paid')`, [d.no]);
+    await (await import("./contracts")).renewByPaidDocTx(c, d.no, by); // ใบต่ออายุ → เลื่อนวันหมด + เปิดเว็บคืน
     await issueDocTx(c, "RC", d.client_id, total, d.job_id);
     if (d.job_id) {
       // ขึ้นออนไลน์เมื่อไม่เหลือใบแจ้งหนี้ค้างของงานนี้แล้วเท่านั้น (งานหนึ่งอาจมีหลายใบ เช่น ค่าแก้เพิ่ม)

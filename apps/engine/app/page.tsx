@@ -1,7 +1,8 @@
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { siteByHost } from "@/lib/sites";
+import { siteByHost, suspendedName } from "@/lib/sites";
+import Suspended from "@/components/Suspended";
 import Site from "@/components/Site";
 import Landing from "@/components/Landing";
 import { isMarketingHost } from "@/lib/sites";
@@ -21,6 +22,6 @@ export default async function Home() {
   const host = (await headers()).get("host");
   if (isMarketingHost(host)) return <Landing />;
   const site = await siteByHost(host);
-  if (!site) notFound();
+  if (!site) { const name = await suspendedName(host); if (name) return <Suspended name={name} />; notFound(); }
   return <Site site={site} orderHref="/order" sellHref="/sell" />;
 }

@@ -77,6 +77,10 @@ export async function handleOrderText(clientId: string, userId: string, text: st
   if (intent === "status") return await sendStatus(clientId), true;
   if (intent === "selfedit" && await sendEditLink(clientId)) return true;
   if (intent === "leads" && await sendLeadsLink(clientId)) return true;
+  if (/^\s*(ไม่ต่อ|ไม่ต่ออายุ|ยกเลิกต่ออายุ)\s*$/.test(text)) {
+    const msg = await (await import("./contracts")).customerDeclines(clientId);
+    if (msg) return await say(clientId, msg), true;
+  }
   if (intent === "menu" || firstContact) return await sendMenu(clientId, firstContact), true;
   return false;
 }
