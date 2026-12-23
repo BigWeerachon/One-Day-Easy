@@ -1,4 +1,5 @@
 // กฎของไฟล์ร้าน (sites/<slug>.json) · ไฟล์ที่ผิดกฎ build ไม่ผ่าน จึงไม่มีทางขึ้นเว็บแบบปุ่มหรือราคาหายเงียบๆ
+import { inLang, untranslated, type Lang } from "./i18n.ts";
 import { FONT_PAIRS, PALETTES } from "./theme.ts";
 
 export type Any = Record<string, unknown>;
@@ -13,6 +14,10 @@ export interface SiteFile {
   /** ลำดับบล็อก เช่น "hero:split" · ไม่ใส่ :หน้าตา = แบบแรก */
   layout: string[];
   content: Record<string, Any>;
+  /** คำแปลอังกฤษ: ข้อความไทย → อังกฤษ */
+  en?: Record<string, string>;
+  /** ใส่โดยระบบตอนแสดงฉบับอังกฤษ ห้ามใส่ในไฟล์ */
+  lang?: Lang; thai?: SiteFile;
 }
 
 type Rule = { need?: boolean; test: (v: unknown) => string | null };
@@ -85,7 +90,7 @@ export const parseLayout = (layout: string[]) => layout.map((x) => { const [type
 export function problems(raw: unknown, { demo = false } = {}): string[] {
   const s = raw as SiteFile, out: string[] = [], bad = (m: string) => void out.push(m);
   if (typeof raw !== "object" || raw === null) return ["ไฟล์ต้องเป็น { … }"];
-  for (const k of Object.keys(s)) if (!["slug", "name", "business", "status", "url", "domains", "draft", "logo", "palette", "fonts", "radius", "layout", "content"].includes(k)) bad(`ไม่รู้จักช่อง "${k}"`);
+  for (const k of Object.keys(s)) if (!["slug", "name", "business", "status", "url", "domains", "draft", "logo", "palette", "fonts", "radius", "layout", "content", "en"].includes(k)) bad(`ไม่รู้จักช่อง "${k}"`);
   if (!/^[a-z0-9][a-z0-9-]{1,39}$/.test(s.slug ?? "")) bad("slug: ใช้ a-z 0-9 และ - เท่านั้น");
   if (typeof s.name !== "string" || !s.name.trim() || s.name.length > 48) bad("name: ชื่อร้าน 1–48 ตัวอักษร");
   if (s.logo !== undefined && image.test(s.logo)) bad(`logo: ${image.test(s.logo)}`);
@@ -113,6 +118,11 @@ export function problems(raw: unknown, { demo = false } = {}): string[] {
   }
   if (!demo && s.status !== "draft" && JSON.stringify([s.logo, content]).includes(`"${MOCK}`)) bad("ยังมีช่องรูปตัวอย่าง (mock:) ใส่รูปจริงหรือลบช่องรูปก่อนเปิดเว็บ");
   const seen = new Set<string>();
-  for (const v of Object.values(content)) for (const it of Array.isArray(v?.items) ? (v.items as Any[]) : []) if (typeof it?.id === "string") { if (seen.has(it.id)) bad(`รหัสการ์ดซ้ำ: ${it.id}`); seen.add(it.id); if (it.id in BLOCKS) bad(`รหัสการ์ด "${it.id}" ชนกับชื่อส่วนของหน้า ใช้คำอื่น`); }
+  for (const v of Object.values(content)) for (const it of Array.isArray(v?.items) ? (v.items as Any[]) : []) if (typeof it?.id === "string") { if (seen.has(it.id)) bad(`รหัสการ์ดซ้ำ: ${it.id}`); seen.add(it.id); if (it.id === "en" || it.id in BLOCKS) bad(`รหัสการ์ด "${it.id}" ชนกับชื่อส่วนของหน้า ใช้คำอื่น`); }
+  const en: unknown = s.en ?? {};
+  if (typeof en !== "object" || en === null || Array.isArray(en) || !Object.values(en).every((v) => typeof v === "string" && v.trim() && !/[\u0e01-\u0e3a\u0e40-\u0e7f]/.test(v))) return [...out, "en: ต้องเป็น { \"ข้อความไทย\": \"English\" } และคำแปลห้ามว่างหรือมีอักษรไทย"];
+  const miss = demo || s.status === "live" ? untranslated(s) : []; // ร่างยังแปลไม่ครบได้ เว็บจริงต้องครบ
+  if (miss.length) bad(`en: ยังไม่แปล ${miss.length} ข้อความ เช่น "${miss[0]}"`);
+  if (s.en && !out.length) { const e = inLang(s, "en"); if (e.name.length > 48) bad("en → name: ยาวเกิน 48 ตัวอักษร"); for (const [t, v] of Object.entries(e.content)) { const m = !(demo && t === "contact") && check(v, BLOCKS[t].fields); if (m) bad(`en → ${t} → ${m}`); } }
   return out;
 }

@@ -12,6 +12,7 @@ export default {
       return [
         { source: "/", has, destination: `/s/${s.slug}` },
         { source: "/sitemap.xml", has, destination: `/s/${s.slug}/sitemap.xml` },
+        { source: "/en/:card([a-z0-9][a-z0-9-]{0,23})", has, destination: `/s/${s.slug}/en/:card` },
         { source: "/:card([a-z0-9][a-z0-9-]{0,23})", has, destination: `/s/${s.slug}/:card` },
       ];
     })) };

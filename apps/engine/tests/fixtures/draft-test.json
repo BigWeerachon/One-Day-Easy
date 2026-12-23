@@ -90,5 +90,22 @@
   "draft": {
     "key": "testdraftkey00000000001",
     "until": "2099-12-31"
+  },
+  "en": {
+    "บ้านพร้อมอยู่ ย่านนนทบุรี": "Homes ready to move into in Nonthaburi",
+    "เลือกหลังที่ชอบ แล้วกดถามทาง LINE ได้เลย": "Choose a home you like and ask about it on LINE",
+    "คุยทาง LINE": "Chat on LINE",
+    "บ้านเดี่ยว 2 ชั้น สวนหน้าบ้าน": "2-storey house with front garden",
+    "บางบัวทอง นนทบุรี": "Bang Bua Thong, Nonthaburi",
+    "บ้านชั้นเดียว ใกล้โรงเรียน": "Single-storey house near a school",
+    "ปากเกร็ด นนทบุรี": "Pak Kret, Nonthaburi",
+    "บ้านแฝด รีโนเวทใหม่": "Newly renovated semi-detached house",
+    "ไทรน้อย นนทบุรี": "Sai Noi, Nonthaburi",
+    "ทาวน์โฮมมุม ติดสวน": "Corner townhome next to the park",
+    "บางใหญ่ นนทบุรี": "Bang Yai, Nonthaburi",
+    "นัดดูบ้านได้วันไหน": "When can I view a home?",
+    "นัดล่วงหน้าทาง LINE ได้ทุกวัน": "Any day, if you book ahead on LINE.",
+    "ทุกวัน": "Every day",
+    "ถนนตัวอย่าง นนทบุรี": "Sample Road, Nonthaburi"
   }
 }

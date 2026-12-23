@@ -908,5 +908,25 @@
   "domains": [
     "long.test"
   ],
-  "url": "https://long.test"
+  "url": "https://long.test",
+  "en": {
+    "ทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดส": "Long English sample text to test wrapping Long x",
+    "ทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาว": "Long English sample text to test wrapping Long English sample text to test wrapping Long English sample text to test wrx",
+    "ทดสอบข้อความยาวทดสอบ": "Long English samplex",
+    "ทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อคว": "Long English sample text to test wrappix",
+    "ทดสอบข้อความยาวท": "Long English sax",
+    "ทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาว": "Long English sample text to test wrapping Long English sampx",
+    "ทดสอบข้อความยาวทดสอบข้อค": "Long English sample texx",
+    "ทดสอบข้อความยาวทดสอบข้อความยาวทด": "Long English sample text to tesx",
+    "/เดือน": "Long x",
+    "สอง": "Lox",
+    "รูป 1": "Longx",
+    "รูป 2": "Longx",
+    "รูป 3": "Longx",
+    "ข้อมูลทดสอบ": "Long Englix",
+    "ทดสอบข้อความยาวทดสอบข้อความยาว": "Long English sample text to tx",
+    "ทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาว": "Long English sample text to test wrapping Long English sample text to test wrapping Long English sample text to test wrapping Long English sample text to test wrapping Long English sample text to test wrapping Long English sample text to tx",
+    "ทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบ": "Long English sample text to test wrapping Long English sample text to test wrapx",
+    "ทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อความยาวทดสอบข้อคว": "Long English sample text to test wrapping Long English sample text to test wrapping Long English sample text to test wrapping Long English sample text to test wrapping Long English sample text to test wrapping Long English sample text to test wrapping Long English sample text to test wrapping Long English sample text to test wrapping Long English sample text to test wrapping Long English sample tx"
+  }
 }

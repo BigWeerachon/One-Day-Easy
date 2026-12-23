@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { askText, cardsOf, lineChatUrl } from "../lib/cards.ts";
 import { BLOCKS, BUSINESSES, problems, type SiteFile } from "../lib/schema.ts";
 import { contrast, PALETTES, themeVars } from "../lib/theme.ts";
+import { inLang, untranslated } from "../lib/i18n.ts";
 import { PATTERNS, BLOCK_INFO } from "../lib/patterns.ts";
 import { allDemos, draftByKey, siteBySlug } from "../lib/sites.ts";
 process.env.SITES_DIR = "tests/fixtures";
@@ -36,3 +37,12 @@ test("ทุกธุรกิจมีแพทเทิร์นและต�
 });
 test("ช่องรูปตัวอย่างขึ้นเว็บจริงไม่ได้ แต่ใช้ในร่างได้", () => { const mock = (s: any) => (s.content.houses.items[0].img = "mock:หน้าบ้าน"); fails(mock, /ยังมีช่องรูปตัวอย่าง/); const s: any = JSON.parse(readFileSync("tests/fixtures/draft-test.json", "utf8")); mock(s); assert.deepEqual(problems(s), []); });
 test("รหัสการ์ดชนชื่อส่วนไม่ผ่าน", () => fails((s) => (s.content.houses.items[0].id = "contact"), /ชนกับชื่อส่วน/));
+test("สองภาษา: แปลไม่ครบขึ้นเว็บจริงไม่ได้ แต่ร่างแสดงไทยแทนได้", () => {
+  fails((s) => delete s.en, /ยังไม่แปล \d+ ข้อความ/); fails((s) => (s.content.hero.title = "ข้อความใหม่"), /ยังไม่แปล 1 ข้อความ เช่น "ข้อความใหม่"/);
+  fails((s) => (s.en["บ้านดีมีสวน"] = "บ้าน"), /en: ต้องเป็น/); fails((s) => (s.en["บ้านพร้อมอยู่ ย่านนนทบุรี"] = "x".repeat(49)), /en → hero → title: ยาวเกิน 48/); fails((s) => (s.content.houses.items[0].id = "en"), /ชนกับชื่อส่วน/);
+  const d = JSON.parse(readFileSync("tests/fixtures/draft-test.json", "utf8")) as SiteFile; assert.deepEqual(problems(d), []); assert.equal(untranslated(d).length, 1); assert.equal(inLang(d, "en").name, d.name);
+});
+test("ข้อความแชทฉบับอังกฤษมีชื่อไทยให้ร้านรู้ว่ารายการไหน", () => {
+  const s = inLang(base(), "en"), c = cardsOf(s.content, "en")[0];
+  assert.equal(askText(c, "https://baan.test/en/bn-001", "en", "บ้านเดี่ยว 2 ชั้น สวนหน้าบ้าน"), "I'm interested in: 2-storey house with front garden (บ้านเดี่ยว 2 ชั้น สวนหน้าบ้าน)\n฿3,290,000 · For sale · 3 bedrooms · 2 bathrooms · Land 52 sq wah (208 sq m) · Bang Bua Thong, Nonthaburi\nhttps://baan.test/en/bn-001");
+});
