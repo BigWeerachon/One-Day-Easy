@@ -1,0 +1,212 @@
+{
+  "slug": "cafe",
+  "name": "กาแฟริมคลอง",
+  "business": "cafe",
+  "palette": "apple",
+  "fonts": "clean",
+  "radius": 20,
+  "layout": [
+    "hero:center",
+    "gallery:strip",
+    "menu:cards",
+    "feature",
+    "highlights",
+    "reviews",
+    "faq",
+    "contact"
+  ],
+  "content": {
+    "hero": {
+      "title": "นั่งช้าๆ ริมคลอง กับกาแฟคั่วเอง",
+      "subtitle": "คาเฟ่เล็กในสวน ขนมอบใหม่ทุกเช้า ทัก LINE สั่งเค้กล่วงหน้าได้",
+      "cta": "ทัก LINE ร้าน",
+      "image": "mock:มุมริมน้ำของร้าน แนวนอน"
+    },
+    "gallery": {
+      "items": [
+        {
+          "src": "mock:โต๊ะริมน้ำ",
+          "alt": "โต๊ะริมน้ำ"
+        },
+        {
+          "src": "mock:เคาน์เตอร์กาแฟ",
+          "alt": "เคาน์เตอร์กาแฟ"
+        },
+        {
+          "src": "mock:มุมหนังสือ",
+          "alt": "มุมหนังสือ"
+        },
+        {
+          "src": "mock:สวนหลังร้าน",
+          "alt": "สวนหลังร้าน"
+        },
+        {
+          "src": "mock:ขนมหน้าตู้",
+          "alt": "ขนมหน้าตู้"
+        }
+      ]
+    },
+    "menu": {
+      "title": "เมนูเด่น",
+      "subtitle": "เมนูทั้งหมดดูที่ร้าน",
+      "items": [
+        {
+          "id": "latte",
+          "name": "ลาเต้เย็น",
+          "price": 75,
+          "tag": "ขายดี",
+          "img": "mock:ลาเต้เย็น"
+        },
+        {
+          "id": "orange",
+          "name": "กาแฟส้มยูซุ",
+          "price": 95,
+          "img": "mock:กาแฟส้มยูซุ"
+        },
+        {
+          "id": "matcha",
+          "name": "มัทฉะลาเต้",
+          "price": 95,
+          "img": "mock:มัทฉะลาเต้"
+        },
+        {
+          "id": "croissant",
+          "name": "ครัวซองต์เนยสด",
+          "price": 85,
+          "tag": "อบใหม่ทุกเช้า",
+          "img": "mock:ครัวซองต์"
+        },
+        {
+          "id": "basque",
+          "name": "บาสก์ชีสเค้ก",
+          "price": 145,
+          "img": "mock:บาสก์ชีสเค้ก"
+        },
+        {
+          "id": "cake",
+          "name": "เค้กสั่งทำ 1 ปอนด์",
+          "desc": "เลือกรสและข้อความหน้าเค้กได้",
+          "img": "mock:เค้กสั่งทำ"
+        }
+      ]
+    },
+    "feature": {
+      "items": [
+        {
+          "title": "คั่วเมล็ดเองทุกสัปดาห์",
+          "desc": "เราเลือกเมล็ดจากเชียงรายและคั่วครั้งละน้อย ถามบาริสต้าได้ว่าสัปดาห์นี้มีตัวไหน",
+          "img": "mock:เครื่องคั่วกาแฟ"
+        },
+        {
+          "title": "สั่งเค้กสำหรับวันพิเศษ",
+          "desc": "บอกจำนวนคน รสที่ชอบ และวันที่รับ ทางร้านจะตอบราคาในแชท",
+          "img": "mock:เค้กวันเกิด",
+          "cta": "ถามเรื่องเค้ก"
+        }
+      ]
+    },
+    "highlights": {
+      "items": [
+        {
+          "title": "Wi-Fi และปลั๊ก",
+          "desc": "มีปลั๊กทุกโต๊ะในห้องแอร์"
+        },
+        {
+          "title": "สัตว์เลี้ยงมาได้",
+          "desc": "โซนสวนและริมน้ำ กรุณาใช้สายจูง"
+        },
+        {
+          "title": "จอดรถได้ 12 คัน",
+          "desc": "ที่จอดอยู่ฝั่งตรงข้ามร้าน"
+        }
+      ]
+    },
+    "reviews": {
+      "source": "ตัวอย่าง ไม่ใช่รีวิวจริง",
+      "items": [
+        {
+          "name": "ลูกค้าตัวอย่าง 1",
+          "text": "นั่งทำงานได้ทั้งเช้า เงียบดี"
+        },
+        {
+          "name": "ลูกค้าตัวอย่าง 2",
+          "text": "ครัวซองต์มาเช้าๆ ยังอุ่นอยู่"
+        },
+        {
+          "name": "ลูกค้าตัวอย่าง 3",
+          "text": "พาหมามาเดินเล่นได้ พนักงานใจดี"
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "สั่งเค้กต้องล่วงหน้ากี่วัน",
+          "a": "อย่างน้อย 2 วัน"
+        },
+        {
+          "q": "มีนมทางเลือกไหม",
+          "a": "มีนมโอ๊ตและนมถั่วเหลือง เพิ่ม 15 บาท"
+        },
+        {
+          "q": "ถ่ายพรีเวดดิ้งได้ไหม",
+          "a": "ได้ ทัก LINE แจ้งวันและจำนวนคนก่อน"
+        }
+      ]
+    },
+    "contact": {
+      "days": "ทุกวัน",
+      "open": "07:30",
+      "close": "17:00",
+      "address": "ริมคลองตัวอย่าง อ.เมือง จ.นนทบุรี"
+    }
+  },
+  "en": {
+    "กาแฟริมคลอง": "Rim Khlong Coffee",
+    "นั่งช้าๆ ริมคลอง กับกาแฟคั่วเอง": "Slow down by the canal with house-roasted coffee",
+    "คาเฟ่เล็กในสวน ขนมอบใหม่ทุกเช้า ทัก LINE สั่งเค้กล่วงหน้าได้": "A small garden cafe with fresh bakes every morning. Order cakes ahead on LINE.",
+    "ทัก LINE ร้าน": "Message us",
+    "โต๊ะริมน้ำ": "Waterside tables",
+    "เคาน์เตอร์กาแฟ": "Coffee bar",
+    "มุมหนังสือ": "Book corner",
+    "สวนหลังร้าน": "Back garden",
+    "ขนมหน้าตู้": "Pastry counter",
+    "เมนูเด่น": "Favourites",
+    "เมนูทั้งหมดดูที่ร้าน": "See the full menu at the cafe",
+    "ลาเต้เย็น": "Iced latte",
+    "ขายดี": "Best seller",
+    "กาแฟส้มยูซุ": "Yuzu orange coffee",
+    "มัทฉะลาเต้": "Matcha latte",
+    "ครัวซองต์เนยสด": "Fresh butter croissant",
+    "อบใหม่ทุกเช้า": "Fresh every day",
+    "บาสก์ชีสเค้ก": "Basque cheesecake",
+    "เค้กสั่งทำ 1 ปอนด์": "Custom cake, 1 pound",
+    "เลือกรสและข้อความหน้าเค้กได้": "Choose the flavour and the message on top",
+    "คั่วเมล็ดเองทุกสัปดาห์": "We roast our own beans every week",
+    "เราเลือกเมล็ดจากเชียงรายและคั่วครั้งละน้อย ถามบาริสต้าได้ว่าสัปดาห์นี้มีตัวไหน": "We choose beans from Chiang Rai and roast in small batches. Ask the barista what we have this week.",
+    "สั่งเค้กสำหรับวันพิเศษ": "Order a cake for a special day",
+    "บอกจำนวนคน รสที่ชอบ และวันที่รับ ทางร้านจะตอบราคาในแชท": "Tell us how many people, the flavour you like and the pick-up date. We'll reply with a price in the chat.",
+    "ถามเรื่องเค้ก": "Ask about cakes",
+    "Wi-Fi และปลั๊ก": "Wi-Fi and power outlets",
+    "มีปลั๊กทุกโต๊ะในห้องแอร์": "An outlet at every table in the air-conditioned room",
+    "สัตว์เลี้ยงมาได้": "Pets welcome",
+    "โซนสวนและริมน้ำ กรุณาใช้สายจูง": "In the garden and waterside areas. Please use a leash.",
+    "จอดรถได้ 12 คัน": "Parking for 12 cars",
+    "ที่จอดอยู่ฝั่งตรงข้ามร้าน": "The car park is across the road",
+    "ตัวอย่าง ไม่ใช่รีวิวจริง": "Sample, not a real review",
+    "ลูกค้าตัวอย่าง 1": "Sample customer 1",
+    "นั่งทำงานได้ทั้งเช้า เงียบดี": "Quiet enough to work here all morning",
+    "ลูกค้าตัวอย่าง 2": "Sample customer 2",
+    "ครัวซองต์มาเช้าๆ ยังอุ่นอยู่": "Come early and the croissants are still warm",
+    "ลูกค้าตัวอย่าง 3": "Sample customer 3",
+    "พาหมามาเดินเล่นได้ พนักงานใจดี": "We walked our dog here and the staff were kind",
+    "สั่งเค้กต้องล่วงหน้ากี่วัน": "How far ahead should I order a cake?",
+    "อย่างน้อย 2 วัน": "At least 2 days.",
+    "มีนมทางเลือกไหม": "Do you have plant-based milk?",
+    "มีนมโอ๊ตและนมถั่วเหลือง เพิ่ม 15 บาท": "Yes, oat and soy milk for 15 baht extra.",
+    "ถ่ายพรีเวดดิ้งได้ไหม": "Can we take pre-wedding photos?",
+    "ได้ ทัก LINE แจ้งวันและจำนวนคนก่อน": "Yes. Message us first with the date and number of people.",
+    "ทุกวัน": "Every day",
+    "ริมคลองตัวอย่าง อ.เมือง จ.นนทบุรี": "Sample canalside, Mueang, Nonthaburi"
+  }
+}

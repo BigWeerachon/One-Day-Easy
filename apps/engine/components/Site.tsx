@@ -1,86 +1,85 @@
 import QRCode from "qrcode";
-import { TEMPLATES } from "@ode/blocks/blocks";
-import { themeFor } from "@ode/blocks/themes";
-import { promptPayPayload } from "@ode/blocks/promptpay";
-import type { SiteRow } from "@/lib/sites";
+import { CARD_BLOCKS, lineAddUrl, toCard } from "@/lib/cards";
+import { ui } from "@/lib/i18n";
+import { parseLayout, type Any, type SiteFile } from "@/lib/schema";
+import { themeVars } from "@/lib/theme";
+import LineButton, { baseUrl, type Mode } from "./LineButton";
+import Media from "./Media";
 
-type Any = Record<string, unknown>;
-const arr = <T,>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
+const NAV = [...CARD_BLOCKS, "gallery", "places", "people", "faq"];
 const str = (v: unknown) => (typeof v === "string" ? v : "");
-const num = (v: unknown) => (typeof v === "number" && isFinite(v) ? v : null);
-const thb = (n: number | null) => (n == null ? "" : `฿${n.toLocaleString("th-TH")}`);
+const num = (v: unknown) => (typeof v === "number" ? v : null);
+const items = (b?: Any) => (b?.items as Any[] | undefined) ?? [];
+const order = (i: number) => ({ "--i": i }) as React.CSSProperties;
+export const phoneText = (p: string) => (p.length === 10 ? `${p.slice(0, 3)}-${p.slice(3, 6)}-${p.slice(6)}` : `${p.slice(0, 2)}-${p.slice(2, 5)}-${p.slice(5)}`);
+export const qr = (text: string) => QRCode.toString(text, { type: "svg", margin: 1, errorCorrectionLevel: "M" });
 
-/** รูป: อนุญาตเฉพาะ https: หรือไฟล์ของลูกค้า (file:<id>) · อย่างอื่นไม่แสดง */
-function src(v: unknown, fileQuery: string): string | null {
-  const s = str(v);
-  if (/^file:\d+$/.test(s)) return `/files/${s.slice(5)}${fileQuery}`;
-  try { const u = new URL(s); return u.protocol === "https:" ? u.toString() : null; } catch { return null; }
-}
-const Img = ({ s, alt, q, className }: { s: unknown; alt: string; q: string; className?: string }) => { const u = src(s, q); return u ? <img src={u} alt={alt} loading="lazy" className={className} /> : null; };
-const Section = ({ id, title, children, alt }: { id: string; title?: string; children: React.ReactNode; alt?: boolean }) => (
-  <section id={id} className={"sx" + (alt ? " alt" : "")}><div className="wrap">{!!title && <h2>{title}</h2>}{children}</div></section>
-);
-
-async function qrSvg(text: string) {
-  return QRCode.toString(text, { type: "svg", margin: 1, errorCorrectionLevel: "M" });
-}
-
-export default async function Site({ site, fileQuery = "" }: { site: SiteRow; fileQuery?: string }) {
-  const c = site.config as Record<string, Any>;
-  const tpl = TEMPLATES.find((t) => t.id === site.template);
-  const t = themeFor(site.template, site.config);
-  const order = (tpl?.blocks ?? Object.keys(c)).filter((b) => c[b] && typeof c[b] === "object");
-  const hero = c.hero ?? {}, line = c.line ?? {}, hours = c.hours ?? {};
-  const lineUrl = /^@[\w.-]{2,}$/.test(str(line.id)) ? `https://line.me/R/ti/p/${encodeURIComponent(str(line.id))}` : null;
-  const style = { "--p": t.primary, "--a": t.accent, "--bg": t.bg, "--sf": t.surface, "--tx": t.text, "--r": `${t.radius}px`, "--font": t.font, "--hfont": t.heading } as React.CSSProperties;
-  const blocks: Record<string, () => Promise<React.ReactNode> | React.ReactNode> = {
-    hero: () => (
-      <header className="hero"><div className="wrap hero-in">
-        <div>{!!hours.open && <div className="eyebrow">เปิด {str(hours.days)} {str(hours.open)}–{str(hours.close)}</div>}
-          <h1>{str(hero.title) || site.clientName}</h1>{!!hero.subtitle && <p className="lead">{str(hero.subtitle)}</p>}
-          {!!hero.cta && <a className="cta" href={lineUrl ?? "#contact"}>{str(hero.cta)}</a>}</div>
-        <Img s={hero.image} alt={str(hero.title) || site.clientName} q={fileQuery} className="hero-img" />
-      </div></header>),
-    menu: () => <Section id="menu" title="เมนู"><div className="grid">{arr<Any>(c.menu.items).map((m, i) => (
-      <div className="card item" key={i}><Img s={m.img} alt={str(m.name)} q={fileQuery} /><div className="row"><b>{str(m.name)}</b><span className="price">{thb(num(m.price))}</span></div>
-        <div className="meta">{num(m.spicy) ? "🌶".repeat(Math.min(3, num(m.spicy)!)) : ""} {m.tag ? <span className="tag">{str(m.tag)}</span> : null}</div></div>))}</div></Section>,
-    sets: () => <Section id="sets" title="ชุดคุ้มค่า" alt><div className="grid">{arr<Any>(c.sets.items).map((m, i) => (
-      <div className="card item" key={i}><b>{str(m.name)}</b><div className="meta">สำหรับ {num(m.for) ?? "-"} คน</div><div className="row"><span className="price">{thb(num(m.price))}</span>{num(m.was) ? <s className="meta">{thb(num(m.was))}</s> : null}</div></div>))}</div></Section>,
-    rooms: () => <Section id="rooms" title="ห้องพัก"><div className="grid">{arr<Any>(c.rooms.items).map((m, i) => (
-      <div className="card item" key={i}><Img s={arr(m.img)[0]} alt={str(m.name)} q={fileQuery} /><b>{str(m.name)}</b><div className="row"><span className="meta">{num(m.guests) ?? "-"} ท่าน</span><span className="price">{thb(num(m.price))}/คืน</span></div></div>))}</div></Section>,
-    services: () => <Section id="services" title="บริการ"><div className="grid">{arr<Any>(c.services.items).map((m, i) => (
-      <div className="card item" key={i}><b>{str(m.name)}</b>{!!m.desc && <p className="meta">{str(m.desc)}</p>}<div className="row"><span className="meta">{str(m.duration)}</span><span className="price">{thb(num(m.price))}</span></div></div>))}</div></Section>,
-    courses: () => <Section id="courses" title="คอร์สเรียน"><div className="grid">{arr<Any>(c.courses.items).map((m, i) => (
-      <div className="card item" key={i}><b>{str(m.name)}</b><div className="meta">{str(m.age)} {str(m.schedule)}</div><span className="price">{thb(num(m.price))}</span></div>))}</div></Section>,
-    products: () => <Section id="products" title="สินค้า"><div className="grid">{arr<Any>(c.products.items).map((m, i) => (
-      <div className="card item" key={i}><Img s={m.img} alt={str(m.name)} q={fileQuery} /><div className="row"><b>{str(m.name)}</b><span className="price">{thb(num(m.price))}</span></div>{num(m.stock) === 0 && <span className="tag">สินค้าหมด</span>}</div>))}</div></Section>,
-    pricing: () => <Section id="pricing" title="แพ็กเกจ" alt><div className="grid">{arr<Any>(c.pricing.plans).map((m, i) => (
-      <div className="card item plan" key={i}><b>{str(m.name)}</b><div className="big">{thb(num(m.monthly))}<small>/เดือน</small></div>{num(m.yearly) ? <div className="meta">หรือ {thb(num(m.yearly))}/ปี</div> : null}
-        <ul>{arr<string>(m.features).slice(0, 8).map((f, j) => <li key={j}>{str(f)}</li>)}</ul></div>))}</div></Section>,
-    reviews: () => <Section id="reviews" title="รีวิวจากลูกค้า"><div className="stars" aria-label={`คะแนน ${num(c.reviews.rating) ?? "-"} จาก 5`}>{"★".repeat(Math.round(num(c.reviews.rating) ?? 0))} <span className="meta">{num(c.reviews.rating)?.toFixed(1)} · {num(c.reviews.count) ?? 0} รีวิว {c.reviews.source ? `จาก ${str(c.reviews.source)}` : ""}</span></div>
-      <div className="grid">{arr<Any>(c.reviews.items).slice(0, 6).map((m, i) => <blockquote className="card item" key={i}>“{str(m.text)}”<footer className="meta">— {str(m.name)}</footer></blockquote>)}</div></Section>,
-    gallery: () => <Section id="gallery" title="บรรยากาศ"><div className="gallery">{arr<Any>(c.gallery.images).slice(0, 12).map((m, i) => <Img key={i} s={m.src} alt={str(m.alt)} q={fileQuery} />)}</div></Section>,
-    faq: () => <Section id="faq" title="คำถามที่พบบ่อย" alt>{arr<Any>(c.faq.items).slice(0, 10).map((m, i) => <details className="card faq" key={i}><summary>{str(m.q)}</summary><p>{str(m.a)}</p></details>)}</Section>,
-    hours: () => null, line: () => null, map: () => null, promptpay: () => null, legal: () => null, // อยู่ในส่วนติดต่อ/ท้ายเว็บ
-  };
-  const body = await Promise.all(order.map(async (b) => <div key={b}>{await (blocks[b]?.() ?? null)}</div>));
-  const lineQr = lineUrl ? await qrSvg(lineUrl) : null;
-  let ppQr: string | null = null;
-  try { if (c.promptpay?.id) ppQr = await qrSvg(promptPayPayload(str(c.promptpay.id))); } catch { ppQr = null; }
-  const map = c.map ?? {}, lat = num(map.lat), lng = num(map.lng);
-  const hasContact = lineUrl || hours.open || map.address || ppQr;
+export function Shell({ site, mode, page = "", children }: { site: SiteFile; mode: Mode; /** รหัสการ์ด ถ้าเป็นหน้าการ์ด */ page?: string; children: React.ReactNode }) {
+  const t = ui(site.lang), other = site.lang === "en" ? "th" : "en", base = baseUrl(site, mode), nav = parseLayout(site.layout).filter((b) => NAV.includes(b.type)).slice(0, 5);
   return (
-    <div className={"site" + (t.dark ? " dark" : "")} style={style}>
-      <nav className="top"><div className="wrap row"><b className="brand">{site.clientName}</b>{lineUrl && <a className="cta sm" href={lineUrl}>แอด LINE</a>}</div></nav>
-      {body}
-      {hasContact && <Section id="contact" title="ติดต่อ & เวลาเปิด" alt><div className="grid">
-        {!!(hours.open || hours.days) && <div className="card item"><b>เวลาเปิด</b><p>{str(hours.days)} {str(hours.open)}–{str(hours.close)}</p>{!!hours.last_order && <p className="meta">สั่งรอบสุดท้าย {str(hours.last_order)}</p>}</div>}
-        {!!map.address && <div className="card item"><b>ที่ตั้ง</b><p>{str(map.address)}</p>{lat != null && lng != null && <a href={`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`} target="_blank" rel="noopener">เปิดแผนที่</a>}</div>}
-        {lineQr && <div className="card item qr"><b>LINE {str(line.id)}</b><div dangerouslySetInnerHTML={{ __html: lineQr }} /><a className="cta" href={lineUrl!}>แชทกับร้าน</a></div>}
-        {ppQr && <div className="card item qr"><b>ชำระผ่านพร้อมเพย์</b><div dangerouslySetInnerHTML={{ __html: ppQr }} /></div>}
-      </div></Section>}
-      <footer className="foot"><div className="wrap">{!!c.legal?.pdpa && <details><summary>นโยบายความเป็นส่วนตัว</summary><p>{str(c.legal.pdpa)}</p></details>}
-        <p className="meta">© {new Date().getFullYear()} {site.clientName} · ทำเว็บโดย One Day Easy</p></div></footer>
+    <div className="site" lang={site.lang ?? "th"} data-business={site.business} style={themeVars(site) as React.CSSProperties}>
+      {site.lang === "en" && <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.lang="en"' }} />}
+      {mode !== "live" && <aside className="ribbon" aria-label={t.status}>{mode === "demo" ? t.demo : t.draft(site.name)}</aside>}
+      <header className="top"><div className="wrap"><a className="brand link" href={base} style={{ textDecoration: "none" }}>{site.logo && <Media src={site.logo} />}<span>{site.name}</span></a>
+        <nav className="menu" aria-label={t.nav}>{nav.map((b) => <a key={b.type} href={`${base}#${b.type}`}>{str(site.content[b.type].title) || t.titles[b.type]}</a>)}</nav>
+        <a className="lang" href={baseUrl(site, mode, other) + (page && `/${page}`)} lang={other} hrefLang={other}>{other === "en" ? <>EN<span className="sr"> English version</span></> : <>ไทย<span className="sr"> เปิดฉบับภาษาไทย</span></>}</a>
+        <LineButton site={site} mode={mode} label={t.line} small /></div></header>
+      <main>{children}</main>
+      <footer className="foot"><div className="wrap"><p className="meta">© {new Date().getFullYear()} {site.name} · {t.by}</p></div></footer>
     </div>
   );
+}
+
+export default async function Site({ site, mode }: { site: SiteFile; mode: Mode }) {
+  const t = ui(site.lang), c = site.content, base = baseUrl(site, mode), blocks = parseLayout(site.layout), firstCards = blocks.find((b) => CARD_BLOCKS.includes(b.type))?.type;
+  const ct = c.contact ?? {}, line = str(ct.line), phone = str(ct.phone), lat = num(ct.lat), lng = num(ct.lng);
+  const map = lat != null && lng != null ? `${lat},${lng}` : str(ct.address), lineQr = mode === "demo" ? "" : await qr(lineAddUrl(line));
+
+  const cards = (type: string, variant: string) => <div className={`grid${variant === "list" ? " list" : ""}`} style={{ "--cols": type === "works" || [2, 4].includes(items(c[type]).length) ? 2 : undefined } as React.CSSProperties}>{items(c[type]).map((m, i) => {
+    const k = toCard(type, m, site.lang), was = num(m.was), page = k.imgs.length > 1 || k.more.length > 0 || k.story.length > 0;
+    return <article className="card" id={k.id} key={k.id} data-reveal style={order(i % 3)}>
+      {k.img && <Media src={k.img} alt={k.title} />}
+      <h3>{k.title}</h3>
+      {k.price && <p className="price">{k.price}{was != null && <> <s className="meta">{t.baht(was)}</s></>}</p>}
+      {k.facts.length > 0 && <p className="meta">{k.facts.join(" · ")}</p>}
+      {!!num(m.spicy) && <p className="meta">{t.spicy(num(m.spicy)!)}</p>}
+      {k.desc && <p className="meta">{k.desc}</p>}
+      {Array.isArray(m.features) && <ul className="meta">{(m.features as string[]).map((f) => <li key={f}>{f}</li>)}</ul>}
+      {k.closed && <span className="tag">{k.closed}</span>}
+      {(!k.closed || page) && <div className="act">{!k.closed && <LineButton site={site} mode={mode} card={k} label={type === "works" ? t.askWork : variant === "list" ? t.askShort : t.ask} small />}{page && <a className="link" href={`${base}/${k.id}`}>{t.details}<span className="sr"> {k.title}</span></a>}</div>}
+    </article>; })}</div>;
+
+  const body = (type: string, variant: string): React.ReactNode => {
+    const list = items(c[type]), b = c[type];
+    if (CARD_BLOCKS.includes(type)) return cards(type, variant);
+    switch (type) {
+      case "highlights": case "steps": return <ol className={`grid${list.length === 3 ? " c3t" : ""}`} style={{ "--cols": list.length } as React.CSSProperties}>{list.map((m, i) => <li className="card" key={i} data-reveal style={order(i)}>{type === "steps" && <span className="n">{t.step(i + 1)}</span>}<h3>{str(m.title)}</h3><p className="meta">{str(m.desc)}</p></li>)}</ol>;
+      case "feature": return <div className="rows">{list.map((m, i) => <div className="rw" key={i}>{!!m.img && <Media src={str(m.img)} alt={str(m.title)} />}<div className="rw-text" data-reveal><h2>{str(m.title)}</h2><p>{str(m.desc)}</p>{!!m.cta && <LineButton site={site} mode={mode} label={str(m.cta)} />}</div></div>)}</div>;
+      case "gallery": return <div className={`gallery${variant === "strip" ? " strip" : list.length % 3 ? "" : " g3"}`} {...(variant === "strip" ? { tabIndex: 0, role: "group", "aria-label": t.scroll } : {})}>{list.map((m, i) => <Media key={i} i={i} src={str(m.src)} alt={str(m.alt)} size={variant === "strip" ? "1600×1200" : "1200×1200"} />)}</div>;
+      case "places": return <ul className="places">{list.map((m, i) => <li key={i}><b>{str(m.name)}</b><span>{str(m.distance)}</span></li>)}</ul>;
+      case "people": return <div className="grid people">{list.map((m, i) => <article className="card" key={i} data-reveal style={order(i)}>{!!m.img && <Media src={str(m.img)} alt={str(m.name)} size="1200×1200" />}<h3>{str(m.name)}</h3><p className="meta">{str(m.role)}</p>{!!m.desc && <p>{str(m.desc)}</p>}</article>)}</div>;
+      case "logos": return <ul className="logos">{list.map((m, i) => <li key={i}>{str(m.name)}</li>)}</ul>;
+      case "reviews": return <div className={variant === "quote" ? "narrow" : "grid"}>{list.slice(0, variant === "quote" ? 1 : 6).map((m, i) => <blockquote className="card" key={i} data-reveal style={order(i)}><p>“{str(m.text)}”</p><footer className="meta">{str(m.name)}</footer></blockquote>)}</div>;
+      case "faq": return <div className="narrow">{list.map((m, i) => <details className="faq" key={i}><summary>{str(m.q)}</summary><p>{str(m.a)}</p></details>)}</div>;
+      default: return <div className="grid" style={{ "--cols": 4 } as React.CSSProperties}>
+        <div className="card"><h3>LINE</h3>{mode === "demo" ? <p className="meta">{t.demoLine}</p> : <><p className="meta">LINE ID: {line}</p><div className="qr mouse" role="img" aria-label={t.qrAdd(line)} dangerouslySetInnerHTML={{ __html: lineQr }} /><p className="mouse meta">{t.scan}</p><span className="touch"><LineButton site={site} mode={mode} label={t.line} small /></span></>}</div>
+        <div className="card"><h3>{t.call}</h3>{phone ? <a className="link" href={`tel:${phone}`}>{phoneText(phone)}</a> : <p className="meta">{t.demoPhone}</p>}</div>
+        {!!(b.open || b.days) && <div className="card"><h3>{t.hours}</h3><p>{str(b.days)}</p>{!!b.open && <p>{str(b.open)}{b.close ? `–${str(b.close)}` : ""}</p>}</div>}
+        {!!map && <div className="card"><h3>{t.where}</h3><p>{str(b.address)}</p>{mode !== "demo" && <a className="link" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(map)}`} target="_blank" rel="noopener">{t.map}</a>}</div>}
+      </div>;
+    }
+  };
+
+  return <Shell site={site} mode={mode}>{blocks.map(({ type, variant }, i) => {
+    const b = c[type];
+    if (type === "hero") return <section key={type} className={`hero v-${variant}`} data-block="hero" data-variant={variant}>
+      {variant === "cover" && !!b.image && <Media src={str(b.image)} size="2400×1350" eager />}
+      <div className="wrap hero-in"><div className="hero-text" data-reveal><h1>{str(b.title)}</h1>{!!b.subtitle && <p className="lead">{str(b.subtitle)}</p>}
+        <div className="actions"><LineButton site={site} mode={mode} label={str(b.cta) || t.line} />{firstCards && <a className="link" href={`#${firstCards}`}>{t.see(str(c[firstCards].title) || t.titles[firstCards])}</a>}</div></div>
+        {variant !== "cover" && !!b.image && <Media src={str(b.image)} size="2400×1350" eager />}</div></section>;
+    const review = type === "reviews" && [num(b.rating) != null && t.rating(num(b.rating)!), num(b.count) != null && t.count(num(b.count)!), t.source(str(b.source))].filter(Boolean).join(" · ");
+    const sub = str(b.subtitle) || review;
+    return <section key={type} id={type} className={`sx ${i % 2 ? "on-sf" : "on-bg"}`} data-block={type} data-variant={variant}><div className="wrap">
+      {type !== "feature" && <div className="sx-head" data-reveal><h2>{str(b.title) || t.titles[type]}</h2>{sub && <p className="lead">{sub}</p>}</div>}{body(type, variant)}</div></section>;
+  })}</Shell>;
 }

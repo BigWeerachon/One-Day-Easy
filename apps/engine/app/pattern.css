@@ -1,0 +1,63 @@
+/* โครง: การจัดวาง ระยะ คอลัมน์ ขนาดจอ · ใส่ดีไซน์ใหม่ไม่ต้องแก้ไฟล์นี้
+   มือถือ = ค่าเริ่มต้น · แท็บเล็ต ≥ 735px · คอม ≥ 1069px */
+:root{--wrap:1120px;--side:20px;--gap:16px;--section:56px;--pad:20px}
+@media(min-width:735px){:root{--side:32px;--gap:20px;--section:80px;--pad:24px}}
+@media(min-width:1069px){:root{--gap:24px;--section:112px;--pad:28px}}
+*{box-sizing:border-box}body{margin:0}html{scroll-padding-top:72px}
+.site{min-height:100dvh}.site,.site *{overflow-wrap:anywhere}
+:where(.site) :where(h1,h2,h3,p,ul,ol,figure,blockquote){margin:0;padding:0;text-wrap:pretty;list-style:none}:where(.site) :where(h1,h2){text-wrap:balance}
+.wrap{max-width:calc(var(--wrap) + var(--side)*2);margin:0 auto;padding-inline:var(--side)}
+.top{position:sticky;top:0;z-index:5;padding-block:8px}
+.top .wrap{display:flex;align-items:center;gap:8px}@media(min-width:735px){.top .wrap{gap:20px}}.brand{display:flex;align-items:center;gap:8px;min-width:0;margin-right:auto}
+.logo{height:28px;width:auto;max-width:120px;object-fit:contain}
+.brand span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.35}
+.lang{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;flex:none}
+.menu{display:none;gap:4px 20px}.menu a{display:inline-flex;align-items:center;min-height:44px}@media(min-width:1069px){.menu{display:flex}}
+.ribbon{text-align:center;padding:8px var(--side)}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:4px 24px;flex:none;max-width:100%;text-align:center}
+.cta.sm{min-height:44px;padding-inline:18px}.link{display:inline-flex;align-items:center;min-height:44px}
+/* ส่วนของหน้า */
+.sx{padding-block:var(--section)}
+.sx-head{display:grid;gap:10px;max-width:720px;margin:0 auto calc(var(--gap)*2);text-align:center}
+.grid{display:grid;gap:var(--gap);grid-template-columns:minmax(0,1fr)}
+@media(min-width:735px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.c3t{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1069px){.grid{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))}}
+.card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:var(--pad)}
+.card>.media{margin:calc(var(--pad)*-1) calc(var(--pad)*-1) 8px}
+.act{display:grid;gap:4px;margin-top:auto;padding-top:8px}.act .cta{width:100%}.act .link{justify-content:center}
+.card>.tag{align-self:flex-start}
+/* รูป: จองที่ไว้ก่อนโหลด หน้าไม่กระโดด */
+.media{display:block;aspect-ratio:var(--ratio,4/3);overflow:hidden}.media img{display:block;width:100%;height:100%;object-fit:cover}
+.ph{width:100%;height:100%;display:grid;place-content:center;gap:2px;text-align:center;padding:12px}
+/* hero */
+.hero{padding-block:clamp(48px,9vw,104px) var(--section)}
+.hero-in{display:grid;gap:clamp(32px,5vw,56px)}.hero-text{display:grid;gap:16px;justify-items:center;text-align:center;max-width:820px;margin-inline:auto}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 24px;margin-top:8px}
+@media(min-width:735px){.hero .media{--ratio:16/9}}
+@media(min-width:735px){.hero.v-split .hero-in:has(.media){grid-template-columns:1.1fr .9fr;align-items:center}.hero.v-split .hero-text{justify-items:start;text-align:left;margin:0}.hero.v-split .actions{justify-content:start}.hero.v-split .media{--ratio:4/3}}
+.hero.v-cover{position:relative;display:grid;align-items:end;min-height:min(80svh,720px)}.hero.v-cover .media{position:absolute;inset:0;aspect-ratio:auto}.hero.v-cover .wrap{position:relative;width:100%}
+/* รายการแบบแถว */
+.grid.list{gap:0 calc(var(--gap)*2);--cols:2}.grid.list .card{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:16px 0;gap:2px 16px;align-content:center}.grid.list .card>*{grid-column:1}.grid.list .media{display:none}.grid.list .act{grid-column:2;grid-row:1/span 9;align-self:center;margin:0;padding:0}
+/* เรื่องเล่า: สลับข้างตั้งแต่แท็บเล็ต */
+.rows{display:grid;gap:var(--section)}.rw{display:grid;gap:24px;align-items:center}.rw-text{display:grid;gap:12px;justify-items:start}
+@media(min-width:735px){.rw:has(.media){grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px)}.rw:nth-child(even):has(.media)>.media{order:2}}
+/* แกลเลอรี */
+.gallery{display:grid;gap:calc(var(--gap)/2);grid-template-columns:repeat(2,minmax(0,1fr))}.gallery .media{--ratio:1}
+@media(min-width:735px){.gallery.g3{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1069px){.gallery:not(.g3){grid-template-columns:repeat(4,minmax(0,1fr))}}
+.gallery.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.gallery.strip .media{--ratio:4/3;flex:0 0 min(78%,420px);scroll-snap-align:start}
+.places{display:grid;gap:0 calc(var(--gap)*2)}.places li{display:flex;justify-content:space-between;gap:16px;padding:16px 0}.places span{flex:none;max-width:50%}
+@media(min-width:735px){.places{grid-template-columns:1fr 1fr}}
+.logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:var(--gap);text-align:center}.logos li{display:grid;place-items:center;min-height:64px}
+.people .media{--ratio:1}.narrow{max-width:760px;margin-inline:auto}
+.faq summary{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq p{padding-bottom:20px}
+.foot{padding-block:28px}
+/* หน้าของการ์ด: คอมแบ่งซ้ายรูป ขวาข้อมูล */
+.one{padding-block:16px var(--section)}.one-in{display:grid;gap:24px;margin-top:8px}.shots{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}.shots .media:first-child{grid-column:1/-1}
+.info{display:grid;gap:16px;align-content:start}.facts{display:flex;flex-wrap:wrap;gap:8px}.info .cta{width:100%}
+@media(min-width:735px){.one-in:has(.shots){grid-template-columns:1.2fr .8fr;gap:clamp(24px,5vw,64px)}}
+.qr svg{display:block;width:160px;height:160px}
+/* จอสัมผัส = เปิดแชท · เมาส์ = QR */
+.mouse{display:none!important}
+@media (hover:hover) and (pointer:fine){.touch{display:none!important}a.mouse{display:inline-flex!important}:not(a).mouse{display:block!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.note{min-height:100dvh;display:grid;place-items:center;padding:24px;text-align:center}.note a{display:inline-flex;align-items:center;min-height:44px}

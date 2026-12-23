@@ -1,0 +1,8 @@
+/* การเคลื่อนไหว: ยังว่างไว้ให้ใส่ตามดีไซน์ · ทุกอย่างต้องอยู่ในเงื่อนไขนี้ คนที่ตั้งลดการเคลื่อนไหวจะได้ไม่เจอ
+   จุดจับ: [data-reveal] มีที่หัวข้อ การ์ด รูป และแถวเรื่องเล่า · --i คือลำดับในกลุ่ม (0,1,2…) ใช้หน่วงเวลา
+   ตัวอย่าง (เอาคอมเมนต์ออกเพื่อเปิด):
+   @supports (animation-timeline:view()){[data-reveal]{animation:rise both;animation-timeline:view();animation-range:entry 0% entry 60%}}
+   @keyframes rise{from{opacity:0;translate:0 32px}} */
+@media (prefers-reduced-motion:no-preference){
+  .cta{transition:filter .2s}.cta:hover{filter:brightness(1.08)}
+}

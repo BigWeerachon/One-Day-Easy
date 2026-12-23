@@ -1,0 +1,231 @@
+{
+  "slug": "course",
+  "name": "สตูดิโอวาดรูปบ้านสี",
+  "business": "course",
+  "palette": "apple",
+  "fonts": "clean",
+  "radius": 20,
+  "layout": [
+    "hero:center",
+    "courses",
+    "highlights",
+    "people",
+    "gallery",
+    "reviews",
+    "faq",
+    "contact"
+  ],
+  "content": {
+    "hero": {
+      "title": "เรียนวาดรูปกลุ่มเล็ก ไม่เกิน 6 คน",
+      "subtitle": "คอร์สเด็กและผู้ใหญ่ อุปกรณ์ครบ ทัก LINE ถามรอบที่ว่างได้",
+      "cta": "ถามรอบเรียนทาง LINE",
+      "image": "mock:นักเรียนกำลังวาดรูป แนวนอน"
+    },
+    "courses": {
+      "title": "คอร์สที่เปิด",
+      "subtitle": "ราคาต่อคอร์ส รวมอุปกรณ์แล้ว",
+      "items": [
+        {
+          "id": "kids",
+          "name": "วาดรูปเด็กเล็ก",
+          "price": 2400,
+          "age": "5–7 ปี",
+          "schedule": "เสาร์ 10:00–11:30",
+          "desc": "รู้จักสีและรูปทรงผ่านการเล่น",
+          "more": [
+            "เรียน 8 ครั้ง",
+            "ไม่เกิน 6 คน",
+            "ผลงานกลับบ้านทุกครั้ง"
+          ],
+          "img": "mock:คลาสเด็กเล็ก"
+        },
+        {
+          "id": "junior",
+          "name": "วาดเส้นและสี",
+          "price": 2800,
+          "age": "8–12 ปี",
+          "schedule": "เสาร์ 13:00–15:00",
+          "desc": "พื้นฐานเส้น แสงเงา และสีไม้",
+          "more": [
+            "เรียน 8 ครั้ง",
+            "สมุดวาด 1 เล่ม"
+          ],
+          "img": "mock:คลาสเด็กโต"
+        },
+        {
+          "id": "water",
+          "name": "สีน้ำเบื้องต้น",
+          "price": 3200,
+          "age": "ผู้ใหญ่",
+          "schedule": "อาทิตย์ 13:00–16:00",
+          "desc": "เริ่มจากศูนย์ได้ วาดทิวทัศน์และดอกไม้",
+          "more": [
+            "เรียน 6 ครั้ง",
+            "ชุดสีน้ำให้ยืม"
+          ],
+          "img": "mock:คลาสสีน้ำ"
+        }
+      ]
+    },
+    "highlights": {
+      "items": [
+        {
+          "title": "กลุ่มละไม่เกิน 6 คน",
+          "desc": "ครูดูทีละคนได้จริง"
+        },
+        {
+          "title": "ไม่ต้องซื้ออุปกรณ์",
+          "desc": "มีให้ใช้ครบทุกคลาส"
+        },
+        {
+          "title": "ขาดเรียนชดเชยได้",
+          "desc": "คอร์สละ 2 ครั้ง แจ้งล่วงหน้า 1 วัน"
+        }
+      ]
+    },
+    "people": {
+      "title": "ครูผู้สอน",
+      "items": [
+        {
+          "name": "ครูตัวอย่าง หนึ่ง",
+          "role": "คลาสเด็ก",
+          "desc": "สอนศิลปะเด็กและทำหนังสือภาพ",
+          "img": "mock:รูปครูคนที่ 1"
+        },
+        {
+          "name": "ครูตัวอย่าง สอง",
+          "role": "สีน้ำผู้ใหญ่",
+          "desc": "นักวาดสีน้ำ สอนผู้เริ่มต้น",
+          "img": "mock:รูปครูคนที่ 2"
+        },
+        {
+          "name": "ครูตัวอย่าง สาม",
+          "role": "วาดเส้น",
+          "desc": "ถนัดภาพคนและแสงเงา",
+          "img": "mock:รูปครูคนที่ 3"
+        }
+      ]
+    },
+    "gallery": {
+      "items": [
+        {
+          "src": "mock:ห้องเรียน",
+          "alt": "ห้องเรียน"
+        },
+        {
+          "src": "mock:ผลงานเด็ก",
+          "alt": "ผลงานเด็ก"
+        },
+        {
+          "src": "mock:ผลงานสีน้ำ",
+          "alt": "ผลงานสีน้ำ"
+        },
+        {
+          "src": "mock:มุมอุปกรณ์",
+          "alt": "มุมอุปกรณ์"
+        }
+      ]
+    },
+    "reviews": {
+      "source": "ตัวอย่าง ไม่ใช่รีวิวจริง",
+      "items": [
+        {
+          "name": "ลูกค้าตัวอย่าง 1",
+          "text": "ลูกกล้าลงสีมากขึ้น"
+        },
+        {
+          "name": "ลูกค้าตัวอย่าง 2",
+          "text": "ไม่เคยวาดมาก่อน ครูใจเย็นมาก"
+        },
+        {
+          "name": "ลูกค้าตัวอย่าง 3",
+          "text": "ชดเชยวันที่ป่วยได้จริง"
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "ทดลองเรียนได้ไหม",
+          "a": "ได้ครั้งละ 350 บาท ทัก LINE เลือกวัน"
+        },
+        {
+          "q": "ผู้ปกครองนั่งรอได้ไหม",
+          "a": "ได้ มีมุมนั่งรอหน้าห้อง"
+        },
+        {
+          "q": "เริ่มกลางคอร์สได้ไหม",
+          "a": "ได้บางคลาส ทักถามก่อน"
+        }
+      ]
+    },
+    "contact": {
+      "days": "เสาร์–อาทิตย์",
+      "open": "09:30",
+      "close": "17:00",
+      "address": "ซอยตัวอย่าง อ.เมือง จ.เชียงใหม่"
+    }
+  },
+  "en": {
+    "สตูดิโอวาดรูปบ้านสี": "Baan See Art Studio",
+    "เรียนวาดรูปกลุ่มเล็ก ไม่เกิน 6 คน": "Small art classes, 6 students at most",
+    "คอร์สเด็กและผู้ใหญ่ อุปกรณ์ครบ ทัก LINE ถามรอบที่ว่างได้": "Courses for kids and adults with all materials. Ask about open classes on LINE.",
+    "ถามรอบเรียนทาง LINE": "Ask about classes",
+    "คอร์สที่เปิด": "Open courses",
+    "ราคาต่อคอร์ส รวมอุปกรณ์แล้ว": "Price per course, materials included",
+    "วาดรูปเด็กเล็ก": "Art for young children",
+    "5–7 ปี": "Ages 5–7",
+    "เสาร์ 10:00–11:30": "Sat 10:00–11:30",
+    "รู้จักสีและรูปทรงผ่านการเล่น": "Learn colours and shapes through play",
+    "เรียน 8 ครั้ง": "8 classes",
+    "ไม่เกิน 6 คน": "Up to 6 students",
+    "ผลงานกลับบ้านทุกครั้ง": "Take your work home every time",
+    "วาดเส้นและสี": "Drawing and colour",
+    "8–12 ปี": "Ages 8–12",
+    "เสาร์ 13:00–15:00": "Sat 13:00–15:00",
+    "พื้นฐานเส้น แสงเงา และสีไม้": "Basics of line, light and shadow, and coloured pencil",
+    "สมุดวาด 1 เล่ม": "1 sketchbook",
+    "สีน้ำเบื้องต้น": "Watercolour for beginners",
+    "ผู้ใหญ่": "Adults",
+    "อาทิตย์ 13:00–16:00": "Sun 13:00–16:00",
+    "เริ่มจากศูนย์ได้ วาดทิวทัศน์และดอกไม้": "Start from zero. Paint landscapes and flowers.",
+    "เรียน 6 ครั้ง": "6 classes",
+    "ชุดสีน้ำให้ยืม": "Watercolour set to borrow",
+    "กลุ่มละไม่เกิน 6 คน": "Up to 6 in a group",
+    "ครูดูทีละคนได้จริง": "The teacher has time for each student",
+    "ไม่ต้องซื้ออุปกรณ์": "No materials to buy",
+    "มีให้ใช้ครบทุกคลาส": "Everything is provided in every class",
+    "ขาดเรียนชดเชยได้": "Make up missed classes",
+    "คอร์สละ 2 ครั้ง แจ้งล่วงหน้า 1 วัน": "2 per course, if you tell us 1 day ahead",
+    "ครูผู้สอน": "Our teachers",
+    "ครูตัวอย่าง หนึ่ง": "Sample teacher one",
+    "คลาสเด็ก": "Children's classes",
+    "สอนศิลปะเด็กและทำหนังสือภาพ": "Teaches children's art and makes picture books",
+    "ครูตัวอย่าง สอง": "Sample teacher two",
+    "สีน้ำผู้ใหญ่": "Adult watercolour",
+    "นักวาดสีน้ำ สอนผู้เริ่มต้น": "Watercolour artist who teaches beginners",
+    "ครูตัวอย่าง สาม": "Sample teacher three",
+    "วาดเส้น": "Drawing",
+    "ถนัดภาพคนและแสงเงา": "Specialises in portraits, light and shadow",
+    "ห้องเรียน": "Classroom",
+    "ผลงานเด็ก": "Children's work",
+    "ผลงานสีน้ำ": "Watercolour work",
+    "มุมอุปกรณ์": "Materials corner",
+    "ตัวอย่าง ไม่ใช่รีวิวจริง": "Sample, not a real review",
+    "ลูกค้าตัวอย่าง 1": "Sample customer 1",
+    "ลูกกล้าลงสีมากขึ้น": "My child is braver with colour now",
+    "ลูกค้าตัวอย่าง 2": "Sample customer 2",
+    "ไม่เคยวาดมาก่อน ครูใจเย็นมาก": "I had never painted before and the teacher was very patient",
+    "ลูกค้าตัวอย่าง 3": "Sample customer 3",
+    "ชดเชยวันที่ป่วยได้จริง": "I really could make up the class I missed when I was ill",
+    "ทดลองเรียนได้ไหม": "Can I try a class first?",
+    "ได้ครั้งละ 350 บาท ทัก LINE เลือกวัน": "Yes, 350 baht per class. Choose a day on LINE.",
+    "ผู้ปกครองนั่งรอได้ไหม": "Can parents wait here?",
+    "ได้ มีมุมนั่งรอหน้าห้อง": "Yes, there is a seating area outside the classroom.",
+    "เริ่มกลางคอร์สได้ไหม": "Can I join mid-course?",
+    "ได้บางคลาส ทักถามก่อน": "In some classes. Please ask first.",
+    "เสาร์–อาทิตย์": "Saturday–Sunday",
+    "ซอยตัวอย่าง อ.เมือง จ.เชียงใหม่": "Sample Lane, Mueang, Chiang Mai"
+  }
+}

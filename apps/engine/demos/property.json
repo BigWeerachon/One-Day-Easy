@@ -1,0 +1,333 @@
+{
+  "slug": "property",
+  "name": "บ้านดีมีสวน",
+  "business": "property",
+  "palette": "apple",
+  "fonts": "clean",
+  "radius": 20,
+  "layout": [
+    "hero:center",
+    "houses",
+    "highlights",
+    "steps",
+    "places",
+    "feature",
+    "faq",
+    "contact"
+  ],
+  "content": {
+    "hero": {
+      "title": "บ้านพร้อมอยู่ ย่านนนทบุรี",
+      "subtitle": "ดูราคาและรายละเอียดทุกหลัง กดถามหลังที่สนใจทาง LINE ได้เลย",
+      "cta": "คุยทาง LINE",
+      "image": "mock:หน้าบ้านหลังเด่น แนวนอน"
+    },
+    "houses": {
+      "title": "บ้านทั้งหมด",
+      "subtitle": "อัปเดตทุกครั้งที่มีหลังใหม่หรือขายแล้ว",
+      "items": [
+        {
+          "id": "bn-001",
+          "name": "บ้านเดี่ยว 2 ชั้น สวนหน้าบ้าน",
+          "deal": "ขาย",
+          "price": 3290000,
+          "beds": 3,
+          "baths": 2,
+          "land": 52,
+          "location": "บางบัวทอง นนทบุรี",
+          "desc": "บ้านหัวมุม ลมผ่านทั้งวัน ปรับปรุงหลังคาและระบบไฟแล้ว",
+          "more": [
+            "พื้นที่ใช้สอย 160 ตร.ม.",
+            "จอดรถ 2 คัน",
+            "ค่าส่วนกลาง 25 บาท/ตร.ว.",
+            "ค่าโอนคนละครึ่ง"
+          ],
+          "img": [
+            "mock:หน้าบ้าน",
+            "mock:ห้องนั่งเล่น",
+            "mock:ครัว",
+            "mock:ห้องนอนใหญ่",
+            "mock:ห้องน้ำ"
+          ]
+        },
+        {
+          "id": "bn-002",
+          "name": "บ้านชั้นเดียว ใกล้โรงเรียน",
+          "deal": "เช่า",
+          "price": 14000,
+          "beds": 2,
+          "baths": 1,
+          "land": 40,
+          "location": "ปากเกร็ด นนทบุรี",
+          "desc": "เดินถึงโรงเรียนและตลาด เหมาะกับครอบครัวเล็ก",
+          "more": [
+            "สัญญาขั้นต่ำ 1 ปี",
+            "ประกัน 2 เดือน",
+            "แอร์ 2 เครื่อง"
+          ],
+          "img": [
+            "mock:หน้าบ้าน",
+            "mock:ห้องนั่งเล่น",
+            "mock:ครัว",
+            "mock:ห้องนอนใหญ่",
+            "mock:ห้องน้ำ"
+          ]
+        },
+        {
+          "id": "bn-003",
+          "name": "บ้านแฝด รีโนเวทใหม่",
+          "deal": "ขาย",
+          "price": 2790000,
+          "beds": 3,
+          "baths": 2,
+          "land": 36,
+          "location": "ไทรน้อย นนทบุรี",
+          "desc": "เปลี่ยนครัวและห้องน้ำใหม่ทั้งหมด",
+          "more": [
+            "พื้นที่ใช้สอย 130 ตร.ม.",
+            "จอดรถ 1 คัน",
+            "ครัวบิลต์อิน"
+          ],
+          "img": [
+            "mock:หน้าบ้าน",
+            "mock:ห้องนั่งเล่น",
+            "mock:ครัว",
+            "mock:ห้องนอนใหญ่",
+            "mock:ห้องน้ำ"
+          ]
+        },
+        {
+          "id": "bn-004",
+          "name": "ทาวน์โฮมมุม ติดสวน",
+          "deal": "ขาย",
+          "price": 2150000,
+          "beds": 2,
+          "baths": 2,
+          "land": 24,
+          "location": "บางใหญ่ นนทบุรี",
+          "desc": "ติดสวนหมู่บ้าน ใกล้รถไฟฟ้า",
+          "more": [
+            "พื้นที่ใช้สอย 98 ตร.ม."
+          ],
+          "img": [
+            "mock:หน้าบ้าน",
+            "mock:ห้องนั่งเล่น",
+            "mock:ครัว",
+            "mock:ห้องนอนใหญ่",
+            "mock:ห้องน้ำ"
+          ],
+          "closed": true
+        },
+        {
+          "id": "bn-005",
+          "name": "บ้านสวน พร้อมบ่อน้ำ",
+          "deal": "ขาย",
+          "price": 4900000,
+          "beds": 3,
+          "baths": 3,
+          "land": 200,
+          "location": "ไทรน้อย นนทบุรี",
+          "desc": "ที่ดินกว้าง ปลูกผักได้ มีบ้านพักแขกแยก",
+          "more": [
+            "บ้านหลัก 150 ตร.ม.",
+            "บ้านแขก 40 ตร.ม.",
+            "จอดรถ 4 คัน"
+          ],
+          "img": [
+            "mock:หน้าบ้าน",
+            "mock:ห้องนั่งเล่น",
+            "mock:ครัว",
+            "mock:ห้องนอนใหญ่",
+            "mock:ห้องน้ำ"
+          ]
+        },
+        {
+          "id": "bn-006",
+          "name": "คอนโดห้องมุม วิวแม่น้ำ",
+          "deal": "เช่า",
+          "price": 11500,
+          "beds": 1,
+          "baths": 1,
+          "location": "เมืองนนทบุรี",
+          "desc": "ชั้น 12 แต่งครบ พร้อมอยู่",
+          "more": [
+            "ขนาด 35 ตร.ม.",
+            "สัญญาขั้นต่ำ 1 ปี"
+          ],
+          "img": [
+            "mock:หน้าบ้าน",
+            "mock:ห้องนั่งเล่น",
+            "mock:ครัว",
+            "mock:ห้องนอนใหญ่",
+            "mock:ห้องน้ำ"
+          ]
+        }
+      ]
+    },
+    "highlights": {
+      "items": [
+        {
+          "title": "ตรวจเอกสารก่อนลงประกาศ",
+          "desc": "ดูโฉนดและผู้มีสิทธิ์ขายทุกหลัง"
+        },
+        {
+          "title": "พาดูบ้านทุกวัน",
+          "desc": "นัดล่วงหน้า 1 วันทาง LINE"
+        },
+        {
+          "title": "บอกข้อเสียตรงๆ",
+          "desc": "แจ้งจุดที่ต้องซ่อมก่อนพาไปดู"
+        }
+      ]
+    },
+    "steps": {
+      "title": "จากดูบ้านถึงโอน",
+      "items": [
+        {
+          "title": "ถามหลังที่สนใจ",
+          "desc": "กดปุ่มที่บ้านหลังนั้น แชทจะมีรหัสและราคาให้แล้ว"
+        },
+        {
+          "title": "นัดดูบ้านจริง",
+          "desc": "ไปดูพร้อมกัน ถามเรื่องเพื่อนบ้านและน้ำท่วมได้"
+        },
+        {
+          "title": "ตกลงราคา",
+          "desc": "ช่วยต่อรองและเตรียมเอกสารกู้"
+        },
+        {
+          "title": "โอนที่สำนักงานที่ดิน",
+          "desc": "ไปด้วยจนรับโฉนด"
+        }
+      ]
+    },
+    "places": {
+      "title": "ทำเลที่ดูแล",
+      "items": [
+        {
+          "name": "บางบัวทอง",
+          "distance": "บ้านเดี่ยว ทาวน์โฮม"
+        },
+        {
+          "name": "ปากเกร็ด",
+          "distance": "บ้านเช่า ใกล้โรงเรียน"
+        },
+        {
+          "name": "บางใหญ่",
+          "distance": "ใกล้รถไฟฟ้า"
+        },
+        {
+          "name": "ไทรน้อย",
+          "distance": "บ้านสวน ที่ดินกว้าง"
+        }
+      ]
+    },
+    "feature": {
+      "items": [
+        {
+          "title": "คุยกับคนที่รู้จักพื้นที่",
+          "desc": "เราดูแลเฉพาะนนทบุรี รู้ว่าซอยไหนรถติด ซอยไหนน้ำรอระบาย และบอกคุณก่อนตัดสินใจ",
+          "img": "mock:ผู้ดูแลหน้าบ้าน",
+          "cta": "คุยกับผู้ดูแล"
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "ต้องเสียค่านายหน้าไหม",
+          "a": "ผู้ซื้อไม่เสีย เจ้าของบ้านเป็นผู้จ่าย"
+        },
+        {
+          "q": "ช่วยเรื่องกู้ไหม",
+          "a": "ช่วยเตรียมเอกสาร ผลอนุมัติขึ้นกับธนาคาร"
+        },
+        {
+          "q": "ฝากขายบ้านได้ไหม",
+          "a": "ได้ ทัก LINE ส่งรูปและทำเลมาก่อน"
+        }
+      ]
+    },
+    "contact": {
+      "days": "ทุกวัน",
+      "open": "09:00",
+      "close": "18:00",
+      "address": "ถนนตัวอย่าง อ.เมือง จ.นนทบุรี"
+    }
+  },
+  "en": {
+    "บ้านดีมีสวน": "Baan Dee Mee Suan",
+    "บ้านพร้อมอยู่ ย่านนนทบุรี": "Homes ready to move into in Nonthaburi",
+    "ดูราคาและรายละเอียดทุกหลัง กดถามหลังที่สนใจทาง LINE ได้เลย": "See the price and details of every home, then ask about the one you like on LINE.",
+    "คุยทาง LINE": "Chat on LINE",
+    "บ้านทั้งหมด": "All homes",
+    "อัปเดตทุกครั้งที่มีหลังใหม่หรือขายแล้ว": "Updated whenever a home is added or sold",
+    "บ้านเดี่ยว 2 ชั้น สวนหน้าบ้าน": "2-storey house with front garden",
+    "บางบัวทอง นนทบุรี": "Bang Bua Thong, Nonthaburi",
+    "บ้านหัวมุม ลมผ่านทั้งวัน ปรับปรุงหลังคาและระบบไฟแล้ว": "Corner house with good airflow all day. The roof and wiring have been renewed.",
+    "พื้นที่ใช้สอย 160 ตร.ม.": "160 sq m of living space",
+    "จอดรถ 2 คัน": "Parking for 2 cars",
+    "ค่าส่วนกลาง 25 บาท/ตร.ว.": "Common fee 25 baht per sq wah",
+    "ค่าโอนคนละครึ่ง": "Transfer fee split equally",
+    "บ้านชั้นเดียว ใกล้โรงเรียน": "Single-storey house near a school",
+    "ปากเกร็ด นนทบุรี": "Pak Kret, Nonthaburi",
+    "เดินถึงโรงเรียนและตลาด เหมาะกับครอบครัวเล็ก": "Walk to the school and market. Good for a small family.",
+    "สัญญาขั้นต่ำ 1 ปี": "Minimum 1-year contract",
+    "ประกัน 2 เดือน": "2-month deposit",
+    "แอร์ 2 เครื่อง": "2 air conditioners",
+    "บ้านแฝด รีโนเวทใหม่": "Newly renovated semi-detached house",
+    "ไทรน้อย นนทบุรี": "Sai Noi, Nonthaburi",
+    "เปลี่ยนครัวและห้องน้ำใหม่ทั้งหมด": "Brand-new kitchen and bathrooms",
+    "พื้นที่ใช้สอย 130 ตร.ม.": "130 sq m of living space",
+    "จอดรถ 1 คัน": "Parking for 1 car",
+    "ครัวบิลต์อิน": "Built-in kitchen",
+    "ทาวน์โฮมมุม ติดสวน": "Corner townhome next to the park",
+    "บางใหญ่ นนทบุรี": "Bang Yai, Nonthaburi",
+    "ติดสวนหมู่บ้าน ใกล้รถไฟฟ้า": "Next to the village park, near the train line",
+    "พื้นที่ใช้สอย 98 ตร.ม.": "98 sq m of living space",
+    "บ้านสวน พร้อมบ่อน้ำ": "Garden house with a pond",
+    "ที่ดินกว้าง ปลูกผักได้ มีบ้านพักแขกแยก": "Large plot where you can grow vegetables, with a separate guest house",
+    "บ้านหลัก 150 ตร.ม.": "Main house 150 sq m",
+    "บ้านแขก 40 ตร.ม.": "Guest house 40 sq m",
+    "จอดรถ 4 คัน": "Parking for 4 cars",
+    "คอนโดห้องมุม วิวแม่น้ำ": "Corner condo with river view",
+    "เมืองนนทบุรี": "Mueang Nonthaburi",
+    "ชั้น 12 แต่งครบ พร้อมอยู่": "12th floor, fully furnished and ready to move into",
+    "ขนาด 35 ตร.ม.": "35 sq m",
+    "ตรวจเอกสารก่อนลงประกาศ": "Papers checked before listing",
+    "ดูโฉนดและผู้มีสิทธิ์ขายทุกหลัง": "We check the title deed and the right to sell for every home",
+    "พาดูบ้านทุกวัน": "Viewings every day",
+    "นัดล่วงหน้า 1 วันทาง LINE": "Book 1 day ahead on LINE",
+    "บอกข้อเสียตรงๆ": "Honest about the flaws",
+    "แจ้งจุดที่ต้องซ่อมก่อนพาไปดู": "We tell you what needs repair before you visit",
+    "จากดูบ้านถึงโอน": "From viewing to transfer",
+    "ถามหลังที่สนใจ": "Ask about a home",
+    "กดปุ่มที่บ้านหลังนั้น แชทจะมีรหัสและราคาให้แล้ว": "Tap the button on that home. The chat already has its code and price.",
+    "นัดดูบ้านจริง": "Visit the home",
+    "ไปดูพร้อมกัน ถามเรื่องเพื่อนบ้านและน้ำท่วมได้": "We go with you. Ask about the neighbours and flooding.",
+    "ตกลงราคา": "Agree on a price",
+    "ช่วยต่อรองและเตรียมเอกสารกู้": "We help you negotiate and prepare the loan papers.",
+    "โอนที่สำนักงานที่ดิน": "Transfer at the Land Office",
+    "ไปด้วยจนรับโฉนด": "We stay with you until you receive the deed.",
+    "ทำเลที่ดูแล": "Areas we cover",
+    "บางบัวทอง": "Bang Bua Thong",
+    "บ้านเดี่ยว ทาวน์โฮม": "Houses and townhomes",
+    "ปากเกร็ด": "Pak Kret",
+    "บ้านเช่า ใกล้โรงเรียน": "Rentals near schools",
+    "บางใหญ่": "Bang Yai",
+    "ใกล้รถไฟฟ้า": "Near the train line",
+    "ไทรน้อย": "Sai Noi",
+    "บ้านสวน ที่ดินกว้าง": "Garden homes, big plots",
+    "คุยกับคนที่รู้จักพื้นที่": "Talk to someone who knows the area",
+    "เราดูแลเฉพาะนนทบุรี รู้ว่าซอยไหนรถติด ซอยไหนน้ำรอระบาย และบอกคุณก่อนตัดสินใจ": "We only work in Nonthaburi. We know which streets jam and which ones flood, and we tell you before you decide.",
+    "คุยกับผู้ดูแล": "Talk to an agent",
+    "ต้องเสียค่านายหน้าไหม": "Do I pay an agent fee?",
+    "ผู้ซื้อไม่เสีย เจ้าของบ้านเป็นผู้จ่าย": "Buyers don't. The home owner pays.",
+    "ช่วยเรื่องกู้ไหม": "Can you help with a loan?",
+    "ช่วยเตรียมเอกสาร ผลอนุมัติขึ้นกับธนาคาร": "We help prepare the papers. Approval is up to the bank.",
+    "ฝากขายบ้านได้ไหม": "Can you sell my house?",
+    "ได้ ทัก LINE ส่งรูปและทำเลมาก่อน": "Yes. Send us photos and the location on LINE first.",
+    "ทุกวัน": "Every day",
+    "ถนนตัวอย่าง อ.เมือง จ.นนทบุรี": "Sample Road, Mueang, Nonthaburi"
+  }
+}

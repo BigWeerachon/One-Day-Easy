@@ -1,21 +1,13 @@
 {
   "name": "onedayeasy",
   "private": true,
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
+  "workspaces": ["apps/*"],
   "scripts": {
-    "dev": "npm run dev -w apps/studio",
-    "build": "npm run build -w apps/studio",
-    "test": "npm test -w apps/studio",
-    "dev:engine": "npm run dev -w apps/engine",
-    "build:engine": "npm run build -w apps/engine",
-    "test:unit": "npm test -w apps/studio",
-    "test:e2e": "node tests/e2e/run.mjs",
-    "test:all": "npm run test:unit && npm run test:e2e"
-  },
-  "devDependencies": {
-    "playwright": "^1.63.0"
+    "dev": "npm run dev -w apps/engine",
+    "new": "npm run new -w apps/engine --",
+    "check": "npm run check -w apps/engine",
+    "build": "npm run build -w apps/engine",
+    "test": "npm test -w apps/engine",
+    "test:web": "npm run test:web -w apps/engine"
   }
 }

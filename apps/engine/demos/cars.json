@@ -1,0 +1,305 @@
+{
+  "slug": "cars",
+  "name": "เต็นท์รถใจดี",
+  "business": "cars",
+  "palette": "apple",
+  "fonts": "clean",
+  "radius": 20,
+  "layout": [
+    "hero:center",
+    "cars",
+    "highlights",
+    "steps",
+    "feature",
+    "reviews",
+    "faq",
+    "contact"
+  ],
+  "content": {
+    "hero": {
+      "title": "รถมือสอง บอกครบก่อนมาดู",
+      "subtitle": "ราคา ปี เลขไมล์ และประวัติของทุกคัน กดถามคันที่สนใจทาง LINE",
+      "cta": "ทัก LINE เต็นท์",
+      "image": "mock:รถเรียงหน้าเต็นท์ แนวนอน"
+    },
+    "cars": {
+      "title": "รถพร้อมขาย",
+      "subtitle": "ราคายังไม่รวมค่าโอนและประกันภัย",
+      "items": [
+        {
+          "id": "car-01",
+          "brand": "Toyota",
+          "model": "Yaris Ativ",
+          "year": 2021,
+          "mileage": 38000,
+          "price": 439000,
+          "gear": "ออโต้",
+          "fuel": "เบนซิน",
+          "color": "ขาว",
+          "more": [
+            "มือเดียว",
+            "สมุดเข้าศูนย์ครบ",
+            "ยางเปลี่ยนปี 2025"
+          ],
+          "img": [
+            "mock:หน้ารถเฉียงซ้าย",
+            "mock:ท้ายรถ",
+            "mock:ด้านข้าง",
+            "mock:ภายใน",
+            "mock:หน้าปัดเลขไมล์"
+          ]
+        },
+        {
+          "id": "car-02",
+          "brand": "Honda",
+          "model": "City",
+          "year": 2020,
+          "mileage": 52000,
+          "price": 459000,
+          "gear": "ออโต้",
+          "fuel": "เบนซิน",
+          "color": "เทา",
+          "more": [
+            "เปลี่ยนแบตเตอรี่แล้ว",
+            "กล้องถอยหลัง"
+          ],
+          "img": [
+            "mock:หน้ารถเฉียงซ้าย",
+            "mock:ท้ายรถ",
+            "mock:ด้านข้าง",
+            "mock:ภายใน",
+            "mock:หน้าปัดเลขไมล์"
+          ]
+        },
+        {
+          "id": "car-03",
+          "brand": "Isuzu",
+          "model": "D-Max",
+          "year": 2019,
+          "mileage": 88000,
+          "price": 529000,
+          "gear": "ธรรมดา",
+          "fuel": "ดีเซล",
+          "color": "ดำ",
+          "more": [
+            "ใช้งานส่วนตัว"
+          ],
+          "img": [
+            "mock:หน้ารถเฉียงซ้าย",
+            "mock:ท้ายรถ",
+            "mock:ด้านข้าง",
+            "mock:ภายใน",
+            "mock:หน้าปัดเลขไมล์"
+          ],
+          "closed": true
+        },
+        {
+          "id": "car-04",
+          "brand": "Mazda",
+          "model": "CX-3",
+          "year": 2019,
+          "mileage": 61000,
+          "price": 499000,
+          "gear": "ออโต้",
+          "fuel": "เบนซิน",
+          "color": "แดง",
+          "more": [
+            "ทำสีกันชนหน้า",
+            "ไฟหน้า LED"
+          ],
+          "img": [
+            "mock:หน้ารถเฉียงซ้าย",
+            "mock:ท้ายรถ",
+            "mock:ด้านข้าง",
+            "mock:ภายใน",
+            "mock:หน้าปัดเลขไมล์"
+          ]
+        },
+        {
+          "id": "car-05",
+          "brand": "Toyota",
+          "model": "Fortuner",
+          "year": 2018,
+          "mileage": 112000,
+          "price": 899000,
+          "gear": "ออโต้",
+          "fuel": "ดีเซล",
+          "color": "ขาว",
+          "more": [
+            "7 ที่นั่ง",
+            "เปลี่ยนช่วงล่างแล้ว"
+          ],
+          "img": [
+            "mock:หน้ารถเฉียงซ้าย",
+            "mock:ท้ายรถ",
+            "mock:ด้านข้าง",
+            "mock:ภายใน",
+            "mock:หน้าปัดเลขไมล์"
+          ]
+        },
+        {
+          "id": "car-06",
+          "brand": "Nissan",
+          "model": "Almera",
+          "year": 2022,
+          "mileage": 29000,
+          "price": 429000,
+          "gear": "ออโต้",
+          "fuel": "เบนซิน",
+          "color": "น้ำเงิน",
+          "more": [
+            "รับประกันศูนย์ถึงปี 2027"
+          ],
+          "img": [
+            "mock:หน้ารถเฉียงซ้าย",
+            "mock:ท้ายรถ",
+            "mock:ด้านข้าง",
+            "mock:ภายใน",
+            "mock:หน้าปัดเลขไมล์"
+          ]
+        }
+      ]
+    },
+    "highlights": {
+      "items": [
+        {
+          "title": "แจ้งประวัติทุกคัน",
+          "desc": "เคยชนหรือทำสีตรงไหน บอกก่อนมาดู"
+        },
+        {
+          "title": "พาช่างมาตรวจได้",
+          "desc": "ตรวจที่เต็นท์หรือศูนย์ใกล้ร้าน"
+        },
+        {
+          "title": "ช่วยเรื่องไฟแนนซ์",
+          "desc": "เตรียมเอกสารให้ ผลอนุมัติขึ้นกับสถาบันการเงิน"
+        }
+      ]
+    },
+    "steps": {
+      "title": "ซื้อรถกับเรา",
+      "items": [
+        {
+          "title": "ถามคันที่สนใจ",
+          "desc": "แชทเปิดพร้อมรุ่น ปี และราคา"
+        },
+        {
+          "title": "มาดูและลองขับ",
+          "desc": "นัดเวลา เราเตรียมรถไว้ให้"
+        },
+        {
+          "title": "ตกลงและโอน",
+          "desc": "ตรวจเอกสารด้วยกันที่ขนส่ง"
+        }
+      ]
+    },
+    "feature": {
+      "items": [
+        {
+          "title": "อยากขายรถ",
+          "desc": "ส่งรูปรอบคัน ปี และเลขไมล์มาทาง LINE เราประเมินราคาเบื้องต้นให้ในแชท แล้วนัดตรวจรถจริง",
+          "img": "mock:ทีมงานตรวจรถ",
+          "cta": "ส่งรูปรถทาง LINE"
+        }
+      ]
+    },
+    "reviews": {
+      "source": "ตัวอย่าง ไม่ใช่รีวิวจริง",
+      "items": [
+        {
+          "name": "ลูกค้าตัวอย่าง 1",
+          "text": "บอกเรื่องทำสีกันชนตั้งแต่ในแชท ไม่ต้องไปเจอเอง"
+        },
+        {
+          "name": "ลูกค้าตัวอย่าง 2",
+          "text": "พาช่างไปตรวจ ทางร้านไม่ว่าอะไร"
+        },
+        {
+          "name": "ลูกค้าตัวอย่าง 3",
+          "text": "เอกสารโอนเตรียมไว้พร้อม"
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "ต้องดาวน์เท่าไร",
+          "a": "ขึ้นกับรถและไฟแนนซ์ ทัก LINE บอกคันที่สนใจก่อน"
+        },
+        {
+          "q": "รับแลกรถไหม",
+          "a": "รับ ส่งรูปรถเดิมมาประเมินได้"
+        },
+        {
+          "q": "มีรับประกันไหม",
+          "a": "บางคันมี ดูในรายละเอียดของคันนั้น"
+        }
+      ]
+    },
+    "contact": {
+      "days": "ทุกวัน",
+      "open": "09:00",
+      "close": "18:30",
+      "address": "ถนนตัวอย่าง อ.ลำลูกกา จ.ปทุมธานี"
+    }
+  },
+  "en": {
+    "เต็นท์รถใจดี": "Jai Dee Used Cars",
+    "รถมือสอง บอกครบก่อนมาดู": "Used cars, all the facts before you visit",
+    "ราคา ปี เลขไมล์ และประวัติของทุกคัน กดถามคันที่สนใจทาง LINE": "Price, year, mileage and history for every car. Ask about the one you like on LINE.",
+    "ทัก LINE เต็นท์": "Message us on LINE",
+    "รถพร้อมขาย": "Cars for sale",
+    "ราคายังไม่รวมค่าโอนและประกันภัย": "Prices do not include transfer fees or insurance",
+    "ออโต้": "Automatic",
+    "เบนซิน": "Petrol",
+    "ขาว": "White",
+    "มือเดียว": "One owner",
+    "สมุดเข้าศูนย์ครบ": "Full service book",
+    "ยางเปลี่ยนปี 2025": "Tyres changed in 2025",
+    "เทา": "Grey",
+    "เปลี่ยนแบตเตอรี่แล้ว": "New battery",
+    "กล้องถอยหลัง": "Reversing camera",
+    "ธรรมดา": "Manual",
+    "ดีเซล": "Diesel",
+    "ดำ": "Black",
+    "ใช้งานส่วนตัว": "Private use only",
+    "แดง": "Red",
+    "ทำสีกันชนหน้า": "Front bumper repainted",
+    "ไฟหน้า LED": "LED headlights",
+    "7 ที่นั่ง": "7 seats",
+    "เปลี่ยนช่วงล่างแล้ว": "Suspension replaced",
+    "น้ำเงิน": "Blue",
+    "รับประกันศูนย์ถึงปี 2027": "Dealer warranty until 2027",
+    "แจ้งประวัติทุกคัน": "History shared for every car",
+    "เคยชนหรือทำสีตรงไหน บอกก่อนมาดู": "We tell you about any crash or repaint before you visit",
+    "พาช่างมาตรวจได้": "Bring your own mechanic",
+    "ตรวจที่เต็นท์หรือศูนย์ใกล้ร้าน": "Inspect it here or at a service centre nearby",
+    "ช่วยเรื่องไฟแนนซ์": "Help with financing",
+    "เตรียมเอกสารให้ ผลอนุมัติขึ้นกับสถาบันการเงิน": "We prepare the papers. Approval is up to the lender.",
+    "ซื้อรถกับเรา": "Buying from us",
+    "ถามคันที่สนใจ": "Ask about a car",
+    "แชทเปิดพร้อมรุ่น ปี และราคา": "The chat opens with the model, year and price.",
+    "มาดูและลองขับ": "See it and test drive",
+    "นัดเวลา เราเตรียมรถไว้ให้": "Set a time and we'll have the car ready.",
+    "ตกลงและโอน": "Agree and transfer",
+    "ตรวจเอกสารด้วยกันที่ขนส่ง": "We check the papers together at the transport office.",
+    "อยากขายรถ": "Want to sell your car?",
+    "ส่งรูปรอบคัน ปี และเลขไมล์มาทาง LINE เราประเมินราคาเบื้องต้นให้ในแชท แล้วนัดตรวจรถจริง": "Send photos of all sides, the year and mileage on LINE. We give a first estimate in the chat, then arrange an inspection.",
+    "ส่งรูปรถทาง LINE": "Send car photos",
+    "ตัวอย่าง ไม่ใช่รีวิวจริง": "Sample, not a real review",
+    "ลูกค้าตัวอย่าง 1": "Sample customer 1",
+    "บอกเรื่องทำสีกันชนตั้งแต่ในแชท ไม่ต้องไปเจอเอง": "They told me about the repainted bumper in the chat, so there were no surprises",
+    "ลูกค้าตัวอย่าง 2": "Sample customer 2",
+    "พาช่างไปตรวจ ทางร้านไม่ว่าอะไร": "I brought a mechanic and they were fine with it",
+    "ลูกค้าตัวอย่าง 3": "Sample customer 3",
+    "เอกสารโอนเตรียมไว้พร้อม": "The transfer papers were ready",
+    "ต้องดาวน์เท่าไร": "How much is the down payment?",
+    "ขึ้นกับรถและไฟแนนซ์ ทัก LINE บอกคันที่สนใจก่อน": "It depends on the car and the lender. Tell us which car you like on LINE first.",
+    "รับแลกรถไหม": "Do you take trade-ins?",
+    "รับ ส่งรูปรถเดิมมาประเมินได้": "Yes. Send photos of your car for an estimate.",
+    "มีรับประกันไหม": "Is there a warranty?",
+    "บางคันมี ดูในรายละเอียดของคันนั้น": "Some cars have one. See that car's details.",
+    "ทุกวัน": "Every day",
+    "ถนนตัวอย่าง อ.ลำลูกกา จ.ปทุมธานี": "Sample Road, Lam Luk Ka, Pathum Thani"
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "slug": "restaurant",
+  "name": "ครัวบ้านสวน",
+  "business": "restaurant",
+  "palette": "apple",
+  "fonts": "clean",
+  "radius": 20,
+  "layout": [
+    "hero:center",
+    "menu:list",
+    "sets",
+    "highlights",
+    "feature",
+    "gallery",
+    "reviews",
+    "faq",
+    "contact"
+  ],
+  "content": {
+    "hero": {
+      "title": "อาหารไทยรสบ้าน ปรุงใหม่ทุกจาน",
+      "subtitle": "ร้านครอบครัวย่านบางกรวย ดูเมนูและราคาก่อนมา ทัก LINE ถามโต๊ะได้ทุกวัน",
+      "cta": "ทัก LINE ร้าน",
+      "image": "mock:จานเด่นของร้าน แนวนอน"
+    },
+    "menu": {
+      "subtitle": "ราคารวมข้าวสวย เลือกระดับความเผ็ดได้",
+      "items": [
+        {
+          "id": "kaprao",
+          "name": "กะเพราหมูกรอบไข่ดาว",
+          "price": 85,
+          "spicy": 2,
+          "tag": "แนะนำ"
+        },
+        {
+          "id": "tomyum",
+          "name": "ต้มยำกุ้งน้ำข้น",
+          "price": 180,
+          "spicy": 2
+        },
+        {
+          "id": "greencurry",
+          "name": "แกงเขียวหวานไก่",
+          "price": 120,
+          "spicy": 1
+        },
+        {
+          "id": "crabrice",
+          "name": "ข้าวผัดปู",
+          "price": 140
+        },
+        {
+          "id": "omelette",
+          "name": "ไข่เจียวปูก้อน",
+          "price": 220,
+          "tag": "แนะนำ"
+        },
+        {
+          "id": "morning",
+          "name": "ผัดผักบุ้งไฟแดง",
+          "price": 80,
+          "spicy": 1
+        },
+        {
+          "id": "larb",
+          "name": "ลาบปลาดุกย่าง",
+          "price": 130,
+          "spicy": 3
+        },
+        {
+          "id": "dessert",
+          "name": "บัวลอยไข่หวาน",
+          "price": 55
+        }
+      ]
+    },
+    "sets": {
+      "subtitle": "สั่งเป็นชุด ไม่ต้องคิดนาน",
+      "items": [
+        {
+          "id": "set-2",
+          "name": "ชุดสองคน",
+          "for": 2,
+          "price": 399,
+          "was": 450,
+          "more": [
+            "ต้มยำกุ้งน้ำข้น",
+            "ไข่เจียวปูก้อน",
+            "ผัดผักบุ้ง",
+            "ข้าวสวย 2 ถ้วย"
+          ]
+        },
+        {
+          "id": "set-4",
+          "name": "ชุดครอบครัว",
+          "for": 4,
+          "price": 890,
+          "was": 990,
+          "more": [
+            "แกงเขียวหวานไก่",
+            "ลาบปลาดุกย่าง",
+            "ข้าวผัดปู",
+            "ไข่เจียวปูก้อน",
+            "บัวลอย 4 ถ้วย"
+          ]
+        },
+        {
+          "id": "set-8",
+          "name": "ชุดเลี้ยงกลุ่ม",
+          "for": 8,
+          "price": 1890,
+          "more": [
+            "อาหาร 7 อย่าง",
+            "ข้าวสวยเติมได้",
+            "น้ำดื่ม 2 ขวด"
+          ]
+        }
+      ]
+    },
+    "highlights": {
+      "items": [
+        {
+          "title": "วัตถุดิบซื้อทุกเช้า",
+          "desc": "ผักและอาหารทะเลจากตลาดใกล้ร้าน หมดแล้วหมดเลย"
+        },
+        {
+          "title": "ที่จอดรถหน้าร้าน",
+          "desc": "จอดได้ 8 คัน มีทางลาดสำหรับรถเข็น"
+        },
+        {
+          "title": "รับกลุ่มได้ 20 คน",
+          "desc": "มีห้องแยก ทัก LINE บอกจำนวนคนล่วงหน้า"
+        }
+      ]
+    },
+    "feature": {
+      "items": [
+        {
+          "title": "สูตรจากครัวคุณยาย",
+          "desc": "เราเริ่มจากร้านข้าวแกงเล็กๆ หน้าบ้าน ทุกวันนี้ยังตำน้ำพริกแกงเองทุกเช้า และใช้สูตรเดิมทุกจาน",
+          "img": "mock:เจ้าของร้านในครัว"
+        }
+      ]
+    },
+    "gallery": {
+      "items": [
+        {
+          "src": "mock:หน้าร้าน",
+          "alt": "หน้าร้าน"
+        },
+        {
+          "src": "mock:โต๊ะในสวน",
+          "alt": "โต๊ะในสวน"
+        },
+        {
+          "src": "mock:ห้องแอร์",
+          "alt": "ห้องแอร์"
+        },
+        {
+          "src": "mock:ครัวเปิด",
+          "alt": "ครัวเปิด"
+        }
+      ]
+    },
+    "reviews": {
+      "source": "ตัวอย่าง ไม่ใช่รีวิวจริง",
+      "items": [
+        {
+          "name": "ลูกค้าตัวอย่าง 1",
+          "text": "แกงเขียวหวานเข้มข้น เด็กๆ กินได้เพราะเลือกไม่เผ็ดได้"
+        },
+        {
+          "name": "ลูกค้าตัวอย่าง 2",
+          "text": "ที่จอดรถสะดวก พาผู้ใหญ่มาง่าย"
+        },
+        {
+          "name": "ลูกค้าตัวอย่าง 3",
+          "text": "ทักไปถามโต๊ะก่อนมา ตอบเร็วดี"
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "มีอาหารเจหรือมังสวิรัติไหม",
+          "a": "มีบางเมนู ทัก LINE ถามเมนูของวันนั้นได้"
+        },
+        {
+          "q": "รับบัตรเครดิตไหม",
+          "a": "รับเงินสดและโอนผ่าน QR ที่ร้าน"
+        },
+        {
+          "q": "พาสุนัขมาได้ไหม",
+          "a": "ได้ที่โต๊ะในสวน"
+        }
+      ]
+    },
+    "contact": {
+      "days": "ทุกวัน เว้นวันจันทร์",
+      "open": "10:00",
+      "close": "21:00",
+      "address": "ถนนตัวอย่าง อ.บางกรวย จ.นนทบุรี"
+    }
+  },
+  "en": {
+    "ครัวบ้านสวน": "Baan Suan Kitchen",
+    "อาหารไทยรสบ้าน ปรุงใหม่ทุกจาน": "Thai home cooking, made fresh to order",
+    "ร้านครอบครัวย่านบางกรวย ดูเมนูและราคาก่อนมา ทัก LINE ถามโต๊ะได้ทุกวัน": "Family restaurant in Bang Kruai. See the menu and prices, then ask us about a table on LINE.",
+    "ทัก LINE ร้าน": "Message us",
+    "ราคารวมข้าวสวย เลือกระดับความเผ็ดได้": "Prices include rice. Choose your spice level.",
+    "กะเพราหมูกรอบไข่ดาว": "Basil crispy pork with fried egg",
+    "แนะนำ": "Popular",
+    "ต้มยำกุ้งน้ำข้น": "Creamy tom yum with prawns",
+    "แกงเขียวหวานไก่": "Green curry with chicken",
+    "ข้าวผัดปู": "Crab fried rice",
+    "ไข่เจียวปูก้อน": "Crab omelette",
+    "ผัดผักบุ้งไฟแดง": "Stir-fried morning glory",
+    "ลาบปลาดุกย่าง": "Grilled catfish larb",
+    "บัวลอยไข่หวาน": "Rice balls in sweet coconut milk",
+    "สั่งเป็นชุด ไม่ต้องคิดนาน": "Ready-made sets, no need to choose",
+    "ชุดสองคน": "Set for two",
+    "ผัดผักบุ้ง": "Stir-fried morning glory",
+    "ข้าวสวย 2 ถ้วย": "2 bowls of rice",
+    "ชุดครอบครัว": "Family set",
+    "บัวลอย 4 ถ้วย": "4 bowls of sweet rice balls",
+    "ชุดเลี้ยงกลุ่ม": "Group set",
+    "อาหาร 7 อย่าง": "7 dishes",
+    "ข้าวสวยเติมได้": "Free rice refills",
+    "น้ำดื่ม 2 ขวด": "2 bottles of water",
+    "วัตถุดิบซื้อทุกเช้า": "Fresh ingredients every morning",
+    "ผักและอาหารทะเลจากตลาดใกล้ร้าน หมดแล้วหมดเลย": "Vegetables and seafood from the market nearby. When it's gone, it's gone.",
+    "ที่จอดรถหน้าร้าน": "Parking in front",
+    "จอดได้ 8 คัน มีทางลาดสำหรับรถเข็น": "Space for 8 cars, with a wheelchair ramp",
+    "รับกลุ่มได้ 20 คน": "Groups of up to 20",
+    "มีห้องแยก ทัก LINE บอกจำนวนคนล่วงหน้า": "We have a private room. Tell us your group size on LINE in advance.",
+    "สูตรจากครัวคุณยาย": "Recipes from grandma's kitchen",
+    "เราเริ่มจากร้านข้าวแกงเล็กๆ หน้าบ้าน ทุกวันนี้ยังตำน้ำพริกแกงเองทุกเช้า และใช้สูตรเดิมทุกจาน": "We began as a small curry-and-rice stall in front of our house. We still pound our own curry paste every morning and use the same recipes.",
+    "หน้าร้าน": "Shopfront",
+    "โต๊ะในสวน": "Garden tables",
+    "ห้องแอร์": "Air-conditioned room",
+    "ครัวเปิด": "Open kitchen",
+    "ตัวอย่าง ไม่ใช่รีวิวจริง": "Sample, not a real review",
+    "ลูกค้าตัวอย่าง 1": "Sample customer 1",
+    "แกงเขียวหวานเข้มข้น เด็กๆ กินได้เพราะเลือกไม่เผ็ดได้": "Rich green curry, and the kids could eat it because we chose no spice",
+    "ลูกค้าตัวอย่าง 2": "Sample customer 2",
+    "ที่จอดรถสะดวก พาผู้ใหญ่มาง่าย": "Easy parking, so it was simple to bring my parents",
+    "ลูกค้าตัวอย่าง 3": "Sample customer 3",
+    "ทักไปถามโต๊ะก่อนมา ตอบเร็วดี": "I asked about a table before coming and got a quick reply",
+    "มีอาหารเจหรือมังสวิรัติไหม": "Do you have vegan or vegetarian food?",
+    "มีบางเมนู ทัก LINE ถามเมนูของวันนั้นได้": "Some dishes are. Ask on LINE for that day's menu.",
+    "รับบัตรเครดิตไหม": "Do you take credit cards?",
+    "รับเงินสดและโอนผ่าน QR ที่ร้าน": "We take cash and QR transfer at the restaurant.",
+    "พาสุนัขมาได้ไหม": "Can I bring my dog?",
+    "ได้ที่โต๊ะในสวน": "Yes, at the garden tables.",
+    "ทุกวัน เว้นวันจันทร์": "Daily except Monday",
+    "ถนนตัวอย่าง อ.บางกรวย จ.นนทบุรี": "Sample Road, Bang Kruai, Nonthaburi"
+  }
+}

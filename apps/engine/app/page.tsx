@@ -1,20 +1,3 @@
-import { headers } from "next/headers";
-import { notFound } from "next/navigation";
-import type { Metadata } from "next";
-import { siteByHost } from "@/lib/sites";
-import Site from "@/components/Site";
-export const dynamic = "force-dynamic";
-
-const str = (v: unknown) => (typeof v === "string" ? v : "");
-export async function generateMetadata(): Promise<Metadata> {
-  const site = await siteByHost((await headers()).get("host"));
-  if (!site) return { title: "ไม่พบเว็บไซต์" };
-  const hero = (site.config.hero ?? {}) as Record<string, unknown>;
-  const title = str(hero.title) || site.clientName;
-  return { title, description: str(hero.subtitle) || undefined, openGraph: { title, description: str(hero.subtitle) || undefined, locale: "th_TH", type: "website" } };
-}
-export default async function Home() {
-  const site = await siteByHost((await headers()).get("host"));
-  if (!site) notFound();
-  return <Site site={site} />;
-}
+import Landing from "@/components/Landing";
+export const metadata = { title: "One Day Easy · เว็บหน้าเดียวสำหรับร้าน ลูกค้ากดทัก LINE ได้ทันที", description: "ทำเว็บหน้าเดียวให้ร้านอาหาร คาเฟ่ ที่พัก บ้าน และรถมือสอง ลูกค้ากดจากรายการที่สนใจแล้วทัก LINE ของร้านได้เลย" };
+export default function Home() { return <Landing />; }

@@ -1,0 +1,41 @@
+/* หน้าขาย One Day Easy · แยก prefix ode- ไม่ชนกับเว็บร้าน */
+.ode{--ink:#1d1c1a;--muted:#5f5b53;--bg:#fbfaf7;--alt:#f2efe8;--card:#fff;--line:#e5e1d8;--p:#0f4a35;--a:#d4af37;--onp:#fff;
+  background:var(--bg);color:var(--ink);font:16px/1.7 "Google Sans","IBM Plex Sans Thai",system-ui,sans-serif;min-height:100vh}
+@media (prefers-color-scheme:dark){.ode{--ink:#f1eee7;--muted:#b3ada1;--bg:#0f1311;--alt:#151b18;--card:#1a211d;--line:#2a332e}}
+.ode h1,.ode h2{line-height:1.3;margin:0 0 .5em;text-wrap:balance}
+.ode h1{font-size:clamp(30px,5.4vw,52px)}.ode h2{font-size:clamp(24px,3.6vw,34px)}
+.ode-wrap{max-width:1080px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}.ode-wrap.narrow{max-width:760px}
+.ode-row{display:flex;align-items:center;gap:16px}
+.ode-top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 0}
+.ode-brand{font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+.ode-top nav{display:flex;gap:18px;margin-left:auto}.ode-top nav a{color:var(--muted);text-decoration:none;font-size:15px}
+@media(max-width:640px){.ode-top nav{display:none}.ode-top .ode-btn{margin-left:auto}}
+.ode-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--p);color:var(--onp);font-weight:700;text-decoration:none;border:1.5px solid var(--p);transition:filter .15s}
+.ode-btn:hover{filter:brightness(1.12)}.ode-btn.sm{min-height:44px;padding:0 18px;font-size:15px}
+.ode-btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.ode-top nav a,.ode-brand{display:inline-flex;align-items:center;min-height:44px}
+.ode a:focus-visible,.ode summary:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.ode-hero{padding:clamp(40px,8vw,96px) 0}
+.ode-hero-in{display:grid;gap:40px;align-items:center}@media(min-width:880px){.ode-hero-in{grid-template-columns:1.25fr .75fr}}
+.ode-lead{font-size:clamp(17px,2.2vw,20px);color:var(--muted);margin:0 0 26px;max-width:36em}
+.ode-actions{display:flex;flex-wrap:wrap;gap:12px}
+.ode-sx{padding:clamp(44px,7vw,80px) 0}.ode-sx.alt{background:var(--alt)}
+.ode-steps{list-style:none;padding:0;margin:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.ode-steps li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:4px;align-content:start}
+.ode-steps p,.ode-card p{margin:0;color:var(--muted);font-size:15px}
+.ode-n{width:32px;height:32px;border-radius:50%;background:var(--p);color:var(--onp);display:grid;place-items:center;font-weight:700;margin-bottom:6px}
+.ode-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.ode-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:6px;align-content:start;position:relative}
+.ode-card h3,.ode-steps h3{font-size:18px;margin:0}
+.ode-card.link{color:inherit;text-decoration:none}.ode-card.link:hover{border-color:var(--p)}
+.ode-chat{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}.ode-chat figcaption{color:var(--muted);font-size:14px;margin-bottom:10px}.ode-chat p{margin:0;background:#c8f0c0;color:#14221c;border-radius:14px;padding:12px 14px;font-size:15px}
+.ode-note{color:var(--muted);font-size:15px;margin:18px 0 0}
+.ode details{border-bottom:1px solid var(--line);padding:6px 0}
+.ode summary::-webkit-details-marker{display:none}.ode summary::after{content:"+";font-size:22px;line-height:1}.ode details[open] summary::after{content:"−"}
+.ode summary{list-style:none;justify-content:space-between;gap:12px;cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.ode details p{margin:0 0 12px;color:var(--muted)}
+.ode-cta{background:var(--p);color:var(--onp);text-align:center;padding:clamp(48px,8vw,88px) 0}
+.ode-cta p{margin:0 0 24px}.ode-cta .qr svg{width:180px;height:180px}
+.ode-cta .ode-btn{background:var(--a);color:#1d1c1a;border-color:var(--a)}
+.ode-foot{padding:28px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){.ode *{transition:none!important}}

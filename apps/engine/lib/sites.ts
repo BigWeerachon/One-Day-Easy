@@ -1,33 +1,23 @@
-import "server-only";
-import { one } from "./db";
-import { verifyPreview } from "@ode/blocks/sign";
-
-export interface SiteRow { id: string; clientId: string; domain: string; template: string; status: string; version: number; config: Record<string, unknown>; clientName: string }
-const COLS = `s.id, s.client_id "clientId", s.domain, s.template, s.status, s.version, s.config, c.name "clientName"`;
-
-// แคชสั้นๆ ต่อโดเมน (30 วิ) · แก้เว็บใน Studio แล้วเห็นผลภายในครึ่งนาที
-const TTL = 30_000;
-const cache = new Map<string, { at: number; site: SiteRow | null }>();
-
-export const normalizeHost = (h: string | null) => (h ?? "").toLowerCase().split(":")[0].replace(/^www\./, "").replace(/\.$/, "");
-
-/** เว็บจริง: ตามโดเมน · แสดงเฉพาะเว็บที่ขึ้นออนไลน์แล้ว (live/down) ไม่แสดงร่าง */
-export async function siteByHost(hostHeader: string | null): Promise<SiteRow | null> {
-  let host = normalizeHost(hostHeader);
-  if (process.env.ENGINE_DEV_HOST && (host === "localhost" || host === "127.0.0.1")) host = process.env.ENGINE_DEV_HOST;
-  if (!host) return null;
-  const hit = cache.get(host);
-  if (hit && Date.now() - hit.at < TTL) return hit.site;
-  // โดเมนหลักของระบบ หรือโดเมนของลูกค้าที่ผูกแล้ว (DNS + SSL พร้อม)
-  const site = (await one<SiteRow>(`select ${COLS} from sites s join clients c on c.id = s.client_id
-    where s.status in ('live','down') and (lower(s.domain) = $1 or exists (select 1 from site_domains d where d.site_id = s.id and d.domain = $1 and d.status = 'active'))`, [host])) ?? null;
-  cache.set(host, { at: Date.now(), site });
-  if (cache.size > 5000) cache.delete(cache.keys().next().value!);
-  return site;
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { problems, type SiteFile } from "./schema.ts";
+/** เว็บหนึ่งร้าน = ไฟล์เดียวใน sites/ · แก้ไฟล์แล้ว deploy = เว็บเปลี่ยน · ย้อนได้ด้วย git */
+function load(folder: "sites" | "demos"): SiteFile[] {
+  const dir = join(/*turbopackIgnore: true*/ process.cwd(), folder === "sites" ? (process.env.SITES_DIR ?? "sites") : folder), demo = folder === "demos";
+  if (!existsSync(/*turbopackIgnore: true*/ dir)) return []; // ยังไม่มีร้าน: Vercel ไม่ส่งโฟลเดอร์ว่างขึ้นไป
+  const all = readdirSync(dir).filter((f) => f.endsWith(".json")).sort().map((f) => {
+    let site: SiteFile; try { site = JSON.parse(readFileSync(join(/*turbopackIgnore: true*/ dir, f), "utf8")); } catch (e) { throw new Error(`${folder}/${f}: อ่านไฟล์ไม่ได้ ${(e as Error).message}`); }
+    const errs = problems(site, { demo }); if (`${site.slug}.json` !== f) errs.push(`slug "${site.slug}" ไม่ตรงกับชื่อไฟล์`);
+    if (errs.length) throw new Error(`${folder}/${f}\n  - ${errs.join("\n  - ")}`);
+    return site;
+  });
+  const hosts = all.flatMap((s) => s.domains ?? []), dup = hosts.find((h, i) => hosts.indexOf(h) !== i);
+  if (dup) throw new Error(`โดเมน ${dup} อยู่ในสองร้าน`);
+  return all;
 }
-
-/** ร่าง: ต้องมีลายเซ็นจาก Studio (PREVIEW_SECRET) และยังไม่หมดอายุ · ไม่ใช้แคช */
-export async function siteForPreview(siteId: string, exp: string | null, sig: string | null): Promise<SiteRow | null> {
-  if (!/^[0-9a-f-]{36}$/i.test(siteId) || !verifyPreview(siteId, exp, sig, process.env.PREVIEW_SECRET)) return null;
-  return (await one<SiteRow>(`select ${COLS} from sites s join clients c on c.id = s.client_id where s.id = $1`, [siteId])) ?? null;
-}
+export const allSites = () => load("sites");
+export const allDemos = () => load("demos");
+export const publicSites = () => allSites().filter((s) => s.status !== "draft");
+export const siteBySlug = (slug: string) => publicSites().find((s) => s.slug === slug) ?? null;
+/** ร่าง: ต้องมีรหัสลับตรงกันและยังไม่หมดอายุ (นับถึงสิ้นวันตามเวลาไทย) */
+export const draftByKey = (key: string, now = Date.now()) => allSites().find((s) => s.status === "draft" && s.draft!.key === key && now <= Date.parse(`${s.draft!.until}T23:59:59+07:00`)) ?? null;
