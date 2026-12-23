@@ -1,5 +1,5 @@
 // ชุดสีและคู่ฟอนต์ที่ผ่านการตรวจแล้ว · เว็บร้านเลือกจากนี้เท่านั้น (ค่าตรงกับ docs/DESIGN-TOKENS.md)
-export interface Palette { id: string; name: string; primary: string; accent: string; bg: string; surface: string; text: string; dark?: boolean }
+export interface Palette { id: string; name: string; primary: string; accent: string; bg: string; surface: string; text: string; dark?: boolean; /** สีปุ่ม LINE · ไม่ใส่ = accent */ button?: "primary" }
 export const PALETTES: Palette[] = [
   { id: "coffee", name: "กาแฟคั่ว", primary: "#7a4a2a", accent: "#e9b872", bg: "#faf6f0", surface: "#ffffff", text: "#2b1d12" },
   { id: "chili", name: "พริกแดง", primary: "#c8102e", accent: "#fcc419", bg: "#fff8f0", surface: "#ffffff", text: "#1f1a17" },
@@ -8,8 +8,8 @@ export const PALETTES: Palette[] = [
   { id: "ocean", name: "ทะเล", primary: "#0f766e", accent: "#f2c14e", bg: "#f3faf8", surface: "#ffffff", text: "#12302c" },
   { id: "night", name: "บาร์กลางคืน", primary: "#b45309", accent: "#c9a24a", bg: "#0e0e10", surface: "#18181b", text: "#f2efe8", dark: true },
   // ชุดใหม่จาก Design System (docs/DESIGN-TOKENS.md + tokens-submission) · ทุกชุดมีคู่สว่าง/มืด
-  { id: "apple", name: "Apple", primary: "#0071e3", accent: "#ff9f0a", bg: "#f5f5f7", surface: "#ffffff", text: "#1d1d1f" },
-  { id: "apple-dark", name: "Apple (มืด)", primary: "#0071e3", accent: "#ff9f0a", bg: "#000000", surface: "#1c1c1e", text: "#f5f5f7", dark: true },
+  { id: "apple", name: "Apple", primary: "#0071e3", accent: "#ff9f0a", bg: "#f5f5f7", surface: "#ffffff", text: "#1d1d1f", button: "primary" },
+  { id: "apple-dark", name: "Apple (มืด)", primary: "#0071e3", accent: "#ff9f0a", bg: "#000000", surface: "#1c1c1e", text: "#f5f5f7", dark: true, button: "primary" },
   { id: "emerald", name: "มรกตทอง", primary: "#0f4a35", accent: "#d4af37", bg: "#f8f6f0", surface: "#ffffff", text: "#14221c" },
   { id: "emerald-dark", name: "มรกตทอง (มืด)", primary: "#0f4a35", accent: "#d4af37", bg: "#07140f", surface: "#0f1f19", text: "#f3efe3", dark: true },
   { id: "bronze", name: "ทองบรอนซ์", primary: "#6b3a1f", accent: "#b8925a", bg: "#f8f4ef", surface: "#ffffff", text: "#1e140e" },
@@ -22,6 +22,7 @@ export const PALETTES: Palette[] = [
   { id: "night-light", name: "บาร์กลางคืน (สว่าง)", primary: "#b45309", accent: "#c9a24a", bg: "#faf7f2", surface: "#ffffff", text: "#1f1a14" },
 ];
 export const FONT_PAIRS = [
+  { id: "clean", name: "เรียบ (IBM Plex Sans Thai)", font: "IBM Plex Sans Thai", heading: "IBM Plex Sans Thai" },
   { id: "classic", name: "อ่านง่าย (Sarabun + Prompt)", font: "Sarabun", heading: "Prompt" },
   { id: "bold", name: "ตัวหนาชัด (Sarabun + Kanit)", font: "Sarabun", heading: "Kanit" },
   { id: "modern", name: "ทันสมัย (IBM Plex + Kanit)", font: "IBM Plex Sans Thai", heading: "Kanit" },
@@ -44,5 +45,6 @@ export function themeVars(t: { palette: string; fonts: string; radius: number })
   const p = PALETTES.find((x) => x.id === t.palette)!, f = FONT_PAIRS.find((x) => x.id === t.fonts)!;
   const ink = "#141a2b", on = contrast("#ffffff", p.primary) >= 4.5 ? "#ffffff" : ink;
   const price = [p.primary, p.accent, p.text].find((x) => contrast(x, p.surface) >= 4.5) ?? p.text;
-  return { "--p": p.primary, "--a": p.accent, "--bg": p.bg, "--sf": p.surface, "--tx": p.text, "--on": on, "--pr": price, "--r": `${t.radius}px`, "--font": stack(f.font), "--hfont": stack(f.heading), colorScheme: p.dark ? "dark" : "light" };
+  const btn = p.button ? [p.primary, on] : [p.accent, ink];
+  return { "--btn": btn[0], "--btn-on": btn[1], "--p": p.primary, "--a": p.accent, "--bg": p.bg, "--sf": p.surface, "--tx": p.text, "--on": on, "--pr": price, "--r": `${t.radius}px`, "--font": stack(f.font), "--hfont": stack(f.heading), colorScheme: p.dark ? "dark" : "light" };
 }

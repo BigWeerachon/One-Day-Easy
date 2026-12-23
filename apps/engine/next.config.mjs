@@ -4,7 +4,7 @@ const sites = readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => JSO
 /** @type {import('next').NextConfig} */
 export default {
   poweredByHeader: false,
-  outputFileTracingIncludes: { "/p/*": [`./${folder}/*.json`] },
+  outputFileTracingIncludes: { "/p/**": [`./${folder}/*.json`] },
   // โดเมนของร้าน → หน้าเว็บของร้านนั้น (หน้าสร้างไว้ล่วงหน้า ไม่มีฐานข้อมูล)
   async rewrites() {
     return { beforeFiles: sites.flatMap((s) => s.domains.flatMap((value) => {

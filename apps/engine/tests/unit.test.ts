@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
 import { askText, cardsOf, lineChatUrl } from "../lib/cards.ts";
-import { problems, type SiteFile } from "../lib/schema.ts";
+import { BLOCKS, BUSINESSES, problems, type SiteFile } from "../lib/schema.ts";
 import { contrast, PALETTES, themeVars } from "../lib/theme.ts";
-import { draftByKey, siteBySlug } from "../lib/sites.ts";
+import { PATTERNS, BLOCK_INFO } from "../lib/patterns.ts";
+import { allDemos, draftByKey, siteBySlug } from "../lib/sites.ts";
 process.env.SITES_DIR = "tests/fixtures";
 const base = () => JSON.parse(readFileSync("tests/fixtures/baan-test.json", "utf8")) as SiteFile;
 const fails = (edit: (s: any) => void, re: RegExp) => { const s = base(); edit(s); assert.match(problems(s).join("\n"), re); };
@@ -28,4 +29,10 @@ test("ร่าง: ไม่มีรหัสไม่ได้ หมดอ�
   assert.equal(draftByKey("testdraftkey00000000001")?.slug, "draft-test"); assert.equal(draftByKey("testdraftkey00000000002"), null); assert.equal(draftByKey(""), null); assert.equal(siteBySlug("draft-test"), null);
   assert.ok(draftByKey("testdraftkey00000000002", Date.parse("2020-01-01T23:00:00+07:00"))); fails((s) => (s.status = "draft"), /draft: ต้องมี key/);
 });
-test("ทุกชุดสีอ่านออก (≥ 4.5:1)", () => { for (const p of PALETTES) { const v = themeVars({ palette: p.id, fonts: "classic", radius: 8 }); for (const [a, b] of [[p.text, p.bg], [p.text, p.surface], ["#141a2b", p.accent], [v["--on"], p.primary], [v["--pr"], p.surface]]) assert.ok(contrast(a, b) >= 4.5, `${p.id} ${a}/${b} ${contrast(a, b).toFixed(2)}`); } });
+test("ทุกชุดสีอ่านออก (≥ 4.5:1)", () => { for (const p of PALETTES) { const v = themeVars({ palette: p.id, fonts: "classic", radius: 8 }); for (const [a, b] of [[v["--btn-on"], v["--btn"]], [p.text, p.bg], [p.text, p.surface], ["#141a2b", p.accent], [v["--on"], p.primary], [v["--pr"], p.surface]]) assert.ok(contrast(a, b) >= 4.5, `${p.id} ${a}/${b} ${contrast(a, b).toFixed(2)}`); } });
+test("ทุกธุรกิจมีแพทเทิร์นและตัวอย่างที่ลำดับตรงกัน", () => {
+  assert.deepEqual(Object.keys(PATTERNS).sort(), Object.keys(BUSINESSES).sort()); assert.deepEqual(Object.keys(BLOCK_INFO).sort(), Object.keys(BLOCKS).sort());
+  const demos = allDemos(); assert.equal(demos.length, Object.keys(PATTERNS).length); for (const d of demos) assert.deepEqual(d.layout, PATTERNS[d.business].layout, d.slug);
+});
+test("ช่องรูปตัวอย่างขึ้นเว็บจริงไม่ได้ แต่ใช้ในร่างได้", () => { const mock = (s: any) => (s.content.houses.items[0].img = "mock:หน้าบ้าน"); fails(mock, /ยังมีช่องรูปตัวอย่าง/); const s: any = JSON.parse(readFileSync("tests/fixtures/draft-test.json", "utf8")); mock(s); assert.deepEqual(problems(s), []); });
+test("รหัสการ์ดชนชื่อส่วนไม่ผ่าน", () => fails((s) => (s.content.houses.items[0].id = "contact"), /ชนกับชื่อส่วน/));

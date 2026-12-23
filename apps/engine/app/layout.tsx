@@ -1,4 +1,7 @@
-import "./site.css";
+// ลำดับสำคัญ: โครง → หน้าตา → การเคลื่อนไหว
+import "./pattern.css";
+import "./skin.css";
+import "./motion.css";
 export const viewport = { width: "device-width", initialScale: 1 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -2,7 +2,7 @@
 import { FONT_PAIRS, PALETTES } from "./theme.ts";
 
 export type Any = Record<string, unknown>;
-export const BUSINESSES = { restaurant: "ร้านอาหาร", cafe: "คาเฟ่", stay: "ที่พัก / แคมป์", property: "บ้านและที่ดิน", cars: "เต็นท์รถมือสอง", service: "งานบริการ / คอร์ส" } as const;
+export const BUSINESSES = { restaurant: "ร้านอาหาร", cafe: "คาเฟ่", stay: "ที่พัก / แคมป์", property: "บ้านและที่ดิน", cars: "เต็นท์รถมือสอง", service: "งานบริการ", course: "คอร์สเรียน", portfolio: "พอร์ตโฟลิโอ" } as const;
 export type Business = keyof typeof BUSINESSES;
 /** draft = เห็นได้เฉพาะคนมีลิงก์ลับ · live = เปิดจริง · closed = หมดสัญญา */
 export type Status = "draft" | "live" | "closed";
@@ -21,7 +21,9 @@ const text = (max: number, need = false): Rule => ({ need, test: (v) => (typeof 
 const num = (min: number, max: number, need = false): Rule => ({ need, test: (v) => (!isNum(v) ? 'ต้องเป็นตัวเลขล้วน เช่น 3290000 (ไม่ใส่ " " หรือ ,)' : v < min || v > max ? `ต้องอยู่ระหว่าง ${min}–${max}` : null) });
 const match = (re: RegExp, msg: string, need = false): Rule => ({ need, test: (v) => (typeof v === "string" && re.test(v) ? null : msg) });
 const flag: Rule = { test: (v) => (typeof v === "boolean" ? null : "ต้องเป็น true หรือ false") };
-const IMG = /^(\/(sites|demo)\/[\w./-]+\.(png|jpe?g|webp|avif)|https:\/\/\S+)$/i;
+/** mock:<ชื่อรูป> = ช่องว่างบอกว่าต้องใช้รูปอะไร · ใช้ได้ในตัวอย่างและร่าง ห้ามขึ้นเว็บจริง */
+export const MOCK = "mock:";
+const IMG = /^(mock:.{1,60}|\/(sites|demo)\/[\w./-]+\.(png|jpe?g|webp|avif)|https:\/\/\S+)$/i;
 const image: Rule = { test: (v) => (typeof v === "string" && IMG.test(v) && !v.includes("..") ? null : "รูปต้องเป็น /sites/<ร้าน>/ชื่อไฟล์.jpg หรือ https://…") };
 const images: Rule = { test: (v) => (Array.isArray(v) ? (v.length > 10 ? "รูปเกิน 10" : v.map((x) => image.test(x)).find(Boolean) ?? null) : image.test(v)) };
 const list = (min: number, max: number, fields: Record<string, Rule>): Rule => ({ need: true, test: (v) => {
@@ -43,21 +45,30 @@ function check(obj: unknown, fields: Record<string, Rule>): string | null {
 /** รหัสการ์ด: อยู่ในลิงก์ที่ส่งเข้าแชท จึงห้ามเปลี่ยนหรือนำกลับมาใช้กับรายการอื่น */
 export const CARD_ID = /^[a-z0-9][a-z0-9-]{0,23}$/;
 const id = match(CARD_ID, "รหัสต้องเป็น a-z 0-9 หรือ - ไม่เกิน 24 ตัว", true);
+const head = { title: text(48), subtitle: text(120) };
+const detail = { desc: text(240), more: strings(10, 60) }; // แสดงครบในหน้าของการ์ด
 const price = num(0, 1_000_000_000); // ไม่ใส่ = แสดง "สอบถามราคา"
 
 export const LINE_ID = /^@[a-z0-9][a-z0-9._-]{1,29}$/;
 export const BLOCKS: Record<string, { label: string; variants: string[]; fields: Record<string, Rule> }> = {
-  hero: { label: "หน้าแรก", variants: ["split", "cover"], fields: { title: text(48, true), subtitle: text(120), cta: text(20), image } },
-  menu: { label: "เมนู", variants: ["cards", "list"], fields: { title: text(48), items: list(1, 60, { id, name: text(40, true), price, img: image, spicy: num(0, 3), tag: text(16), soldOut: flag }) } },
-  sets: { label: "ชุดคุ้มค่า", variants: ["cards"], fields: { title: text(48), items: list(1, 6, { id, name: text(48, true), for: num(1, 20), price, was: num(0, 1e9) }) } },
-  rooms: { label: "ห้องพัก", variants: ["cards", "list"], fields: { title: text(48), items: list(1, 12, { id, name: text(48, true), price, priceWeekend: num(0, 1e9), guests: num(1, 50), img: images }) } },
-  houses: { label: "บ้านและที่ดิน", variants: ["cards"], fields: { title: text(48), items: list(1, 60, { id, name: text(48, true), deal: match(/^(ขาย|เช่า)$/, "ต้องเป็น ขาย หรือ เช่า", true), price, beds: num(0, 50), baths: num(0, 50), land: num(0, 1e6), location: text(60), img: images, closed: flag }) } },
-  cars: { label: "รถในเต็นท์", variants: ["cards", "list"], fields: { title: text(48), items: list(1, 60, { id, brand: text(24, true), model: text(32, true), year: num(1950, 2100), mileage: num(0, 2e6), price, gear: text(16), fuel: text(16), color: text(16), img: images, closed: flag }) } },
-  services: { label: "บริการ", variants: ["cards"], fields: { title: text(48), items: list(1, 12, { id, name: text(48, true), desc: text(120), price, duration: text(24), img: image }) } },
-  courses: { label: "คอร์สเรียน", variants: ["cards"], fields: { title: text(48), items: list(1, 12, { id, name: text(48, true), price, age: text(24), schedule: text(40), img: image }) } },
-  products: { label: "สินค้า", variants: ["cards"], fields: { title: text(48), items: list(1, 60, { id, name: text(48, true), price, img: image, soldOut: flag }) } },
-  plans: { label: "แพ็กเกจ", variants: ["cards"], fields: { title: text(48), items: list(1, 4, { id, name: text(32, true), price, unit: text(12), features: strings(8, 60) }) } },
-  gallery: { label: "แกลเลอรี", variants: ["grid", "strip"], fields: { title: text(48), items: list(3, 12, { src: { ...image, need: true }, alt: text(120, true) }) } },
+  hero: { label: "หน้าแรก", variants: ["center", "split", "cover"], fields: { title: text(48, true), subtitle: text(120), cta: text(20), image } },
+  menu: { label: "เมนู", variants: ["cards", "list"], fields: { ...head, items: list(1, 60, { id, ...detail, name: text(40, true), price, img: image, spicy: num(0, 3), tag: text(16), soldOut: flag }) } },
+  sets: { label: "ชุดคุ้มค่า", variants: ["cards"], fields: { ...head, items: list(1, 6, { id, ...detail, name: text(48, true), for: num(1, 20), price, was: num(0, 1e9) }) } },
+  rooms: { label: "ห้องพัก", variants: ["cards", "list"], fields: { ...head, items: list(1, 12, { id, ...detail, name: text(48, true), price, priceWeekend: num(0, 1e9), guests: num(1, 50), img: images }) } },
+  houses: { label: "บ้านและที่ดิน", variants: ["cards"], fields: { ...head, items: list(1, 60, { id, ...detail, name: text(48, true), deal: match(/^(ขาย|เช่า)$/, "ต้องเป็น ขาย หรือ เช่า", true), price, beds: num(0, 50), baths: num(0, 50), land: num(0, 1e6), location: text(60), img: images, closed: flag }) } },
+  cars: { label: "รถในเต็นท์", variants: ["cards", "list"], fields: { ...head, items: list(1, 60, { id, ...detail, brand: text(24, true), model: text(32, true), year: num(1950, 2100), mileage: num(0, 2e6), price, gear: text(16), fuel: text(16), color: text(16), img: images, closed: flag }) } },
+  services: { label: "บริการ", variants: ["cards"], fields: { ...head, items: list(1, 12, { id, ...detail, name: text(48, true), price, duration: text(24), img: image }) } },
+  courses: { label: "คอร์สเรียน", variants: ["cards"], fields: { ...head, items: list(1, 12, { id, ...detail, name: text(48, true), price, age: text(24), schedule: text(40), img: image }) } },
+  products: { label: "สินค้า", variants: ["cards"], fields: { ...head, items: list(1, 60, { id, ...detail, name: text(48, true), price, img: image, soldOut: flag }) } },
+  plans: { label: "แพ็กเกจ", variants: ["cards"], fields: { ...head, items: list(1, 4, { id, name: text(32, true), price, unit: text(12), features: strings(8, 60) }) } },
+  works: { label: "ผลงาน", variants: ["cards"], fields: { ...head, items: list(1, 12, { id, name: text(48, true), kind: text(32), year: num(1950, 2100), desc: text(240), problem: text(400), process: text(400), result: text(400), more: strings(10, 60), img: images }) } },
+  highlights: { label: "จุดเด่น", variants: ["cards"], fields: { ...head, items: list(2, 4, { title: text(32, true), desc: text(120, true) }) } },
+  feature: { label: "เรื่องเล่า", variants: ["rows"], fields: { items: list(1, 3, { title: text(48, true), desc: text(400, true), img: image, cta: text(20) }) } },
+  steps: { label: "ขั้นตอน", variants: ["cards"], fields: { ...head, items: list(3, 4, { title: text(32, true), desc: text(120, true) }) } },
+  places: { label: "ทำเลและที่ใกล้เคียง", variants: ["list"], fields: { ...head, items: list(2, 8, { name: text(40, true), distance: text(24, true) }) } },
+  people: { label: "ทีมและผู้สอน", variants: ["cards"], fields: { ...head, items: list(1, 6, { name: text(40, true), role: text(40, true), desc: text(120), img: image }) } },
+  logos: { label: "ลูกค้าที่เคยร่วมงาน", variants: ["row"], fields: { ...head, items: list(3, 8, { name: text(24, true) }) } },
+  gallery: { label: "แกลเลอรี", variants: ["grid", "strip"], fields: { ...head, items: list(3, 12, { src: { ...image, need: true }, alt: text(120, true) }) } },
   reviews: { label: "รีวิว", variants: ["cards", "quote"], fields: { rating: num(1, 5), count: num(0, 1e6), source: text(30, true), items: list(1, 6, { name: text(30, true), text: text(240, true) }) } },
   faq: { label: "คำถามที่พบบ่อย", variants: ["accordion"], fields: { items: list(1, 10, { q: text(80, true), a: text(240, true) }) } },
   contact: { label: "ติดต่อ", variants: ["default"], fields: {
@@ -66,7 +77,7 @@ export const BLOCKS: Record<string, { label: string; variants: string[]; fields:
     days: text(40), open: match(/^\d\d:\d\d$/, "เวลาเช่น 09:00"), close: match(/^\d\d:\d\d$/, "เวลาเช่น 18:00"),
     address: text(120), lat: num(-90, 90), lng: num(-180, 180) } },
 };
-const MAIN: Record<Business, string[]> = { restaurant: ["menu"], cafe: ["menu"], stay: ["rooms"], property: ["houses"], cars: ["cars"], service: ["services", "courses", "products", "plans"] };
+const MAIN: Record<Business, string[]> = { restaurant: ["menu"], cafe: ["menu"], stay: ["rooms"], property: ["houses"], cars: ["cars"], service: ["services", "products", "plans"], course: ["courses"], portfolio: ["works"] };
 
 export const parseLayout = (layout: string[]) => layout.map((x) => { const [type, variant] = x.split(":"); return { type, variant: variant ?? BLOCKS[type]?.variants[0] ?? "" }; });
 
@@ -100,7 +111,8 @@ export function problems(raw: unknown, { demo = false } = {}): string[] {
     if (demo && t === "contact") continue;
     const e = BLOCKS[t] && check(v, BLOCKS[t].fields); if (e) bad(`${t} → ${e}`);
   }
+  if (!demo && s.status !== "draft" && JSON.stringify([s.logo, content]).includes(`"${MOCK}`)) bad("ยังมีช่องรูปตัวอย่าง (mock:) ใส่รูปจริงหรือลบช่องรูปก่อนเปิดเว็บ");
   const seen = new Set<string>();
-  for (const v of Object.values(content)) for (const it of Array.isArray(v?.items) ? (v.items as Any[]) : []) if (typeof it?.id === "string") { if (seen.has(it.id)) bad(`รหัสการ์ดซ้ำ: ${it.id}`); seen.add(it.id); }
+  for (const v of Object.values(content)) for (const it of Array.isArray(v?.items) ? (v.items as Any[]) : []) if (typeof it?.id === "string") { if (seen.has(it.id)) bad(`รหัสการ์ดซ้ำ: ${it.id}`); seen.add(it.id); if (it.id in BLOCKS) bad(`รหัสการ์ด "${it.id}" ชนกับชื่อส่วนของหน้า ใช้คำอื่น`); }
   return out;
 }

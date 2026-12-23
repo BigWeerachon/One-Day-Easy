@@ -1,14 +1,15 @@
 import { askText, helloText, lineChatUrl, type Card } from "@/lib/cards";
 import type { SiteFile } from "@/lib/schema";
-/** live = ปุ่มจริง + หน้าการ์ด · draft = ปุ่มจริง ไม่มีหน้าการ์ด · demo = ร้านสมมติ ปุ่มเลื่อนไปส่วนติดต่อ */
+/** live = เว็บจริง · draft = ร่าง ปุ่มใช้ได้จริง · demo = ร้านสมมติ ปุ่มไปส่วนติดต่อ */
 export type Mode = "live" | "draft" | "demo";
-/** ลิงก์แชทของ LINE ใช้บนคอมไม่ได้: จอสัมผัสเปิดแชท · เมาส์ไปที่ QR */
+export const baseUrl = (site: SiteFile, mode: Mode) => (mode === "live" ? site.url : mode === "draft" ? `/p/${site.draft!.key}` : `/demo/${site.slug}`);
+/** ลิงก์แชทของ LINE ใช้บนคอมไม่ได้: จอสัมผัสเปิดแชท · เมาส์ไปหน้าที่มี QR */
 export default function LineButton({ site, mode, card, label, small }: { site: SiteFile; mode: Mode; card?: Card; label: string; small?: boolean }) {
-  const cls = `cta${small ? " sm" : ""}${card ? " ask" : ""}`, name = card && <span className="sr"> {card.title}</span>;
-  if (mode === "demo") return <a className={cls} href="#contact">{label}{name}</a>;
-  const url = card && mode === "live" ? `${site.url}/${card.id}` : undefined;
+  const cls = `cta${small ? " sm" : ""}`, name = card && <span className="sr"> {card.title}</span>, base = baseUrl(site, mode);
+  if (mode === "demo") return <a className={cls} href={`${base}#contact`}>{label}{name}</a>;
+  const text = card ? askText(card, mode === "live" ? `${base}/${card.id}` : undefined) : helloText(site.name);
   return <>
-    <a className={`${cls} touch`} href={lineChatUrl(site.content.contact.line as string, card ? askText(card, url) : helloText(site.name))}>{label}{name}</a>
-    <a className={`${cls} mouse`} href={url ?? "#contact"}>{label}{name}</a>
+    <a className={`${cls} touch`} href={lineChatUrl(site.content.contact.line as string, text)}>{label}{name}</a>
+    <a className={`${cls} mouse`} href={card ? `${base}/${card.id}` : `${base}#contact`}>{label}{name}</a>
   </>;
 }
