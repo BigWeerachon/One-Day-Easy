@@ -1,0 +1,67 @@
+{
+  "slug": "stay",
+  "name": "บ้านพักริมน้ำ",
+  "business": "stay",
+  "palette": "ocean",
+  "fonts": "classic",
+  "radius": 16,
+  "layout": [
+    "hero:split",
+    "rooms:cards",
+    "faq",
+    "contact"
+  ],
+  "content": {
+    "hero": {
+      "title": "บ้านพักริมแม่น้ำ 4 หลัง",
+      "subtitle": "รวมอาหารเช้าทุกหลัง ทัก LINE ถามวันว่างกับเจ้าของได้โดยตรง",
+      "cta": "ถามวันว่างทาง LINE"
+    },
+    "rooms": {
+      "items": [
+        {
+          "id": "loft",
+          "name": "บ้านลอฟต์ริมน้ำ",
+          "price": 2400,
+          "priceWeekend": 2900,
+          "guests": 2
+        },
+        {
+          "id": "garden",
+          "name": "บ้านสวน",
+          "price": 2900,
+          "priceWeekend": 3400,
+          "guests": 2
+        },
+        {
+          "id": "family",
+          "name": "บ้านครอบครัว",
+          "price": 5500,
+          "priceWeekend": 6500,
+          "guests": 6
+        },
+        {
+          "id": "tent",
+          "name": "เต็นท์ริมน้ำ",
+          "price": 1500,
+          "priceWeekend": 1900,
+          "guests": 2
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "เช็กอินกี่โมง",
+          "a": "เช็กอิน 14:00 เช็กเอาต์ 12:00"
+        }
+      ]
+    },
+    "contact": {
+      "days": "ตอบแชททุกวัน",
+      "open": "08:00",
+      "close": "20:00",
+      "address": "ริมแม่น้ำตัวอย่าง กาญจนบุรี"
+    }
+  }
+}

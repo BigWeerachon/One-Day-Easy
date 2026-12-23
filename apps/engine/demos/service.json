@@ -1,0 +1,64 @@
+{
+  "slug": "service",
+  "name": "สตูดิโอเรียนวาดรูป",
+  "business": "service",
+  "palette": "basil",
+  "fonts": "friendly",
+  "radius": 16,
+  "layout": [
+    "hero:split",
+    "courses",
+    "services",
+    "faq",
+    "contact"
+  ],
+  "content": {
+    "hero": {
+      "title": "เรียนวาดรูปกลุ่มเล็ก",
+      "subtitle": "เลือกคอร์สที่สนใจ แล้วถามรอบเรียนทาง LINE",
+      "cta": "ถามรอบเรียน"
+    },
+    "courses": {
+      "items": [
+        {
+          "id": "kids",
+          "name": "วาดรูปสำหรับเด็ก",
+          "price": 2400,
+          "age": "6–10 ปี",
+          "schedule": "เสาร์ 10:00–12:00"
+        },
+        {
+          "id": "adult",
+          "name": "สีน้ำเบื้องต้น",
+          "price": 3200,
+          "age": "ผู้ใหญ่",
+          "schedule": "อาทิตย์ 13:00–16:00"
+        }
+      ]
+    },
+    "services": {
+      "items": [
+        {
+          "id": "party",
+          "name": "จัดกิจกรรมนอกสถานที่",
+          "desc": "พร้อมอุปกรณ์และครูผู้สอน",
+          "duration": "2–3 ชั่วโมง"
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "ต้องเตรียมอุปกรณ์ไหม",
+          "a": "ไม่ต้อง มีให้ครบ"
+        }
+      ]
+    },
+    "contact": {
+      "days": "เสาร์–อาทิตย์",
+      "open": "09:00",
+      "close": "18:00",
+      "address": "ซอยตัวอย่าง เชียงใหม่"
+    }
+  }
+}

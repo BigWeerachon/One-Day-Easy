@@ -1,0 +1,67 @@
+{
+  "slug": "cars",
+  "name": "เต็นท์รถใจดี",
+  "business": "cars",
+  "palette": "apple",
+  "fonts": "modern",
+  "radius": 16,
+  "layout": [
+    "hero:split",
+    "cars:cards",
+    "faq",
+    "contact"
+  ],
+  "content": {
+    "hero": {
+      "title": "รถมือสองพร้อมขับ บอกราคาทุกคัน",
+      "subtitle": "กดถามคันที่สนใจทาง LINE หรือส่งรูปรถมาให้เราประเมินก็ได้",
+      "cta": "ทัก LINE เต็นท์"
+    },
+    "cars": {
+      "items": [
+        {
+          "id": "car-01",
+          "brand": "Toyota",
+          "model": "Yaris Ativ",
+          "year": 2021,
+          "mileage": 38000,
+          "price": 439000,
+          "gear": "ออโต้"
+        },
+        {
+          "id": "car-02",
+          "brand": "Honda",
+          "model": "City",
+          "year": 2020,
+          "mileage": 52000,
+          "price": 459000,
+          "gear": "ออโต้"
+        },
+        {
+          "id": "car-03",
+          "brand": "Isuzu",
+          "model": "D-Max",
+          "year": 2019,
+          "mileage": 88000,
+          "price": 529000,
+          "gear": "ธรรมดา",
+          "closed": true
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "จัดไฟแนนซ์ได้ไหม",
+          "a": "ได้ ทัก LINE แจ้งคันที่สนใจก่อน"
+        }
+      ]
+    },
+    "contact": {
+      "days": "ทุกวัน",
+      "open": "09:00",
+      "close": "18:00",
+      "address": "ถนนตัวอย่าง ปทุมธานี"
+    }
+  }
+}

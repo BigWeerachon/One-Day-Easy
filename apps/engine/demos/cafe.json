@@ -1,0 +1,59 @@
+{
+  "slug": "cafe",
+  "name": "กาแฟริมคลอง",
+  "business": "cafe",
+  "palette": "coffee",
+  "fonts": "friendly",
+  "radius": 16,
+  "layout": [
+    "hero:split",
+    "menu:cards",
+    "faq",
+    "contact"
+  ],
+  "content": {
+    "hero": {
+      "title": "กาแฟคั่วเอง ขนมอบสดทุกเช้า",
+      "subtitle": "นั่งริมคลอง หรือทัก LINE สั่งเค้กล่วงหน้าได้",
+      "cta": "ทัก LINE ร้าน"
+    },
+    "menu": {
+      "items": [
+        {
+          "id": "latte",
+          "name": "ลาเต้เย็น",
+          "price": 65
+        },
+        {
+          "id": "americano",
+          "name": "อเมริกาโน่",
+          "price": 55
+        },
+        {
+          "id": "croissant",
+          "name": "ครัวซองต์เนยสด",
+          "price": 75,
+          "tag": "ขายดี"
+        },
+        {
+          "id": "cake",
+          "name": "เค้กสั่งทำ"
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "สั่งเค้กต้องล่วงหน้ากี่วัน",
+          "a": "อย่างน้อย 2 วัน"
+        }
+      ]
+    },
+    "contact": {
+      "days": "ทุกวัน",
+      "open": "07:30",
+      "close": "17:00",
+      "address": "ริมคลองตัวอย่าง นนทบุรี"
+    }
+  }
+}

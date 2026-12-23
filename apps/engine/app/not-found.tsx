@@ -1,3 +1,4 @@
+export const metadata = { title: "ไม่พบหน้านี้" };
 export default function NotFound() {
-  return <main style={{ minHeight: "100vh", display: "grid", placeItems: "center", font: "16px system-ui", color: "#5d6577", textAlign: "center", padding: 24 }}><div><h1 style={{ color: "#141a2b" }}>ไม่พบเว็บไซต์นี้</h1><p>เว็บอาจยังไม่เปิดใช้งาน หรือที่อยู่ไม่ถูกต้อง</p></div></main>;
+  return <main className="note"><div><h1>ไม่พบหน้านี้</h1><p>รายการนี้อาจปิดไปแล้ว หรือลิงก์ไม่ถูกต้อง</p><p><a href="/">ไปหน้าแรก</a></p></div></main>;
 }

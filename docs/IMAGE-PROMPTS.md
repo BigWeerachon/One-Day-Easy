@@ -1,6 +1,6 @@
 # Image Prompts — One Day Easy Template Album
 
-ชุด prompt สำหรับสร้างภาพตัวอย่างทั้งหมดที่เทมเพลตใช้ (ร้านอาหาร `R` · คาเฟ่ `C` · เต็นท์รถ `D` · ที่พัก/แคมป์ `T3–T7`)
+ชุด prompt สำหรับสร้างภาพตัวอย่างทั้งหมดที่เทมเพลตใช้ (ร้านอาหาร `R` · คาเฟ่ `C` · เต็นท์รถ `D` · ที่พัก/แคมป์)
 ใช้กับ Gemini ทีละ prompt ได้เลย แต่ละข้อระบุสัดส่วนภาพตาม token `ratio.*` ของระบบ
 
 ## วิธีใช้
@@ -80,7 +80,7 @@ Photorealistic editorial photograph, natural light, shot on a full-frame camera 
 | `d-gallery-03.jpg` | 1:1 | Dealership office with a desk and two chairs, bright |
 | `d-gallery-04.jpg` | 1:1 | Car being washed and polished |
 
-## 4. ที่พัก / แคมป์ริมแม่น้ำ (T3–T7)
+## 4. ที่พัก / แคมป์ริมแม่น้ำ 
 
 ใช้กับเทมเพลต Editorial, วิดีโอ, Riverside, Cinematic · โทนอบอุ่นหรูเรียบ (ทองบรอนซ์/มรกต)
 
@@ -152,20 +152,6 @@ Minimal flat vector logo mark for a small Thai business, single color, simple ge
 | `d-car-12.jpg` | 4:3 | Grey compact crossover SUV, front three-quarter view, clean lot background, no badges, no readable plates |
 | `d-car-13.jpg` | 4:3 | Black executive sedan, rear three-quarter view, clean lot background, no badges, no readable plates |
 
-## 8. เพิ่มเติม: ตัวอย่างรูปที่ลูกค้าอัปโหลดในฟอร์มขายรถ (รถคันเดียว 8 มุม)
-
-ใช้รถคันเดียวกันทุกภาพ ใส่ประโยคนี้ต่อท้ายทุก prompt: `same silver 2018 compact sedan in every photo, parked in a Thai home driveway, casual smartphone photo look, daylight, no readable plates`
-
-| File | Ratio | Prompt |
-|---|---|---|
-| `d-sell-front.jpg` | 4:3 | Front view of the car, straight on |
-| `d-sell-rear.jpg` | 4:3 | Rear view of the car, straight on |
-| `d-sell-left.jpg` | 4:3 | Left side profile of the car |
-| `d-sell-right.jpg` | 4:3 | Right side profile of the car |
-| `d-sell-interior.jpg` | 4:3 | Front seats and dashboard seen from the open driver door |
-| `d-sell-odometer.jpg` | 4:3 | Close-up of the instrument cluster, digits blurred and unreadable |
-| `d-sell-engine.jpg` | 4:3 | Open hood showing a clean engine bay |
-| `d-sell-damage.jpg` | 4:3 | Close-up of a small scratch on the rear bumper |
 
 ## 9. เพิ่มเติม: ชุดภาพแยกตามสไตล์ (เทมเพลตที่ 2 ของแต่ละธุรกิจ)
 

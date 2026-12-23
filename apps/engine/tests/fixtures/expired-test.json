@@ -1,0 +1,94 @@
+{
+  "slug": "expired-test",
+  "name": "ร่างหมดอายุ",
+  "business": "property",
+  "palette": "emerald",
+  "fonts": "classic",
+  "radius": 16,
+  "layout": [
+    "hero:split",
+    "houses",
+    "faq",
+    "contact"
+  ],
+  "content": {
+    "hero": {
+      "title": "บ้านพร้อมอยู่ ย่านนนทบุรี",
+      "subtitle": "เลือกหลังที่ชอบ แล้วกดถามทาง LINE ได้เลย",
+      "cta": "คุยทาง LINE",
+      "image": "/demo/baan/1.png"
+    },
+    "houses": {
+      "items": [
+        {
+          "id": "bn-001",
+          "name": "บ้านเดี่ยว 2 ชั้น สวนหน้าบ้าน",
+          "deal": "ขาย",
+          "price": 3290000,
+          "beds": 3,
+          "baths": 2,
+          "land": 52,
+          "location": "บางบัวทอง นนทบุรี",
+          "img": "/demo/baan/1.png"
+        },
+        {
+          "id": "bn-002",
+          "name": "บ้านชั้นเดียว ใกล้โรงเรียน",
+          "deal": "เช่า",
+          "price": 14000,
+          "beds": 2,
+          "baths": 1,
+          "land": 40,
+          "location": "ปากเกร็ด นนทบุรี",
+          "img": "/demo/baan/2.png"
+        },
+        {
+          "id": "bn-003",
+          "name": "บ้านแฝด รีโนเวทใหม่",
+          "deal": "ขาย",
+          "price": 2790000,
+          "beds": 3,
+          "baths": 2,
+          "land": 36,
+          "location": "ไทรน้อย นนทบุรี",
+          "img": "/demo/baan/3.png"
+        },
+        {
+          "id": "bn-004",
+          "name": "ทาวน์โฮมมุม ติดสวน",
+          "deal": "ขาย",
+          "price": 2150000,
+          "beds": 2,
+          "baths": 2,
+          "land": 24,
+          "location": "บางใหญ่ นนทบุรี",
+          "img": "/demo/baan/4.png",
+          "closed": true
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "นัดดูบ้านได้วันไหน",
+          "a": "นัดล่วงหน้าทาง LINE ได้ทุกวัน"
+        }
+      ]
+    },
+    "contact": {
+      "days": "ทุกวัน",
+      "open": "09:00",
+      "close": "18:00",
+      "address": "ถนนตัวอย่าง นนทบุรี",
+      "line": "@baantest",
+      "phone": "0812345678"
+    }
+  },
+  "status": "draft",
+  "domains": [],
+  "url": "",
+  "draft": {
+    "key": "testdraftkey00000000002",
+    "until": "2020-01-01"
+  }
+}

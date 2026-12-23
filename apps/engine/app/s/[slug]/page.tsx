@@ -1,21 +1,18 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { siteBySlug, suspendedName } from "@/lib/sites";
-import Suspended from "@/components/Suspended";
+import Closed from "@/components/Closed";
 import Site from "@/components/Site";
-export const dynamic = "force-dynamic";
-// ที่อยู่เว็บแบบ path: <engine>/s/<ชื่อร้าน> · ใช้ช่วงที่ยังไม่มีโดเมนหลักแบบ wildcard (ชื่อร้าน.โดเมน)
-const str = (v: unknown) => (typeof v === "string" ? v : "");
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const site = await siteBySlug((await params).slug);
-  if (!site) return { title: "ไม่พบเว็บไซต์" };
-  const hero = (site.config.hero ?? {}) as Record<string, unknown>;
-  const title = str(hero.title) || site.clientName;
-  return { title, description: str(hero.subtitle) || undefined, openGraph: { title, description: str(hero.subtitle) || undefined, locale: "th_TH", type: "website" } };
+import { publicSites, siteBySlug } from "@/lib/sites";
+export const dynamicParams = false;
+export const generateStaticParams = () => publicSites().map(({ slug }) => ({ slug }));
+type P = { params: Promise<{ slug: string }> };
+export async function generateMetadata({ params }: P): Promise<Metadata> {
+  const s = siteBySlug((await params).slug); if (!s) return {};
+  if (s.status === "closed") return { title: s.name, robots: { index: false } };
+  const { title, subtitle, image } = s.content.hero as { title: string; subtitle?: string; image?: string };
+  return { title: `${s.name} · ${title}`, description: subtitle, alternates: { canonical: s.url }, openGraph: { title: s.name, description: subtitle ?? title, url: s.url, images: image && new URL(image, s.url).href, locale: "th_TH", type: "website" } };
 }
-export default async function BySlug({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const site = await siteBySlug(slug);
-  if (!site) { const name = await suspendedName(null, slug); if (name) return <Suspended name={name} />; notFound(); }
-  return <Site site={site} fileQuery={`?slug=${encodeURIComponent(slug)}`} orderHref={`/s/${slug}/order`} sellHref={`/s/${slug}/sell`} />;
+export default async function Page({ params }: P) {
+  const s = siteBySlug((await params).slug); if (!s) notFound();
+  return s.status === "closed" ? <Closed name={s.name} /> : <Site site={s} mode="live" />;
 }

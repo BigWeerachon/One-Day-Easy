@@ -1,0 +1,74 @@
+{
+  "slug": "restaurant",
+  "name": "ครัวบ้านสวน",
+  "business": "restaurant",
+  "palette": "chili",
+  "fonts": "bold",
+  "radius": 16,
+  "layout": [
+    "hero:split",
+    "menu:list",
+    "sets",
+    "faq",
+    "contact"
+  ],
+  "content": {
+    "hero": {
+      "title": "อาหารไทยรสมือแม่ ปรุงสดทุกจาน",
+      "subtitle": "ดูเมนูและราคา แล้วทัก LINE ถามโต๊ะหรือสั่งล่วงหน้าได้เลย",
+      "cta": "ทัก LINE ร้าน"
+    },
+    "menu": {
+      "items": [
+        {
+          "id": "kaprao",
+          "name": "ผัดกะเพราหมูกรอบ",
+          "price": 70,
+          "spicy": 2
+        },
+        {
+          "id": "tomyum",
+          "name": "ต้มยำกุ้งน้ำข้น",
+          "price": 150,
+          "spicy": 2
+        },
+        {
+          "id": "greencurry",
+          "name": "แกงเขียวหวานไก่",
+          "price": 80,
+          "spicy": 1
+        },
+        {
+          "id": "crabrice",
+          "name": "ข้าวผัดปู",
+          "price": 90
+        }
+      ]
+    },
+    "sets": {
+      "items": [
+        {
+          "id": "set2",
+          "name": "ชุดอิ่มสองคน",
+          "for": 2,
+          "price": 299,
+          "was": 360
+        }
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "มีที่จอดรถไหม",
+          "a": "มีที่จอดหน้าร้าน 5 คัน"
+        }
+      ]
+    },
+    "contact": {
+      "days": "ทุกวัน",
+      "open": "10:00",
+      "close": "21:00",
+      "address": "ถนนตัวอย่าง กรุงเทพฯ"
+    }
+  }
+}
